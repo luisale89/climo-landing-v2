@@ -1,0 +1,251 @@
+.hero-section {
+  padding: 4rem 0 5rem 0;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  overflow: hidden;
+}
+
+.hero-container {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+/* Etiqueta superior */
+.hero-top-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  background: rgba(19, 155, 151, 0.15);
+  border: 1px solid rgba(19, 155, 151, 0.4);
+  padding: 0.4rem 0.95rem;
+  border-radius: 50px;
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.5px;
+  backdrop-filter: blur(8px); /* Efecto cristal esmerilado */
+  box-shadow: 0 0 20px rgba(19, 155, 151, 0.15);
+}
+
+.hero-top-badge .badge-icon {
+  color: var(--climo-teal); /* Icono en color Teal brillante */
+}
+
+.hero-top-badge .typewriter-text {
+  color: #2dd4bf; /* Texto dinámico en un tono Teal luminoso muy legible */
+  font-size: 1rem;
+  font-weight: 700;
+  margin-left: 0.35rem;
+}
+
+.hero-top-badge .cursor {
+  animation: blink 1s infinite;
+  font-weight: 400;
+  color: var(--climo-teal);
+  margin-left: 2px;
+}
+
+/* Título */
+.hero-title {
+  font-size: 3rem;
+  color: var(--climo-navy);
+  font-weight: 800;
+  line-height: 1.12;
+  margin-bottom: 1.25rem;
+  letter-spacing: -1px;
+}
+
+.highlight-teal {
+  color: var(--climo-teal);
+}
+
+.highlight-purple {
+  color: var(--climo-purple);
+}
+
+/* Descripción */
+.hero-description {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+.hero-description strong {
+  color: var(--climo-navy);
+}
+
+/* Grupo de Botones CTA */
+.hero-cta-group {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2.25rem;
+  flex-wrap: wrap;
+}
+
+.hero-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: linear-gradient(90deg, #0e4276 0%, #0e7b78 60%, #532379 100%);
+  color: #ffffff;
+  padding: 0.9rem 1.6rem;
+  border-radius: 0.75rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 4px 15px rgba(14, 66, 118, 0.25);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.hero-btn-primary:hover {
+  opacity: 0.95;
+  transform: translateY(-2px);
+}
+
+.hero-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  color: var(--climo-navy);
+  padding: 0.9rem 1.5rem;
+  border-radius: 0.75rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s ease;
+}
+
+.hero-btn-secondary:hover {
+  border-color: var(--climo-teal);
+  transform: translateY(-2px);
+}
+
+/* Lista de características inferiores */
+.hero-features-list {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.hero-feature-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--climo-navy);
+}
+
+.check-icon {
+  color: var(--climo-teal);
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+/* 📱 Media Queries para Móviles y Tablets */
+@media (max-width: 992px) {
+  .hero-container {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .hero-title {
+    font-size: 2.4rem;
+  }
+
+  .hero-cta-group {
+    flex-direction: column;
+  }
+
+  .hero-btn-primary,
+  .hero-btn-secondary {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+.hero-section {
+  position: relative;
+  background: linear-gradient(
+    120deg,
+    #0b132b 10%,
+    #0e4276 80%
+  ); /* Fondo Navy profundo para el Hero */
+  color: #ffffff;
+  padding: 5rem 0;
+  overflow: hidden;
+}
+
+/* Patrón de malla animado de fondo */
+.hero-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 200%;
+  background-image: radial-gradient(
+    rgba(19, 155, 151, 0.25) 1.5px,
+    transparent 1.5px
+  );
+  background-size: 32px 32px;
+  animation: moveGrid 40s linear infinite;
+  z-index: 1;
+  opacity: 0.6;
+}
+
+@keyframes moveGrid {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(-32px, -32px);
+  }
+}
+
+/* Aseguramos que el contenido esté sobre la animación */
+.hero-container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Ajuste de textos en el Hero para fondo oscuro */
+.hero-section .hero-title {
+  color: #ffffff;
+}
+
+.hero-section .hero-title .highlight-teal {
+  color: #2dd4bf;
+}
+
+.hero-section .hero-title .highlight-purple {
+  color: #c084fc;
+}
+
+.hero-section .hero-description {
+  color: #94a3b8;
+}
+
+.hero-section .hero-description strong {
+  color: #ffffff;
+}
+
+.hero-section .hero-feature-item {
+  color: #e2e8f0;
+}

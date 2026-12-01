@@ -1,0 +1,30 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+
+:root {
+  /* 🎨 Paleta de Colores Corporativos CLIMO */
+  --climo-navy: #0e4276;
+  --climo-dark-navy: #0b132b;
+  --climo-teal: #139b97;
+  --climo-purple: #532379;
+  --climo-danger: #dc2626;
+  --climo-danger-bg: #fef2f2;
+  --climo-danger-hover: #b91c1c;
+
+  /* Fondos y Superficies */
+  --bg-body: #f8fafc;
+  --bg-card: #ffffff;
+  --bg-subtle: #f1f5f9;
+
+  /* Textos */
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --text-light: #94a3b8;
+
+  /* Bordes y Separadores */
+  --border-light: #e2e8f0;
+
+  /* Sombras */
+  --shadow-sm: 0 1px 3px rgba(14, 66, 118, 0.05);
+  --shadow-md: 0 4px 12px rgba(14, 66, 118, 0.08);
+  --shadow-lg: 0 10px 25px rgba(14, 66, 118, 0.12);
+}
