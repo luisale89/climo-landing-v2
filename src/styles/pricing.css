@@ -1,13 +1,39 @@
 .pricing-header {
-  max-width: 720px;
-  margin-bottom: 2.75rem;
+  max-width: 780px;
+  margin-bottom: 2.5rem;
 }
 
+.pricing-formula-bar {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 1.15rem;
+  padding: 0.6rem 0.95rem;
+  border-radius: 0.65rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+  max-width: 100%;
+}
+
+.formula-step {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--climo-dark-navy);
+}
+
+.formula-plus {
+  color: var(--climo-teal);
+  flex-shrink: 0;
+}
+
+/* Grilla con conector '+' en el centro para indicar suma obligatoria */
 .pricing-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: stretch;
-  gap: 2rem;
+  gap: 1.25rem;
 }
 
 .pricing-card {
@@ -20,6 +46,10 @@
   min-width: 0;
 }
 
+.pricing-card--setup {
+  border-top: 4px solid var(--climo-navy);
+}
+
 /* Diferenciación visual para tarjeta SaaS recurrente */
 .pricing-card--featured {
   background: linear-gradient(180deg, #f5fbfa 0%, #ffffff 34%);
@@ -28,11 +58,28 @@
   box-shadow: var(--shadow-md);
 }
 
+.pricing-step-badge {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 0.25rem 0.6rem;
+  border-radius: 0.4rem;
+  background-color: rgba(14, 66, 118, 0.08);
+  color: var(--climo-navy);
+  font-size: 0.74rem;
+  font-weight: 700;
+  margin-bottom: 0.85rem;
+}
+
+.pricing-step-badge--teal {
+  background-color: #e6f4f1;
+  color: #065f46;
+}
+
 .pricing-card-meta {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   font-weight: 700;
   color: var(--climo-teal);
   margin-bottom: 1rem;
@@ -43,19 +90,50 @@
   flex-shrink: 0;
 }
 
+/* Conector visual '+' */
+.pricing-plus-connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+}
+
+.connector-line {
+  width: 1px;
+  flex: 1;
+  min-height: 24px;
+  background: var(--border-light);
+}
+
+.connector-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  background: var(--bg-card);
+  border: 1.5px solid rgba(15, 139, 135, 0.35);
+  color: var(--climo-teal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+  flex-shrink: 0;
+}
+
 /* Encuadre jerárquico del precio */
 .price-lockup {
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
+  gap: 0.22rem;
   margin-bottom: 1rem;
 }
 
 .price-prefix {
-  font-size: 0.875rem;
+  font-size: 0.86rem;
   font-weight: 600;
   color: var(--text-light);
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
 .price-row {
@@ -335,9 +413,21 @@
   flex-shrink: 0;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 960px) {
   .pricing-grid {
     grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .pricing-plus-connector {
+    flex-direction: row;
+    padding: 0;
+  }
+
+  .connector-line {
+    width: auto;
+    height: 1px;
+    min-height: 1px;
   }
 
   .pricing-enterprise-bar {

@@ -24,6 +24,7 @@ export default function LegalModal({ activeDoc, onClose }) {
 
   const {
     title,
+    subtitle,
     icon: IconComponent,
     updated,
     sections,
@@ -47,6 +48,7 @@ export default function LegalModal({ activeDoc, onClose }) {
             <div>
               <h3 id="legal-modal-title">{title}</h3>
               <span className="legal-modal-date">
+                {subtitle ? `${subtitle} · ` : ""}
                 Última actualización: {updated}
               </span>
             </div>

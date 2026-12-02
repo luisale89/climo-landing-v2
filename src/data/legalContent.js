@@ -3,109 +3,115 @@ import { Shield, FileText, Lock } from "lucide-react";
 export const LEGAL_CONTENT = {
   privacidad: {
     title: "Política de Privacidad y Protección de Datos",
+    subtitle: "Tratamiento de datos corporativos y telemetría IoT en Venezuela",
     icon: Shield,
-    updated: "Noviembre 2026",
+    updated: "Diciembre 2026",
     sections: [
       {
-        heading: "1. Datos que Recopilamos",
+        heading: "1. Responsable del Tratamiento",
         content:
-          "Recopilamos tres categorías de información: (a) Datos de contacto y comerciales proporcionados voluntariamente en formularios (nombre, correo corporativo, teléfono, empresa, cargo y tamaño de flota); (b) Datos técnicos de navegación mediante cookies esenciales y analíticas; y (c) Datos de telemetría operativa en la App (lecturas de temperatura, corriente eléctrica, presión, estados de operación e identificadores de nodos de hardware).",
+          "CLIMO IoT Solutions (en adelante, \"CLIMO\"), con domicilio operativo en Barquisimeto, Estado Lara, República Bolivariana de Venezuela, y contacto oficial en contacto@climo.com.ve, es responsable del tratamiento de los datos corporativos y operativos recolectados a través de www.climo.com.ve y su plataforma de gestión IoT.",
       },
       {
-        heading: "2. Finalidad del Tratamiento",
+        heading: "2. Categorías de Datos Recopilados",
         content:
-          "Utilizamos la información para responder solicitudes de demostración y soporte técnico; prestar y mantener los servicios de monitoreo continuo y alertas tempranas; realizar análisis estadísticos agregados y anonimizados para optimizar modelos de diagnóstico termodinámico; y enviar comunicaciones técnicas relevantes.",
+          "Recopilamos únicamente información estrictamente vinculada a la relación comercial B2B y la operación técnica: (a) Datos de contacto empresarial suministrados voluntariamente (nombre del representante, cargo, empresa, correo corporativo, teléfono y tamaño estimado de flota); (b) Datos técnicos de navegación mediante etiquetas analíticas; y (c) Telemetría de climatización en la plataforma (corriente eléctrica por pinza CT, temperatura de retorno/inyección, densidad de ocupación anónima, estados de operación e identificadores de nodos Edge).",
       },
       {
-        heading: "3. Protección y Almacenamiento de Datos",
+        heading: "3. Privacidad Física del Sensor mmWave (Sin Cámaras)",
         content:
-          "Implementamos cifrado en tránsito (TLS/HTTPS) y en reposo, controles de acceso basados en roles y políticas de segregación de datos. CLIMO no vende, alquila ni comercializa bases de datos de clientes o telemetría a terceros.",
+          "Los sensores de presencia por radar milimétrico (mmWave) utilizados por CLIMO detectan exclusivamente movimiento y ocupación espacial mediante señales de radiofrecuencia de baja potencia. No capturan fotografías, video, audio, rostros ni datos biométricos que permitan identificar a trabajadores, clientes o visitantes dentro de las sedes monitoreadas.",
       },
       {
-        heading: "4. Derechos del Titular",
+        heading: "4. Finalidad y Base de Tratamiento",
         content:
-          "Los usuarios pueden solicitar en cualquier momento el acceso, rectificación, actualización o eliminación de sus datos personales enviando una solicitud al correo oficial de soporte o privacidad indicado en nuestra plataforma.",
+          "Los datos se utilizan para evaluar solicitudes de demo piloto y cotizaciones; habilitar y dar soporte al monitoreo 24/7, control automático térmico y alertas tempranas; generar métricas agregadas y anonimizadas para perfeccionar los algoritmos de mantenimiento predictivo; y emitir comunicaciones técnicas u operativas vinculadas al servicio contratado.",
+      },
+      {
+        heading: "5. Seguridad, Almacenamiento y Transferencia Cloud",
+        content:
+          "Aplicamos cifrado en tránsito (TLS/HTTPS) y en reposo, segregación lógica por organización cliente y control de acceso por roles. Para garantizar alta disponibilidad, la telemetría y los formularios pueden procesarse en infraestructura cloud internacional bajo estándares corporativos de seguridad. CLIMO nunca vende, alquila ni cede bases de datos o telemetría de sus clientes a terceros con fines comerciales.",
+      },
+      {
+        heading: "6. Derechos de Acceso, Rectificación y Supresión (Habeas Data)",
+        content:
+          "De conformidad con la Constitución de la República Bolivariana de Venezuela (Art. 28 y Art. 60) y la normativa vigente sobre mensajes de datos y protección informática, el representante autorizado de cada empresa puede solicitar el acceso, actualización, rectificación o eliminación de sus datos personales escribiendo a contacto@climo.com.ve, con respuesta dentro de un plazo máximo de diez (10) días hábiles.",
       },
     ],
   },
   terminos: {
-    title: "Términos y Condiciones de Uso",
-    subtitle: "Uso del sitio web informativo y APP de CLIMO",
+    title: "Términos y Condiciones del Servicio B2B",
+    subtitle: "Uso del sitio web, hardware IoT y plataforma SaaS CLIMO",
     icon: FileText,
-    updated: "Noviembre 2026",
+    updated: "Diciembre 2026",
     sections: [
       {
-        heading: "1. Naturaleza Informativa y Alcance",
+        heading: "1. Ámbito Exclusivamente Comercial (B2B)",
         content:
-          "El contenido publicado en esta landing page tiene fines exclusivamente informativos y comerciales sobre nuestras soluciones de monitoreo IoT, telemetría y analítica predictiva para sistemas de climatización (HVAC) comercial. La información técnica, métricas de ahorro energético estimadas o casos de éxito mostrados son referenciales y no constituyen una oferta contractual vinculante hasta la firma de una propuesta comercial o acuerdo de nivel de servicio (SLA).",
+          "Los servicios, hardware y plataforma SaaS de CLIMO están dirigidos exclusivamente a personas jurídicas, cadenas comerciales, empresas e instituciones en el territorio de la República Bolivariana de Venezuela (u otras jurisdicciones expresamente pactadas). La información de esta landing page —incluyendo estimaciones de la calculadora ROI y casos referenciales— tiene carácter orientativo y no constituye oferta contractual vinculante hasta la aceptación de una propuesta comercial o contrato de servicio.",
       },
       {
-        heading: "2. Propiedad Intelectual",
+        heading: "2. Estructura Económica del Servicio",
         content:
-          "Todo el contenido presente en este sitio —incluyendo logotipos, marcas comerciales, arquitectura de software, interfaces gráficas, textos, diagramas técnicos, algoritmos propietarios y diseño visual— es propiedad exclusiva de CLIMO o de sus licenciantes, y está protegido por las leyes de propiedad intelectual vigentes. Queda estrictamente prohibida su reproducción, distribución, ingeniería inversa o uso comercial sin autorización previa por escrito.",
+          "El despliegue estándar comprende dos componentes complementarios: (a) una inversión inicial única de implementación y puesta en marcha (CAPEX, desde $120 USD por unidad según capacidad en TR y arquitectura del equipo), requisito necesario para cubrir sensores, nodo Edge e instalación; y (b) una suscripción mensual operativa (OPEX) escalable por volumen de equipos activos. Los montos expresados en dólares estadounidenses (USD) se facturan y liquidan conforme a la modalidad pactada en la propuesta comercial y a la normativa cambiaria y tributaria vigente en Venezuela (incluyendo su equivalente en bolívares a la tasa oficial del BCV cuando aplique).",
       },
       {
-        heading: "3. Uso Permitido",
+        heading: "3. Modelos Operativos: Coordinación vs. Servicio Integral",
         content:
-          "El usuario se compromete a utilizar este sitio web de manera lícita, sin intentar vulnerar su seguridad, extraer datos mediante scraping automatizado, sobrecargar su infraestructura o introducir código malicioso.",
+          "Bajo el modelo de Coordinación Inteligente, CLIMO suministra la capa de telemetría, control automático y despacho de alertas técnicas hacia los contratistas o cuadrillas internas del Cliente. La ejecución presencial de mantenimientos preventivos o reparaciones mayores solo corresponde a CLIMO cuando el Cliente contrate expresamente la modalidad de Servicio Integral o apruebe órdenes de trabajo específicas.",
       },
       {
-        heading: "4. Enlaces a Terceros y Limitación de Garantías",
+        heading: "4. Instalación No Invasiva y Custodia del Hardware",
         content:
-          'El sitio web se ofrece "tal cual" (as is). No garantizamos que el acceso sea ininterrumpido o libre de errores técnicos ocasionales. CLIMO no se hace responsable por el contenido o las políticas de sitios web de terceros enlazados desde nuestra página.',
+          "El montaje de pinzas CT, termistores, radares y nodos Edge se realiza de forma externa para preservar la integridad y garantías de fábrica de los equipos HVAC. Cuando el hardware sea entregado en comodato o bajo esquema de servicio continuo, el Cliente se obliga a resguardar los dispositivos en sus sedes y abstenerse de abrir, reubicar o alterar los nodos sin autorización técnica de CLIMO.",
       },
       {
-        heading: "5. Objeto del Servicio",
+        heading: "5. Alcance del Control Automatizado y Limitación Técnica",
         content:
-          "CLIMO proporciona una plataforma SaaS (Software as a Service) que recolecta, procesa y visualiza datos provenientes de nodos de telemetría instalados en equipos HVAC, generando indicadores de salud operativa, historial de variables y notificaciones de anomalías.",
+          "CLIMO ejecuta modulación operativa de consignas y ciclos de climatización según ocupación y reglas acordadas, y emite alertas tempranas ante anomalías eléctricas o térmicas. No obstante, el sistema NO sustituye el mantenimiento físico periódico ni responde por fallas preexistentes de compresores, deterioro mecánico inevitable, fluctuaciones o cortes del suministro eléctrico, fallas de telecomunicaciones o pérdidas indirectas sobre mercancía o inventario.",
       },
       {
-        heading: "6. Registro y Seguridad de la Cuenta",
+        heading: "6. Autonomía Edge y Disponibilidad",
         content:
-          "El Usuario declara contar con autorización de su empresa para registrar cuentas y vincular activos operativos. Las credenciales de acceso son personales e intransferibles. El Cliente es responsable de toda actividad realizada bajo su cuenta y debe notificar de inmediato cualquier acceso no autorizado.",
+          "Ante interrupciones temporales de internet en la sede, los nodos Edge de CLIMO mantienen el control térmico local y almacenan lecturas en búfer interno según su capacidad técnica, sincronizando automáticamente con la nube al restablecerse la conexión. No habrá responsabilidad por retrasos de telemetría causados por cortes eléctricos prolongados, fallas de operadoras móviles/ISP o causas de fuerza mayor.",
       },
       {
-        heading: "7. Propiedad de los Datos y Licencia de Software",
+        heading: "7. Propiedad Intelectual y Titularidad de los Datos",
         content:
-          "El Cliente conserva la titularidad sobre los datos operativos y registros históricos generados por sus equipos. CLIMO otorga una licencia limitada, no exclusiva, revocable e intransferible para utilizar la plataforma durante la vigencia de su suscripción, y queda autorizado a emplear datos anonimizados y desvinculados de identidad corporativa para calibrar algoritmos de detección de fallas.",
+          "CLIMO conserva todos los derechos sobre su marca, firmware, software en la nube, interfaces y modelos analíticos, prohibiéndose su reproducción o ingeniería inversa. El Cliente mantiene la titularidad sobre los registros históricos de sus sedes y autoriza a CLIMO a emplear métricas operativas anonimizadas para calibrar algoritmos de eficiencia energética y diagnóstico predictivo.",
       },
       {
-        heading:
-          "8. Naturaleza Preventiva y Limitación de Responsabilidad Técnica",
+        heading: "8. Seguridad de Acceso, Suspensión y Terminación",
         content:
-          "CLIMO es una herramienta de monitoreo, diagnóstico e información preventiva y NO sustituye el mantenimiento físico preventivo o correctivo ni las inspecciones presenciales de personal técnico certificado. CLIMO no fabrica ni controla mecánicamente los compresores, ventiladores o acometidas monitoreadas, por lo que no será responsable por daños mecánicos, cortes eléctricos, fallas de conectividad en sitio ni pérdidas económicas o deterioro de inventario refrigerado.",
+          "Las credenciales de la plataforma de clientes son corporativas e intransferibles. CLIMO podrá suspender temporalmente la transmisión o el acceso SaaS ante incumplimiento de pago superior a quince (15) días tras notificación previa, manipulación no autorizada del hardware o uso indebido de la plataforma.",
       },
       {
-        heading: "9. Hardware, Conectividad y Disponibilidad",
+        heading: "9. Legislación Aplicable y Jurisdicción",
         content:
-          "Cuando el servicio incluya nodos de telemetría en comodato o arrendamiento, el Cliente se compromete a no manipular ni abrir los dispositivos instalados. La transmisión en tiempo real depende de la energía y conectividad en sitio; ante desconexiones temporales, los nodos almacenarán datos en búfer local según su capacidad técnica hasta restablecer la sincronización.",
-      },
-      {
-        heading: "10. Suspensión y Terminación",
-        content:
-          "CLIMO podrá suspender temporalmente el acceso a la plataforma ante incumplimientos graves de estos términos, uso indebido de la API/plataforma o falta de pago de los planes contratados, previo aviso al Cliente.",
+          "Estos términos se rigen por las leyes de la República Bolivariana de Venezuela, incluyendo el Código de Comercio, el Código Civil, la Ley sobre Mensajes de Datos y Firmas Electrónicas y la Ley Especial contra los Delitos Informáticos. Para cualquier controversia derivada de su interpretación o ejecución, las partes fijan como domicilio especial la ciudad de Barquisimeto, Estado Lara, Venezuela, sin perjuicio de los mecanismos de conciliación previa que acuerden por escrito.",
       },
     ],
   },
   cookies: {
-    title: "Política de Cookies y Telemetría Web",
+    title: "Política de Cookies y Medición Web",
+    subtitle: "Uso de tecnologías de almacenamiento y analítica en el sitio",
     icon: Lock,
-    updated: "Noviembre 2026",
+    updated: "Diciembre 2026",
     sections: [
       {
-        heading: "1. ¿Qué son las cookies?",
+        heading: "1. ¿Qué tecnologías utilizamos?",
         content:
-          "Son pequeños archivos de almacenamiento local que el navegador guarda para recordar preferencias de sesión y medir el rendimiento técnico de la página.",
+          "Este sitio web utiliza cookies técnicas y herramientas de medición digital para garantizar su correcto funcionamiento, recordar preferencias básicas de navegación y evaluar el desempeño comercial de las páginas informativas y de la calculadora ROI.",
       },
       {
-        heading: "2. Cookies Analíticas y de Medición",
+        heading: "2. Detalle de Herramientas Activas",
         content:
-          "Utilizamos Google Tag Manager, Google Analytics 4 y Microsoft Clarity para analizar de forma agregada cómo interactúan los visitantes con nuestras secciones y herramientas, permitiéndonos optimizar la experiencia de usuario.",
+          "Utilizamos Google Tag Manager (GTM) para gestionar eventos agregados de interacción (clics en botones de demo, uso de la calculadora ROI y apertura de preguntas frecuentes) sin almacenar contraseñas ni información financiera en su dispositivo. Asimismo, los envíos del formulario de contacto se transmiten cifrados mediante Web3Forms sin generar cookies publicitarias de terceros.",
       },
       {
-        heading: "3. Control del Usuario",
+        heading: "3. Control y Desactivación",
         content:
-          "Puede bloquear o eliminar las cookies en cualquier momento desde la configuración de privacidad de su navegador web sin que ello impida navegar por la información principal del sitio.",
+          "Puede restringir, bloquear o eliminar las cookies en cualquier momento desde la configuración de privacidad de su navegador. La desactivación de cookies analíticas no impide consultar la información técnica, calcular el retorno estimado ni enviar solicitudes de contacto en www.climo.com.ve.",
       },
     ],
   },

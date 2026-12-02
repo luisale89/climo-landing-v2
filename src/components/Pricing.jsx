@@ -6,6 +6,7 @@ import {
   Check,
   ShieldCheck,
   Zap,
+  Plus,
 } from "lucide-react";
 import { trackEvent } from "../utils/analytics";
 import "../styles/pricing.css";
@@ -13,7 +14,7 @@ import "../styles/pricing.css";
 const IMPLEMENTATION_INCLUDES = [
   "Sensores industriales de grado comercial (Tª aire, tubería y corriente)",
   "Radar de presencia mmWave (sin cámaras, 100% privacidad)",
-  "Nodo Edge 4G/Wi-Fi preconfigurado (Plug & Play)",
+  "Nodo Edge Wi-Fi preconfigurado (Plug & Play)",
   "Comisionamiento y calibración en sitio",
 ];
 
@@ -57,30 +58,48 @@ export default function Pricing() {
           </div>
           <h2 className="section-title">Precios escalables por unidad</h2>
           <p className="section-subtitle">
-            Inversión predecible sin costos ocultos. A mayor cantidad de
-            unidades conectadas en su red, menor es la cuota mensual por equipo.
+            El servicio combina <strong>dos componentes complementarios</strong>
+            : una implementación inicial única para equipar cada equipo y una
+            cuota mensual operativa que baja conforme crece su flota.
           </p>
+
+          <div className="pricing-formula-bar">
+            <span className="formula-step mono-metric">
+              1. Monto único (desde $120)
+            </span>
+            <Plus size={15} className="formula-plus" aria-hidden="true" />
+            <span className="formula-step mono-metric">
+              2. Operación mensual ($6–$12/mes)
+            </span>
+          </div>
         </div>
 
         <div className="pricing-grid">
-          {/* Tarjeta 1: Setup Fee (CAPEX) */}
+          {/* Paso 1: Setup Fee obligatorio (CAPEX) */}
           <div className="pricing-card pricing-card--setup">
+            <div className="pricing-step-badge mono-metric">
+              Paso 1 · Requisito inicial obligatorio
+            </div>
+
             <div className="pricing-card-meta">
               <Wrench size={18} className="icon-teal-color" aria-hidden="true" />
-              <span>Implementación inicial · Pago único</span>
+              <span>Implementación y puesta en marcha · Pago único</span>
             </div>
 
             <div className="price-lockup">
-              <span className="price-prefix">Desde</span>
+              <span className="price-prefix">
+                Inversión de arranque desde
+              </span>
               <div className="price-row">
                 <span className="price-figure mono-metric">$120</span>
-                <span className="price-unit">USD / unidad</span>
+                <span className="price-unit">USD / unidad (1 sola vez)</span>
               </div>
             </div>
 
             <p className="pricing-desc">
-              Varía según capacidad (TR) y arquitectura del equipo (Split,
-              Paquete, Chiller).
+              Monto requerido por equipo para cubrir hardware, montaje y
+              calibración inicial. Varía según capacidad (TR) y arquitectura
+              (Split, Paquete, Chiller).
             </p>
 
             <div className="pricing-guarantee-highlight">
@@ -96,7 +115,7 @@ export default function Pricing() {
 
             <div className="pricing-checklist-block">
               <span className="checklist-heading">
-                Entregables incluidos por equipo
+                Entregables incluidos en este pago único
               </span>
               <ul className="pricing-checklist">
                 {IMPLEMENTATION_INCLUDES.map((item) => (
@@ -111,15 +130,30 @@ export default function Pricing() {
             </div>
           </div>
 
-          {/* Tarjeta 2: Suscripción SaaS (OPEX) + Escala por volumen */}
+          {/* Conector visual "+" entre Paso 1 y Paso 2 */}
+          <div className="pricing-plus-connector" aria-hidden="true">
+            <div className="connector-line" />
+            <div className="connector-badge" title="Se suma a">
+              <Plus size={18} strokeWidth={2.75} />
+            </div>
+            <div className="connector-line" />
+          </div>
+
+          {/* Paso 2: Suscripción SaaS (OPEX) + Escala por volumen */}
           <div className="pricing-card pricing-card--featured">
+            <div className="pricing-step-badge pricing-step-badge--teal mono-metric">
+              Paso 2 · Operación continua
+            </div>
+
             <div className="pricing-card-meta">
               <Cpu size={18} className="icon-teal-color" aria-hidden="true" />
               <span>Suscripción SaaS operativa · Mensual</span>
             </div>
 
             <div className="price-lockup">
-              <span className="price-prefix">Tarifa base</span>
+              <span className="price-prefix">
+                Cuota recurrente tras instalación · Base
+              </span>
               <div className="price-row">
                 <span className="price-figure mono-metric">$12</span>
                 <span className="price-unit">USD / mes por unidad</span>
@@ -127,8 +161,9 @@ export default function Pricing() {
             </div>
 
             <p className="pricing-desc">
-              Incluye monitoreo 24/7, control automático por ocupación, alertas
-              tempranas y tablero multi-sede. Escala automáticamente por volumen:
+              Se activa al concluir la puesta en marcha. Incluye monitoreo 24/7,
+              control automático por ocupación, alertas tempranas y tablero
+              multi-sede:
             </p>
 
             <div
@@ -173,7 +208,7 @@ export default function Pricing() {
                 className="pricing-roi-link"
                 onClick={handleRoiAnchorClick}
               >
-                <span>Simular ahorro para mi flota</span>
+                <span>Simular inversión inicial + ahorro mensual</span>
                 <ArrowRight size={16} aria-hidden="true" />
               </a>
             </div>
@@ -185,8 +220,8 @@ export default function Pricing() {
           <div className="enterprise-bar-copy">
             <h3>¿Tienes más de 10 sedes o equipos de gran tonelaje?</h3>
             <p>
-              Calcula el retorno de inversión exacto basado en ahorro energético
-              y prevención de fallas de compresor.
+              Calcula el retorno de inversión exacto considerando implementación
+              inicial, ahorro energético y prevención de fallas de compresor.
             </p>
           </div>
           <a

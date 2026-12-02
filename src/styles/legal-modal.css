@@ -14,9 +14,10 @@
 .legal-modal-card {
   background: #ffffff;
   border: 1px solid var(--border-light, #e2e8f0);
+  border-top: 4px solid var(--climo-teal, #0f8b87);
   border-radius: 1rem;
   width: 100%;
-  max-width: 640px;
+  max-width: 660px;
   max-height: 85vh;
   display: flex;
   flex-direction: column;
@@ -43,8 +44,8 @@
   width: 40px;
   height: 40px;
   border-radius: 0.65rem;
-  background: rgba(19, 155, 151, 0.12);
-  color: var(--climo-teal, #139b97);
+  background: #e6f4f1;
+  color: var(--climo-teal, #0f8b87);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -116,19 +117,20 @@
 }
 
 .btn-legal-accept {
-  background: var(--climo-navy, #0e4276);
+  background: linear-gradient(100deg, var(--climo-navy, #0e4276) 0%, var(--climo-teal, #0f8b87) 100%);
   color: #ffffff;
   border: none;
-  padding: 0.6rem 1.35rem;
-  border-radius: 0.5rem;
+  padding: 0.65rem 1.4rem;
+  border-radius: 0.55rem;
   font-size: 0.85rem;
   font-weight: 700;
   cursor: pointer;
-  transition: opacity 0.2s ease;
+  transition: filter 0.18s ease, transform 0.18s ease;
 }
 
 .btn-legal-accept:hover {
-  opacity: 0.9;
+  filter: brightness(1.06);
+  transform: translateY(-1px);
 }
 
 @keyframes fadeInBackdrop {
