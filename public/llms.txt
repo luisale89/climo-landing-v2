@@ -1,0 +1,35 @@
+# CLIMO — Control IoT y Mantenimiento Predictivo HVAC
+
+> Plataforma IoT B2B de monitoreo térmico, control por ocupación real y mantenimiento predictivo para flotas comerciales de aire acondicionado y refrigeración en Venezuela y Latinoamérica.
+
+- Sitio oficial: https://www.climo.com.ve/
+- Acceso Plataforma Clientes: https://63b99a7746f437000917e353.tago.run/
+- Contacto comercial: contacto@climo.com.ve
+- Sede: Barquisimeto, Venezuela
+
+## Qué resuelve CLIMO
+Las redes comerciales multisede (farmacias, retail, centros comerciales, supermercados, hoteles y edificios corporativos) suelen perder hasta 24% en consumo eléctrico por setpoints fijos en horas de baja afluencia, además de asumir visitas técnicas por calendario (+30% en gasto innecesario) y paradas críticas de compresores de hasta 72 horas.
+
+## Arquitectura e Implementación No Invasiva
+- **Instalación rápida**: Menos de 45 minutos por equipo sin intervenir circuitos internos ni perder garantías de fábrica.
+- **Sensado industrial**: Pinza amperimétrica (CT) para corriente de compresor, sensores de temperatura de retorno e inyección, y radar de presencia mmWave (sin cámaras, 100% privacidad).
+- **Resiliencia Edge + Nube**: Nodos con conectividad 4G/Wi-Fi, buffer local y operación autónoma offline ante cortes de internet.
+- **Impacto comprobado**: Hasta 24% de reducción de consumo eléctrico (kWh), 25% de ahorro en mantenimiento mediante despacho por condición real y supervisión multi-sede 24/7.
+
+## Modelos de Servicio
+1. **Coordinación Inteligente**: Monitoreo IoT, control autónomo y alertas técnicas enviadas a los contratistas o técnicos propios del cliente.
+2. **Servicio Integral CLIMO**: Todo lo anterior más mantenimiento preventivo por condición y ejecución de reparaciones con cobertura nacional.
+
+## Estructura de Precios (USD)
+- **Implementación inicial (CAPEX, pago único)**: Desde $120 USD por unidad (varía según capacidad en TR y arquitectura Split, Paquete o Chiller; incluye sensores, radar mmWave, nodo Edge y comisionamiento en sitio).
+- **Suscripción SaaS operativa (OPEX, mensual por unidad)**:
+  - 1 – 10 equipos: $12/mes (tarifa estándar)
+  - 11 – 30 equipos: $9/mes (-25%)
+  - 31 – 90 equipos: $8/mes (-33%, tramo más común en cadenas)
+  - 91 – 200 equipos: $7/mes (-42%)
+  - 200+ equipos: $6/mes (-50%)
+
+## Preguntas Frecuentes Clave
+- **¿Invade la privacidad el sensor de ocupación?**: No. Usa radar mmWave sin capturar imágenes, video ni rostros.
+- **¿Qué pasa si se cae internet en la sucursal?**: El nodo Edge opera localmente con autonomía y sincroniza los datos al reconectarse.
+- **¿Funciona con equipos existentes y contratos vigentes?**: Sí. No requiere reemplazar equipos de climatización y complementa contratos existentes bajo el modelo de Coordinación Inteligente.

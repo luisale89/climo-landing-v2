@@ -1,21 +1,28 @@
 {
-  "name": "CLIMO | Climatización Inteligente",
+  "id": "/",
+  "name": "CLIMO | Control IoT de Aire Acondicionado Comercial",
   "short_name": "CLIMO",
-  "description": "Monitoreo, control inteligente y mantenimiento predictivo para flotas HVAC y refrigeración.",
+  "description": "Plataforma IoT para monitoreo 24/7, control térmico por ocupación y mantenimiento predictivo de aire acondicionado comercial.",
+  "lang": "es",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
+  "orientation": "portrait-primary",
   "background_color": "#0b132b",
-  "theme_color": "#0e4276",
+  "theme_color": "#0f8b87",
+  "categories": ["business", "productivity", "utilities"],
   "icons": [
     {
       "src": "/android-chrome-192x192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "/android-chrome-512x512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "/android-chrome-512x512.png",

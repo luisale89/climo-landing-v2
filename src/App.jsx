@@ -14,6 +14,7 @@ import ContactForm from "./components/ContactForm";
 import Footer from "./components/Footer";
 import Testimonials from "./components/Testimonials";
 import NotFound from "./components/NotFound";
+import ScrollToTop from "./components/scrollToTop";
 
 import { SERVICE_MODELS } from "./data/serviceModels";
 
@@ -32,24 +33,27 @@ export default function App() {
 
   return (
     <Router>
+      <ScrollToTop />
       <Routes>
         <Route
           path="/"
           element={
             <div className="app-container">
               <Navbar />
-              <Hero />
-              <Problems />
-              <Solution />
-              <ServiceModels onSelectModel={handleSelectModel} />
-              <Pricing />
-              <RoiCalculator />
-              <Testimonials />
-              <Faq />
-              <ContactForm
-                selectedModel={serviceModel}
-                setModel={setServiceModel}
-              />
+              <main>
+                <Hero />
+                <Problems />
+                <Solution />
+                <ServiceModels onSelectModel={handleSelectModel} />
+                <Pricing />
+                <RoiCalculator />
+                <Testimonials />
+                <Faq />
+                <ContactForm
+                  selectedModel={serviceModel}
+                  setModel={setServiceModel}
+                />
+              </main>
               <Footer />
             </div>
           }

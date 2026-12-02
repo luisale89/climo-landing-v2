@@ -170,17 +170,27 @@ export default function Problems() {
           </article>
         </div>
 
-        {/* Puente de transición hacia la solución */}
+        {/* Preámbulo de alto impacto hacia la solución IoT */}
         <div className="problems-bridge">
           <div className="bridge-connector-line" aria-hidden="true" />
-          <a href="#tecnologia" className="problems-bridge-link">
-            <span>
-              Dejar de operar a ciegas no requiere cambiar tus equipos actuales.
-            </span>
-            <span className="bridge-arrow-badge" aria-hidden="true">
-              <ArrowDown size={16} />
-            </span>
-          </a>
+          <div className="problems-preamble-card">
+            <div className="preamble-copy">
+              <span className="preamble-kicker mono-metric">
+                Solución no invasiva · Flota existente
+              </span>
+              <h3>
+                Dejar de operar a ciegas no requiere cambiar sus equipos actuales
+              </h3>
+              <p>
+                Telemetría externa, control por ocupación real y diagnóstico
+                predictivo listos para operar en menos de 45 minutos por unidad.
+              </p>
+            </div>
+            <a href="#tecnologia" className="btn-cta preamble-cta">
+              <span>Conocer la arquitectura IoT</span>
+              <ArrowDown size={17} aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </div>
     </section>
