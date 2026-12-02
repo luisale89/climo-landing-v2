@@ -1,77 +1,201 @@
 import React from "react";
-import { Wrench, Cpu, ArrowRight } from "lucide-react";
+import {
+  Wrench,
+  Cpu,
+  ArrowRight,
+  Check,
+  ShieldCheck,
+  Zap,
+} from "lucide-react";
 import { trackEvent } from "../utils/analytics";
 import "../styles/pricing.css";
+
+const IMPLEMENTATION_INCLUDES = [
+  "Sensores industriales de grado comercial (Tª aire, tubería y corriente)",
+  "Radar de presencia mmWave (sin cámaras, 100% privacidad)",
+  "Nodo Edge 4G/Wi-Fi preconfigurado (Plug & Play)",
+  "Comisionamiento y calibración en sitio",
+];
+
+const VOLUME_TIERS = [
+  { range: "1 – 10 equipos", price: "$12", discount: null, note: "Tarifa estándar" },
+  { range: "11 – 30 equipos", price: "$9", discount: "-25%", sweetSpot: false },
+  {
+    range: "31 – 90 equipos",
+    price: "$8",
+    discount: "-33%",
+    sweetSpot: true,
+    badgeLabel: "Más común en cadenas",
+  },
+  { range: "91 – 200 equipos", price: "$7", discount: "-42%", sweetSpot: false },
+  { range: "200+ equipos", price: "$6", discount: "-50%", sweetSpot: false },
+];
 
 export default function Pricing() {
   const handlePricingCtaClick = () => {
     trackEvent("pricing_cta_click", {
       event_category: "Lead Generation",
-      event_label: "Boton Centrado Pricing",
+      event_label: "Barra Retorno B2B Pricing",
+    });
+  };
+
+  const handleRoiAnchorClick = () => {
+    trackEvent("pricing_roi_link_click", {
+      event_category: "Engagement",
+      event_label: "Simular Ahorro Flota",
     });
   };
 
   return (
-    <section id="precios" className="section-padding bg-subtle">
+    <section id="precios" className="section-padding bg-light">
       <div className="container">
-        {/* Encabezado */}
         <div className="pricing-header">
-          <span className="pricing-badge">ESTRUCTURA TRANSPARENTE</span>
-          <h2 className="section-title">Precios Escalables por Equipo</h2>
-          <p className="pricing-subtitle">
-            Inversión clara sin costos ocultos. Diseñado para adaptarse al
-            tamaño de su flota.
+          <div className="section-kicker">
+            <span>04</span>
+            <span aria-hidden="true">·</span>
+            <span>Estructura Transparente</span>
+          </div>
+          <h2 className="section-title">Precios escalables por unidad</h2>
+          <p className="section-subtitle">
+            Inversión predecible sin costos ocultos. A mayor cantidad de
+            unidades conectadas en su red, menor es la cuota mensual por equipo.
           </p>
         </div>
 
-        {/* Grid de Precios */}
         <div className="pricing-grid">
-          {/* Tarjeta 1: Setup Fee */}
-          <div className="pricing-card">
-            <div className="card-icon icon-teal">
-              <Wrench size={24} className="icon-teal-color" />
+          {/* Tarjeta 1: Setup Fee (CAPEX) */}
+          <div className="pricing-card pricing-card--setup">
+            <div className="pricing-card-meta">
+              <Wrench size={18} className="icon-teal-color" aria-hidden="true" />
+              <span>Implementación inicial · Pago único</span>
             </div>
-            <span className="pricing-chip teal-chip">
-              IMPLEMENTACIÓN INICIAL (SETUP FEE)
-            </span>
-            <div className="price-amount">
-              Desde $120 <small>USD / unidad (Pago único)</small>
+
+            <div className="price-lockup">
+              <span className="price-prefix">Desde</span>
+              <div className="price-row">
+                <span className="price-figure mono-metric">$120</span>
+                <span className="price-unit">USD / unidad</span>
+              </div>
             </div>
+
             <p className="pricing-desc">
-              Provisión e instalación de sensores, telemetría y módulos de
-              control según las necesidades específicas de su infraestructura.
+              Varía según capacidad (TR) y arquitectura del equipo (Split,
+              Paquete, Chiller).
             </p>
+
+            <div className="pricing-guarantee-highlight">
+              <div className="guarantee-icons" aria-hidden="true">
+                <Zap size={16} />
+                <ShieldCheck size={16} />
+              </div>
+              <div className="guarantee-copy">
+                <strong>Instalación en &lt; 45 min · Sin pérdida de garantía</strong>
+                <span>Montaje externo no invasivo sin intervenir refrigerante</span>
+              </div>
+            </div>
+
+            <div className="pricing-checklist-block">
+              <span className="checklist-heading">
+                Entregables incluidos por equipo
+              </span>
+              <ul className="pricing-checklist">
+                {IMPLEMENTATION_INCLUDES.map((item) => (
+                  <li key={item} className="checklist-item">
+                    <span className="checklist-icon" aria-hidden="true">
+                      <Check size={14} strokeWidth={2.75} />
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
-          {/* Tarjeta 2: Suscripción SaaS */}
-          <div className="pricing-card">
-            <div className="card-icon icon-teal">
-              <Cpu size={24} className="icon-teal-color" />
+          {/* Tarjeta 2: Suscripción SaaS (OPEX) + Escala por volumen */}
+          <div className="pricing-card pricing-card--featured">
+            <div className="pricing-card-meta">
+              <Cpu size={18} className="icon-teal-color" aria-hidden="true" />
+              <span>Suscripción SaaS operativa · Mensual</span>
             </div>
-            <span className="pricing-chip teal-chip">
-              SUSCRIPCIÓN SAAS OPERATIVA
-            </span>
-            <div className="price-amount">
-              $12 <small>USD / mes por unidad</small>
+
+            <div className="price-lockup">
+              <span className="price-prefix">Tarifa base</span>
+              <div className="price-row">
+                <span className="price-figure mono-metric">$12</span>
+                <span className="price-unit">USD / mes por unidad</span>
+              </div>
             </div>
-            <p className="pricing-desc">Tarifa estándar de plataforma.</p>
-            <p className="pricing-volume-note">
-              <strong>Tarifa Escalable por volúmen:</strong> Optimice su OPEX a
-              medida que suma unidades o sucursales a la plataforma, con
-              esquemas preferenciales para flotas comerciales e industriales.
+
+            <p className="pricing-desc">
+              Incluye monitoreo 24/7, control automático por ocupación, alertas
+              tempranas y tablero multi-sede. Escala automáticamente por volumen:
             </p>
+
+            <div
+              className="tier-table tabular-nums"
+              role="table"
+              aria-label="Escala de precios por volumen"
+            >
+              {VOLUME_TIERS.map((tier) => (
+                <div
+                  key={tier.range}
+                  className={`tier-row ${tier.sweetSpot ? "tier-row--sweet-spot" : ""}`}
+                  role="row"
+                >
+                  <div className="tier-range-cell" role="cell">
+                    <span className="tier-range mono-metric">{tier.range}</span>
+                    {tier.badgeLabel && (
+                      <span className="tier-sweet-label">{tier.badgeLabel}</span>
+                    )}
+                  </div>
+
+                  <div className="tier-discount-cell" role="cell">
+                    {tier.discount ? (
+                      <span className="tier-discount-badge tabular-nums">
+                        {tier.discount}
+                      </span>
+                    ) : (
+                      <span className="tier-note">{tier.note}</span>
+                    )}
+                  </div>
+
+                  <strong className="tier-price mono-metric" role="cell">
+                    {tier.price}
+                    <span>/mes</span>
+                  </strong>
+                </div>
+              ))}
+            </div>
+
+            <div className="pricing-card-action">
+              <a
+                href="#roi"
+                className="pricing-roi-link"
+                onClick={handleRoiAnchorClick}
+              >
+                <span>Simular ahorro para mi flota</span>
+                <ArrowRight size={16} aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </div>
 
-        {/* CTA Centrado debajo de ambas tarjetas */}
-        <div className="pricing-cta-wrapper">
+        {/* Barra de Garantía / Retorno B2B integrada */}
+        <div className="pricing-enterprise-bar">
+          <div className="enterprise-bar-copy">
+            <h3>¿Tienes más de 10 sedes o equipos de gran tonelaje?</h3>
+            <p>
+              Calcula el retorno de inversión exacto basado en ahorro energético
+              y prevención de fallas de compresor.
+            </p>
+          </div>
           <a
             href="#contacto"
-            className="btn-cta"
+            className="btn-cta enterprise-bar-cta"
             onClick={handlePricingCtaClick}
           >
-            <span>Cotizar flota o solicitar propuesta</span>
-            <ArrowRight size={18} />
+            <span>Cotizar flota personalizada</span>
+            <ArrowRight size={17} aria-hidden="true" />
           </a>
         </div>
       </div>

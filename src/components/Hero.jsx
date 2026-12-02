@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from "react";
 import HeroTelemetryCard from "./TelemetryCard";
-import { Zap, ArrowRight, Sliders, CheckCircle2 } from "lucide-react";
+import { ArrowRight, Sliders } from "lucide-react";
 import { trackEvent } from "../utils/analytics";
+import heroArchitectureImg from "../assets/images/hero_hvac_architecture_1796156693624.jpg";
 import "../styles/hero.css";
 
 const CLIENT_TYPES = [
@@ -10,8 +11,30 @@ const CLIENT_TYPES = [
   "Centros Comerciales",
   "Hoteles",
   "Edificios Corporativos",
-  "Industrias",
   "Supermercados",
+];
+
+const HERO_METRICS = [
+  {
+    value: "25%",
+    label: "Ahorro en mantenimiento",
+    detail: "Intervenciones por condición real, no por calendario",
+  },
+  {
+    value: "10–24%",
+    label: "Menor consumo eléctrico",
+    detail: "Modulación automática según ocupación del espacio",
+  },
+  {
+    value: "< 45 min",
+    label: "Instalación por unidad",
+    detail: "Sensores no invasivos sin detener la operación",
+  },
+  {
+    value: "24/7",
+    label: "Autonomía Edge + Nube",
+    detail: "Continúa regulando equipos incluso sin internet",
+  },
 ];
 
 export default function Hero() {
@@ -21,17 +44,19 @@ export default function Hero() {
 
   useEffect(() => {
     const currentFullText = CLIENT_TYPES[textIndex];
-    const typingSpeed = isDeleting ? 40 : 80;
+    const typingSpeed = isDeleting ? 35 : 70;
 
     const timer = setTimeout(() => {
       if (!isDeleting) {
-        setDisplayText(currentFullText.substring(0, displayText.length + 1));
-        if (displayText.length + 1 === currentFullText.length) {
+        const nextText = currentFullText.substring(0, displayText.length + 1);
+        setDisplayText(nextText);
+        if (nextText.length === currentFullText.length) {
           setTimeout(() => setIsDeleting(true), 1800);
         }
       } else {
-        setDisplayText(currentFullText.substring(0, displayText.length - 1));
-        if (displayText.length - 1 === 0) {
+        const nextText = currentFullText.substring(0, displayText.length - 1);
+        setDisplayText(nextText);
+        if (nextText.length === 0) {
           setIsDeleting(false);
           setTextIndex((prev) => (prev + 1) % CLIENT_TYPES.length);
         }
@@ -47,73 +72,80 @@ export default function Hero() {
 
   return (
     <section className="hero-section">
-      <div className="container hero-container">
-        {/* Columna Izquierda: Copy de Ventas & Typewriter */}
-        <div className="hero-content">
-          <div className="hero-top-badge">
-            <Zap size={15} className="badge-icon" />
-            <span>Solución IoT para:</span>
-            <strong className="typewriter-text" translate="no">
-              <span>{displayText}</span>
-              <span className="cursor">|</span>
-            </strong>
+      {/* Imagen arquitectónica de fondo con scrim medido */}
+      <div className="hero-backdrop" aria-hidden="true">
+        <img
+          src={heroArchitectureImg}
+          alt=""
+          className="hero-backdrop-img"
+          referrerPolicy="no-referrer"
+        />
+        <div className="hero-backdrop-scrim" />
+      </div>
+
+      <div className="container hero-wrapper">
+        <div className="hero-container">
+          {/* Columna Izquierda: Propuesta de Valor */}
+          <div className="hero-content">
+            <div className="hero-kicker">
+              <span>Telemetría y Control IoT</span>
+              <span aria-hidden="true">·</span>
+              <strong className="typewriter-text" translate="no">
+                <span>{displayText}</span>
+                <span className="cursor" aria-hidden="true">
+                  |
+                </span>
+              </strong>
+            </div>
+
+            <h1 className="hero-title">
+              Control IoT y mantenimiento predictivo para{" "}
+              <span className="highlight-teal">flotas de climatización.</span>
+            </h1>
+
+            <p className="hero-description">
+              Elimine el desperdicio eléctrico en espacios vacíos y anticipe
+              fallas críticas en compresores. Supervise corriente, temperatura y
+              ocupación 24/7 desde una plataforma centralizada para múltiples
+              sedes.
+            </p>
+
+            <div className="hero-cta-group">
+              <a
+                href="#contacto"
+                className="btn-cta hero-btn-primary"
+                onClick={() => handleCtaClick("Solicitar Demo Piloto")}
+              >
+                <span>Solicitar Demo Piloto</span>
+                <ArrowRight size={18} />
+              </a>
+
+              <a
+                href="#roi"
+                className="hero-btn-secondary"
+                onClick={() => handleCtaClick("Calcular Ahorro")}
+              >
+                <Sliders size={17} />
+                <span>Calcular ROI de mi Flota</span>
+              </a>
+            </div>
           </div>
 
-          <h1 className="hero-title">
-            Monitoreo y control total para equipos de aire acondicionado y
-            flotas de climatización comercial.{" "}
-            <span className="highlight-purple">Es hora de operar</span>{" "}
-            <span className="highlight-teal">con Datos</span>
-          </h1>
-
-          <p className="hero-description">
-            Elimine el gasto invisible por mantenimientos innecesarios y equipos
-            de aire acondicionado operando en espacios desatendidos.{" "}
-            <strong>
-              Transforme su infraestructura de climatización y refrigeración en
-              una operación inteligente con monitoreo y telemetría 24/7.
-            </strong>
-          </p>
-
-          <div className="hero-cta-group">
-            <a
-              href="#contacto"
-              className="btn-cta"
-              onClick={() => handleCtaClick("Solicitar Demo Piloto")}
-            >
-              <span>Solicitar Demo Piloto</span>
-              <ArrowRight size={18} />
-            </a>
-
-            <a
-              href="#roi"
-              className="hero-btn-secondary"
-              onClick={() => handleCtaClick("Calcular Ahorro")}
-            >
-              <Sliders size={18} className="icon-teal" />
-              <span>Calcular ROI de mi Flota</span>
-            </a>
-          </div>
-
-          <div className="hero-features-list">
-            <div className="hero-feature-item">
-              <CheckCircle2 size={16} className="check-icon" />
-              <span>Cero interrupción operativa</span>
-            </div>
-            <div className="hero-feature-item">
-              <CheckCircle2 size={16} className="check-icon" />
-              <span>Telemetría y Analítica en tiempo real</span>
-            </div>
-            <div className="hero-feature-item">
-              <CheckCircle2 size={16} className="check-icon" />
-              <span>Mantenimiento predictivo por condición</span>
-            </div>
+          {/* Columna Derecha: Consola interactiva de Telemetría */}
+          <div className="hero-visual">
+            <HeroTelemetryCard />
           </div>
         </div>
 
-        {/* Columna Derecha: Tarjeta de Telemetría IoT modular */}
-        <div className="hero-visual">
-          <HeroTelemetryCard />
+        {/* Franja inferior de 4 métricas de impacto */}
+        <div className="hero-kpi-strip">
+          {HERO_METRICS.map((metric) => (
+            <div key={metric.label} className="hero-kpi-item">
+              <div className="hero-kpi-value mono-metric">{metric.value}</div>
+              <div className="hero-kpi-label">{metric.label}</div>
+              <p className="hero-kpi-detail">{metric.detail}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

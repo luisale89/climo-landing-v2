@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Sliders, Wrench, Zap, Info, ArrowRight, Tag } from "lucide-react";
+import { Sliders, Wrench, Zap, Info, ArrowRight } from "lucide-react";
 import { trackEvent } from "../utils/analytics";
 import "../styles/roi_calculator.css";
 
@@ -40,7 +40,6 @@ export default function RoiCalculator() {
 
   const ahorroNetoAno1 = ahorroBrutoAno - (setupFeeInicial + costoSaasAnual);
 
-  // Cálculo de Payback protegido contra flujo neto mensual <= 0
   const flujoNetoMensual = ahorroMesTotal - costoSaasMes;
   const paybackMeses =
     flujoNetoMensual > 0
@@ -66,35 +65,37 @@ export default function RoiCalculator() {
   return (
     <section id="roi" className="section-padding bg-subtle">
       <div className="container">
-        {/* Encabezado */}
         <div className="roi-header">
-          <span className="roi-badge">ESTIMACIÓN FINANCIERA</span>
+          <div className="section-kicker">
+            <span>05</span>
+            <span aria-hidden="true">·</span>
+            <span>Proyección Financiera</span>
+          </div>
           <h2 className="section-title">
-            Calculadora de Retorno de Inversión (ROI)
+            Calculadora de retorno de inversión (ROI)
           </h2>
-          <p className="roi-subtitle">
-            Ajuste los valores de su flota de climatización y aire acondicionado
-            para proyectar los ahorros al integrar la solución IoT de CLIMO.
+          <p className="section-subtitle">
+            Ajuste los parámetros reales de su red de sucursales para estimar el
+            ahorro mensual y el tiempo de recuperación de la inversión.
           </p>
         </div>
 
-        {/* Tarjeta Contenedora Principal */}
         <div className="roi-main-card">
           <div className="roi-grid">
-            {/* Columna Izquierda: Parámetros de su Red */}
+            {/* Columna Izquierda: Parámetros */}
             <div className="roi-column left-col">
               <div className="column-title">
-                <Sliders size={20} className="icon-teal" />
-                <h3>Parámetros de su Red</h3>
+                <Sliders size={18} className="icon-teal" />
+                <h3>Parámetros de su red</h3>
               </div>
 
-              {/* Slider 1: Número de Sedes */}
               <div className="slider-group">
                 <div className="slider-label">
-                  <span>Número de Sedes / Tiendas:</span>
-                  <div className="value-box">{sedes} sedes</div>
+                  <label htmlFor="roi-sedes">Número de sedes o tiendas</label>
+                  <div className="value-box mono-metric">{sedes} sedes</div>
                 </div>
                 <input
+                  id="roi-sedes"
                   type="range"
                   min="1"
                   max="30"
@@ -112,13 +113,15 @@ export default function RoiCalculator() {
                 />
               </div>
 
-              {/* Slider 2: Equipos por Sede */}
               <div className="slider-group">
                 <div className="slider-label">
-                  <span>Equipos HVAC por sede:</span>
-                  <div className="value-box">{equiposPorSede} equipos</div>
+                  <label htmlFor="roi-equipos">Equipos HVAC por sede</label>
+                  <div className="value-box mono-metric">
+                    {equiposPorSede} equipos
+                  </div>
                 </div>
                 <input
+                  id="roi-equipos"
                   type="range"
                   min="1"
                   max="20"
@@ -139,51 +142,55 @@ export default function RoiCalculator() {
                 />
               </div>
 
-              {/* Resumen de Flota + Tarifa y Descuento Aplicado */}
+              {/* Resumen de Flota sin pills */}
               <div className="flota-summary-card">
                 <div className="flota-summary-top">
                   <span>
-                    Flota total: <strong>{totalEquipos} equipos</strong>
+                    Flota total:{" "}
+                    <strong className="mono-metric">
+                      {totalEquipos} equipos
+                    </strong>
                   </span>
-                  <span className="tier-pill">Tramo: {rangoVolumen}</span>
+                  <span className="tier-meta">Tramo: {rangoVolumen}</span>
                 </div>
 
                 <div className="flota-summary-pricing">
                   <div className="saas-rate-display">
-                    <span>Cuota SaaS aplicada:</span>
+                    <span>Cuota SaaS:</span>
                     {descuentoVolumenPct > 0 && (
-                      <span className="old-rate">${TARIFA_BASE_SAAS}</span>
+                      <span className="old-rate mono-metric">
+                        ${TARIFA_BASE_SAAS}
+                      </span>
                     )}
-                    <strong>${tarifaSaas} USD/mes</strong>
-                    <small>p/equipo</small>
+                    <strong className="mono-metric">${tarifaSaas} USD</strong>
+                    <small>/mes p/equipo</small>
                   </div>
 
                   {descuentoVolumenPct > 0 ? (
-                    <span className="discount-badge">
-                      <Tag size={13} />
-                      <span>
-                        -{descuentoVolumenPct}% por volumen (Ahorras $
-                        {ahorroMensualSaaS}/mes)
-                      </span>
+                    <span className="discount-note mono-metric">
+                      -{descuentoVolumenPct}% volumen · Ahorras $
+                      {ahorroMensualSaaS}/mes
                     </span>
                   ) : (
                     <span className="base-rate-note">
-                      Tarifa estándar (descuentos desde 11 equipos)
+                      Descuentos desde 11 equipos
                     </span>
                   )}
                 </div>
               </div>
 
-              {/* Slider 3: Gasto Mantenimiento */}
               <div className="slider-group">
-                <div className="slider-label title-with-icon">
-                  <div className="label-with-icon">
-                    <Wrench size={16} className="icon-teal" />
-                    <span>Gasto Mensual Mantenimiento p/equipo:</span>
+                <div className="slider-label">
+                  <label htmlFor="roi-mtto" className="label-with-icon">
+                    <Wrench size={15} className="icon-teal" />
+                    <span>Gasto mensual mantenimiento p/equipo</span>
+                  </label>
+                  <div className="value-box mono-metric">
+                    ${mantenimiento} USD
                   </div>
-                  <div className="value-box">${mantenimiento} USD</div>
                 </div>
                 <input
+                  id="roi-mtto"
                   type="range"
                   min="10"
                   max="100"
@@ -201,20 +208,20 @@ export default function RoiCalculator() {
                   className="custom-slider teal-slider"
                 />
                 <div className="slider-meta">
-                  <span>Impacto estimado: 25% ahorro por mantenimiento</span>
+                  <span>Impacto estimado: 25% ahorro por servicio condicional</span>
                 </div>
               </div>
 
-              {/* Slider 4: Gasto Energético */}
               <div className="slider-group">
-                <div className="slider-label title-with-icon">
-                  <div className="label-with-icon">
-                    <Zap size={16} className="icon-purple" />
-                    <span>Gasto Mensual Energético p/equipo:</span>
-                  </div>
-                  <div className="value-box">${energia} USD</div>
+                <div className="slider-label">
+                  <label htmlFor="roi-energia" className="label-with-icon">
+                    <Zap size={15} className="icon-purple" />
+                    <span>Gasto mensual energético p/equipo</span>
+                  </label>
+                  <div className="value-box mono-metric">${energia} USD</div>
                 </div>
                 <input
+                  id="roi-energia"
                   type="range"
                   min="90"
                   max="600"
@@ -232,62 +239,59 @@ export default function RoiCalculator() {
                   className="custom-slider purple-slider"
                 />
                 <div className="slider-meta">
-                  <span>Impacto estimado: 10% ahorro por optimización</span>
+                  <span>Impacto estimado: 10% ahorro por modulación</span>
                 </div>
               </div>
             </div>
 
-            {/* Columna Derecha: Proyección de Ahorro Neto */}
+            {/* Columna Derecha: Proyección */}
             <div className="roi-column right-col">
               <div className="column-title flex-between">
-                <h3>Proyección de Ahorro Neto</h3>
-                <span className="resumen-tag">Resumen de Flota</span>
+                <h3>Proyección de ahorro neto</h3>
+                <span className="resumen-meta">Resumen de flota</span>
               </div>
 
-              {/* Sub-tarjetas de ahorro mensual */}
               <div className="ahorros-mini-grid">
                 <div className="mini-card">
-                  <small>Ahorro Mantenimiento (25%)</small>
-                  <div className="mini-amount">
-                    ${Math.round(ahorroMantenimientoMes)} <span>/mes</span>
+                  <small>Ahorro mantenimiento (25%)</small>
+                  <div className="mini-amount mono-metric">
+                    ${Math.round(ahorroMantenimientoMes).toLocaleString("en-US")}{" "}
+                    <span>/mes</span>
                   </div>
                   <span className="mini-subtext">Por servicio condicional</span>
                 </div>
                 <div className="mini-card">
-                  <small>Ahorro Energético (10%)</small>
-                  <div className="mini-amount purple-text">
-                    ${Math.round(ahorroEnergiaMes)} <span>/mes</span>
+                  <small>Ahorro energético (10%)</small>
+                  <div className="mini-amount mono-metric purple-text">
+                    ${Math.round(ahorroEnergiaMes).toLocaleString("en-US")}{" "}
+                    <span>/mes</span>
                   </div>
                   <span className="mini-subtext">Por control optimizado</span>
                 </div>
               </div>
 
-              {/* Tarjeta Principal Ahorro Bruto (Gradiente) */}
               <div className="hero-saving-card">
                 <span className="hero-card-tag">
-                  AHORRO BRUTO GENERADO FLOTA
+                  Ahorro bruto anual proyectado
                 </span>
-                <div className="hero-card-amount">
+                <div className="hero-card-amount mono-metric">
                   ${ahorroBrutoAno.toLocaleString("en-US")}{" "}
                   <small>USD / año</small>
                 </div>
                 <div className="hero-card-footer">
-                  <span>
-                    Ahorro Neto Año 1 (Descontando instalación y SaaS):
-                  </span>
-                  <strong>
+                  <span>Ahorro neto Año 1 (tras instalación y SaaS):</span>
+                  <strong className="mono-metric">
                     ${Math.round(ahorroNetoAno1).toLocaleString("en-US")} USD
                   </strong>
                 </div>
               </div>
 
-              {/* Tiempo de Retorno */}
               <div className="payback-box">
                 <div>
-                  <h4>Tiempo de Retorno de Inversión (Payback):</h4>
-                  <p>Recuperación del costo de instalación inicial</p>
+                  <h4>Retorno de inversión inicial (Payback)</h4>
+                  <p>Recuperación del costo de implementación</p>
                 </div>
-                <div className="payback-value">
+                <div className="payback-value mono-metric">
                   {paybackMeses ? (
                     <>
                       ~{paybackMeses} <span>meses</span>
@@ -298,22 +302,29 @@ export default function RoiCalculator() {
                 </div>
               </div>
 
-              {/* Botón CTA */}
-              <a href="#contacto" className="btn-cta">
+              <a
+                href="#contacto"
+                className="btn-cta roi-cta-btn"
+                onClick={() =>
+                  trackEvent("roi_cta_clicked", {
+                    flota_total: totalEquipos,
+                    ahorro_bruto_anual: Math.round(ahorroBrutoAno),
+                  })
+                }
+              >
                 <span>Validar estas cifras en una Demo Piloto</span>
-                <ArrowRight size={18} />
+                <ArrowRight size={17} />
               </a>
             </div>
           </div>
         </div>
-        {/* Nota Aclaratoria */}
+
         <div className="info-box">
-          <Info size={28} className="info-icon" />
+          <Info size={18} className="info-icon" />
           <p>
-            El cálculo incluye implementación ($120/eq) y tarifa SaaS escalonada
-            por volumen desde $12/mes (1–9 eq) hasta $6/mes (200+ eq).{" "}
-          </p>
-          <p>
+            El cálculo contempla implementación inicial ($120 USD/unidad) y
+            tarifa SaaS escalonada desde $12/mes (1–10 eq) hasta $6/mes (200+
+            eq).{" "}
             <strong>
               Con su flota actual aplica un {descuentoVolumenPct}% de descuento
               mensual.

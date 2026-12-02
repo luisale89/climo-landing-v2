@@ -1,56 +1,59 @@
 import React, { useState } from "react";
-import { Quote, Star, ChevronLeft, ChevronRight } from "lucide-react";
+import { Quote, ChevronLeft, ChevronRight } from "lucide-react";
 import "../styles/testimonials.css";
 
-const clientLogos = [
-  // { name: "You", logo: "Tu Logo Aquí..." },
-  // { name: "Jump Líder", logo: "JUMP Líder" },
-  // { name: "Casapro Araure", logo: "Casapro" },
-  // { name: "Buenaventura JUMP", logo: "Buenaventura" },
-  // { name: "SNO Barquisimeto", logo: "SNO Barquisimeto" },
-  // { name: "Catia Comercial", logo: "Catia Retail" },
+const ACTIVE_SECTORS = [
+  "Farmacias",
+  "Retail & Tiendas",
+  "Centros Comerciales",
+  "Supermercados",
+  "Edificios Corporativos",
+  "Hotelería",
 ];
 
 const testimonialsData = [
   {
+    impact: "-24% consumo eléctrico en sucursales",
     quote:
       "Implementar la capa de coordinación inteligente con CLIMO nos permitió reducir un 24% el consumo eléctrico en nuestras sucursales de Caracas sin afectar el confort térmico de los visitantes.",
     name: "Carlos Mendoza",
-    role: "Director de Operaciones, Retail Group",
-    avatar:
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80",
+    role: "Director de Operaciones · Cadena Retail",
+    initials: "CM",
+    tone: "navy",
   },
   {
+    impact: "0 fallas críticas en temporada alta",
     quote:
       "Pasar de mantenimientos fijos a un esquema por condición nos salvó de fallas críticas en los compresores durante la temporada de mayor afluencia comercial.",
     name: "Mariana Figuera",
     role: "Gerente de Mantenimiento de Flota",
-    avatar:
-      "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80",
+    initials: "MF",
+    tone: "teal",
   },
   {
+    impact: "Reducción drástica de emergencias nocturnas",
     quote:
-      "La visibilidad en tiempo real sobre la salud mecánica de los equipos de climatización nos dio total control operativo y redujo drásticamente las llamadas de emergencia nocturnas.",
+      "La visibilidad en tiempo real sobre la salud mecánica de los equipos de climatización nos dio control operativo total y eliminó las llamadas de emergencia fuera de horario.",
     name: "Roberto Silva",
-    role: "Jefe de Infraestructura & Frío Industrial",
-    avatar:
-      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80",
+    role: "Jefe de Infraestructura & Frío Comercial",
+    initials: "RS",
+    tone: "slate",
   },
   {
+    impact: "Ahorro sostenido sin renovar equipos",
     quote:
-      "El soporte técnico 24/7 combinado con la modulación automática por ocupación nos ha generado un ahorro sostenido sin tener que renovar todos los equipos HVAC de la sede.",
+      "El soporte técnico 24/7 combinado con la modulación automática por ocupación nos ha generado un ahorro sostenido sin tener que reemplazar la flota HVAC existente.",
     name: "Elena Rostro",
-    role: "Administradora General de Centro Comercial",
-    avatar:
-      "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=150&auto=format&fit=crop&q=80",
+    role: "Administradora General · Centro Comercial",
+    initials: "ER",
+    tone: "purple",
   },
 ];
 
 export default function Testimonials() {
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 2; // Cantidad de testimonios por página
+  const itemsPerPage = 2;
 
-  // Cálculo de índices para paginación
   const totalPages = Math.ceil(testimonialsData.length / itemsPerPage);
   const indexOfLastItem = currentPage * itemsPerPage;
   const indexOfFirstItem = indexOfLastItem - itemsPerPage;
@@ -66,70 +69,71 @@ export default function Testimonials() {
   };
 
   return (
-    <section id="testimonios" className="testimonials-section">
+    <section id="testimonios" className="section-padding bg-light">
       <div className="container">
-        {/* Encabezado */}
         <div className="testimonials-header">
-          <span className="testimonials-badge">CASOS DE ÉXITO & CONFIANZA</span>
-          <h2 className="section-title">Avalado por Operadores y Gerentes</h2>
+          <div className="section-kicker">
+            <span>06</span>
+            <span aria-hidden="true">·</span>
+            <span>Resultados Comprobados</span>
+          </div>
+          <h2 className="section-title">Avalado por operadores y gerentes</h2>
           <p className="testimonials-subtitle">
-            Conozca cómo flotas comerciales en Venezuela optimizan su
-            infraestructura térmica junto a CLIMO.
+            Así optimizan sus redes de climatización y refrigeración empresas
+            comerciales en Venezuela con la plataforma CLIMO.
           </p>
         </div>
 
-        {/* 1. Carrusel Continuo de Logos de Clientes */}
-        <div className="logos-ticker-container">
-          <span className="ticker-label">EMPRESAS QUE YA CONFIAN EN CLIMO</span>
-          <div className="ticker-track">
-            {clientLogos.length > 0 ? (
-              [...clientLogos, ...clientLogos].map((client, index) => (
-                <div key={index} className="client-logo-card">
-                  <span>{client.logo}</span>
-                </div>
-              ))
-            ) : (
-              <div key="no-logos" className="client-logo-card">
-                <span>No hay logos de clientes disponibles.</span>
-              </div>
-            )}
+        {/* Franja limpia de sectores atendidos (reemplaza ticker roto) */}
+        <div className="sectors-strip" aria-label="Sectores comerciales atendidos">
+          <span className="sectors-label">Sectores atendidos:</span>
+          <div className="sectors-list">
+            {ACTIVE_SECTORS.map((sector, idx) => (
+              <React.Fragment key={sector}>
+                <span className="sector-name">{sector}</span>
+                {idx < ACTIVE_SECTORS.length - 1 && (
+                  <span className="sector-sep" aria-hidden="true">
+                    ·
+                  </span>
+                )}
+              </React.Fragment>
+            ))}
           </div>
         </div>
 
-        {/* 2. Tarjetas de Testimonios Paginadas */}
+        {/* Tarjetas de Testimonios */}
         <div className="testimonials-grid">
-          {currentTestimonials.map((item, index) => (
-            <div key={index} className="testimonial-card">
+          {currentTestimonials.map((item) => (
+            <article key={item.name} className="testimonial-card">
               <div className="testimonial-top">
-                <div className="stars-row">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} size={16} fill="#F59E0B" color="#F59E0B" />
-                  ))}
-                </div>
-                <Quote size={32} className="quote-icon" />
+                <span className="testimonial-impact mono-metric">
+                  {item.impact}
+                </span>
+                <Quote size={24} className="quote-icon" aria-hidden="true" />
               </div>
 
               <p className="testimonial-quote">"{item.quote}"</p>
 
               <div className="testimonial-author">
-                <img
-                  src={item.avatar}
-                  alt={item.name}
-                  className="author-avatar"
-                />
+                <div
+                  className={`author-monogram tone-${item.tone}`}
+                  aria-hidden="true"
+                >
+                  {item.initials}
+                </div>
                 <div className="author-info">
                   <h4>{item.name}</h4>
                   <span>{item.role}</span>
                 </div>
               </div>
-            </div>
+            </article>
           ))}
         </div>
 
-        {/* 3. Barra de Controles de Paginación */}
         {totalPages > 1 && (
           <div className="pagination-controls">
             <button
+              type="button"
               className="pagination-btn"
               onClick={() => handlePageChange(currentPage - 1)}
               disabled={currentPage === 1}
@@ -139,11 +143,12 @@ export default function Testimonials() {
             </button>
 
             <div className="pagination-dots">
-              {[...Array(totalPages)].map((_, idx) => {
+              {Array.from({ length: totalPages }).map((_, idx) => {
                 const pageNumber = idx + 1;
                 return (
                   <button
                     key={pageNumber}
+                    type="button"
                     className={`pagination-dot ${currentPage === pageNumber ? "active" : ""}`}
                     onClick={() => handlePageChange(pageNumber)}
                     aria-label={`Ir a la página ${pageNumber}`}
@@ -153,6 +158,7 @@ export default function Testimonials() {
             </div>
 
             <button
+              type="button"
               className="pagination-btn"
               onClick={() => handlePageChange(currentPage + 1)}
               disabled={currentPage === totalPages}

@@ -1,30 +1,121 @@
-import React from "react";
-import { Users, Thermometer, ShieldCheck } from "lucide-react";
+import React, { useState } from "react";
+import {
+  Users,
+  Thermometer,
+  Zap,
+  ShieldCheck,
+  AlertTriangle,
+} from "lucide-react";
 import "../styles/telemetry-card.css";
 
+const TELEMETRY_UNITS = [
+  {
+    id: "caracas-4",
+    tabLabel: "Tienda #4",
+    unitName: "Sede Caracas · Unidad Rooftop #4",
+    status: "Óptimo",
+    statusTone: "optimal",
+    occupancy: "38%",
+    occupancySub: "Consigna modulada a 23.5 °C",
+    temp: "22.8 °C",
+    tempSub: "Confort estable · Delta T 11.2 °C",
+    current: "11.4 A",
+    currentSub: "Carga modulada (62% capacidad)",
+    healthPct: 98,
+    healthLabel: "98% · Operación nominal",
+    nextService: "315 h de uso del compresor",
+    footerNote: "Control por ocupación activo · Ahorro estimado hoy: 19%",
+  },
+  {
+    id: "farmacia-2",
+    tabLabel: "Farmacia #2",
+    unitName: "Farmacia Centro · Chiller #2",
+    status: "En Modulación",
+    statusTone: "optimal",
+    occupancy: "76%",
+    occupancySub: "Alta afluencia · Consigna 21.5 °C",
+    temp: "21.7 °C",
+    tempSub: "Protección térmica de inventario",
+    current: "18.2 A",
+    currentSub: "Sincronizado con Unidad #1",
+    healthPct: 94,
+    healthLabel: "94% · Operación nominal",
+    nextService: "240 h de uso del compresor",
+    footerNote: "Balanceo automático de carga térmica entre equipos",
+  },
+  {
+    id: "hotel-3",
+    tabLabel: "Hotel Piso 3",
+    unitName: "Hotel Valle · Manejadora Piso 3",
+    status: "Alerta Preventiva",
+    statusTone: "warning",
+    occupancy: "14%",
+    occupancySub: "Baja ocupación · Modo ahorro 25.0 °C",
+    temp: "24.8 °C",
+    tempSub: "Sin impacto en confort de huéspedes",
+    current: "16.9 A",
+    currentSub: "Amperaje elevado respecto a línea base",
+    healthPct: 79,
+    healthLabel: "79% · Revisión preventiva sugerida",
+    nextService: "Orden emitida al contratista (limpieza serpentín)",
+    footerNote: "Desviación detectada 18 días antes de falla crítica",
+  },
+];
+
 export default function TelemetryCard() {
+  const [selectedId, setSelectedId] = useState(TELEMETRY_UNITS[0].id);
+  const unit =
+    TELEMETRY_UNITS.find((item) => item.id === selectedId) ||
+    TELEMETRY_UNITS[0];
+
   return (
     <div className="telemetry-card">
-      {/* Cabecera de la tarjeta */}
-      <div className="telemetry-header">
-        <div className="telemetry-title-area">
-          <span className="status-pulse-dot" />
-          <h4>Sede Caracas - Unidad #4</h4>
-        </div>
-        <span className="live-badge">OPERATIVO</span>
+      {/* Selector interactivo de unidades */}
+      <div
+        className="telemetry-tabs"
+        role="tablist"
+        aria-label="Ejemplos de telemetría por sede"
+      >
+        {TELEMETRY_UNITS.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            role="tab"
+            aria-selected={item.id === unit.id}
+            className={`telemetry-tab-btn ${item.id === unit.id ? "active" : ""}`}
+            onClick={() => setSelectedId(item.id)}
+          >
+            {item.tabLabel}
+          </button>
+        ))}
       </div>
 
-      {/* Grid superior de métricas */}
+      {/* Cabecera de unidad */}
+      <div className="telemetry-header">
+        <div className="telemetry-title-area">
+          <h3>{unit.unitName}</h3>
+        </div>
+        <span className={`telemetry-status ${unit.statusTone}`}>
+          {unit.statusTone === "warning" ? (
+            <AlertTriangle size={13} />
+          ) : (
+            <ShieldCheck size={13} />
+          )}
+          <span>{unit.status}</span>
+        </span>
+      </div>
+
+      {/* Grid de métricas en vivo simuladas */}
       <div className="telemetry-metrics-grid">
         <div className="metric-box">
           <div className="metric-label">
             <Users size={14} className="icon-teal" />
-            <span>Ocupación Espacio</span>
+            <span>Ocupación</span>
           </div>
-          <div className="metric-value teal-text">
-            38% <small>Afluencia</small>
+          <div className="metric-value mono-metric teal-text">
+            {unit.occupancy}
           </div>
-          <span className="metric-sub">Consigna modulada a 23.5ºC</span>
+          <span className="metric-sub">{unit.occupancySub}</span>
         </div>
 
         <div className="metric-box">
@@ -32,33 +123,47 @@ export default function TelemetryCard() {
             <Thermometer size={14} className="icon-navy" />
             <span>Temp. Ambiente</span>
           </div>
-          <div className="metric-value navy-text">22.8 ºC</div>
-          <span className="metric-sub">Confort Óptimo</span>
+          <div className="metric-value mono-metric navy-text">{unit.temp}</div>
+          <span className="metric-sub">{unit.tempSub}</span>
+        </div>
+
+        <div className="metric-box metric-box-wide">
+          <div className="metric-label">
+            <Zap size={14} className="icon-amber" />
+            <span>Corriente Eléctrica (CT)</span>
+          </div>
+          <div className="metric-row-inline">
+            <span className="metric-value mono-metric navy-text">
+              {unit.current}
+            </span>
+            <span className="metric-sub">{unit.currentSub}</span>
+          </div>
         </div>
       </div>
 
-      {/* Barra de Estado de Salud */}
+      {/* Barra de Estado de Salud Mecánica */}
       <div className="mechanical-health-box">
         <div className="health-header">
-          <span>Estado de Salud del sistema</span>
-          <strong className="health-green">98% (Óptimo)</strong>
+          <span>Salud mecánica del sistema</span>
+          <strong className={`mono-metric health-${unit.statusTone}`}>
+            {unit.healthLabel}
+          </strong>
         </div>
         <div className="progress-bar-container">
-          <div className="progress-bar-fill" style={{ width: "98%" }} />
+          <div
+            className={`progress-bar-fill fill-${unit.statusTone}`}
+            style={{ width: `${unit.healthPct}%` }}
+          />
         </div>
         <p className="health-footer-text">
-          Próxima intervención estimada:{" "}
-          <strong>315 horas de uso del compresor</strong>{" "}
+          Próxima intervención: <strong>{unit.nextService}</strong>
         </p>
       </div>
 
-      {/* Footer de la tarjeta */}
+      {/* Footer informativo */}
       <div className="telemetry-card-footer">
         <ShieldCheck size={16} className="icon-teal" />
-        <span>
-          Control por ocupación activo:{" "}
-          <strong>Eficiencia energética optimizada</strong>
-        </span>
+        <span>{unit.footerNote}</span>
       </div>
     </div>
   );

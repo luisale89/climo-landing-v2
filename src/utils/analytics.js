@@ -1,19 +1,24 @@
-// Función para rastrear eventos de Google Analytics
-
-// ** Esta función se puede importar y utilizar en cualquier componente de React
-// ** para enviar eventos personalizados a Google Analytics
+// Utilidad centralizada para enviar eventos personalizados a Google Tag Manager (dataLayer) y GA4
 
 export const trackEvent = (eventName, eventParams = {}) => {
-  // Si estamos en desarrollo (localhost), solo mostramos el log para depurar
+  if (typeof window === "undefined") return;
+
   if (!import.meta.env.PROD) {
-    console.log(`[DEV - GTM Simulado]: ${eventName}`, eventParams);
+    console.log(`[DEV - GTM Event]: ${eventName}`, eventParams);
     return;
   }
-  if (typeof window !== "undefined" && typeof window.gtag === "function") {
-    window.gtag("event", eventName, eventParams);
-  } else {
-    console.warn(
-      `[Analytics Warning]: gtag no disponible para el evento ${eventName}`,
-    );
+
+  try {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: eventName,
+      ...eventParams,
+    });
+
+    if (typeof window.gtag === "function") {
+      window.gtag("event", eventName, eventParams);
+    }
+  } catch {
+    // Evita interrumpir flujos de usuario si un bloqueador impide cargar GTM
   }
 };

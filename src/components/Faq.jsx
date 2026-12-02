@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { HelpCircle, ChevronDown, ChevronUp } from "lucide-react";
+import { ChevronDown, ChevronUp } from "lucide-react";
 import { trackEvent } from "../utils/analytics";
 import "../styles/faq.css";
 
@@ -43,13 +43,12 @@ const faqData = [
 ];
 
 export default function Faq() {
-  const [activeIndex, setActiveIndex] = useState(0); // Primera abierta por defecto como en la imagen
+  const [activeIndex, setActiveIndex] = useState(0);
 
   const handleToggle = (index, questionText) => {
     const nextIndex = activeIndex === index ? null : index;
     setActiveIndex(nextIndex);
 
-    // Disparar evento de analítica si se abre el acordeón
     if (nextIndex !== null) {
       trackEvent("faq_accordion_opened", {
         faq_index: index,
@@ -59,48 +58,53 @@ export default function Faq() {
   };
 
   return (
-    <section id="faq" className="section-padding container">
-      {/* Encabezado */}
+    <section id="faq" className="section-padding bg-subtle">
       <div className="container">
-        <div className="faq-header">
-          <span className="faq-badge">PREGUNTAS FRECUENTES</span>
-          <h2 className="section-title">Dudas Técnicas & de Instalación</h2>
-          <p className="faq-subtitle">
-            Respuestas para Directores de Operaciones y Gerentes de
-            Mantenimiento Comercial.
-          </p>
-        </div>
+        <div className="faq-layout">
+          <div className="faq-header">
+            <div className="section-kicker">
+              <span>07</span>
+              <span aria-hidden="true">·</span>
+              <span>Preguntas Frecuentes</span>
+            </div>
+            <h2 className="section-title">Dudas técnicas y de instalación</h2>
+            <p className="faq-subtitle">
+              Respuestas concretas para directores de operaciones y gerentes de
+              mantenimiento comercial.
+            </p>
+          </div>
 
-        {/* Lista de Acordeones */}
-        <div className="faq-list">
-          {faqData.map((item, index) => {
-            const isOpen = activeIndex === index;
-            return (
-              <div key={index} className={`faq-card ${isOpen ? "active" : ""}`}>
-                <button
-                  className="faq-question-bar"
-                  onClick={() => handleToggle(index, item.question)}
-                  aria-expanded={isOpen}
+          <div className="faq-list">
+            {faqData.map((item, index) => {
+              const isOpen = activeIndex === index;
+              return (
+                <div
+                  key={item.question}
+                  className={`faq-card ${isOpen ? "active" : ""}`}
                 >
-                  <div className="faq-q-left">
-                    <HelpCircle size={20} className="faq-question-icon" />
-                    <span>{item.question}</span>
-                  </div>
-                  {isOpen ? (
-                    <ChevronUp size={18} className="faq-arrow" />
-                  ) : (
-                    <ChevronDown size={18} className="faq-arrow" />
-                  )}
-                </button>
+                  <button
+                    type="button"
+                    className="faq-question-bar"
+                    onClick={() => handleToggle(index, item.question)}
+                    aria-expanded={isOpen}
+                  >
+                    <span className="faq-question-text">{item.question}</span>
+                    {isOpen ? (
+                      <ChevronUp size={18} className="faq-arrow" />
+                    ) : (
+                      <ChevronDown size={18} className="faq-arrow" />
+                    )}
+                  </button>
 
-                {isOpen && (
-                  <div className="faq-answer-content">
-                    <p>{item.answer}</p>
-                  </div>
-                )}
-              </div>
-            );
-          })}
+                  {isOpen && (
+                    <div className="faq-answer-content">
+                      <p>{item.answer}</p>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

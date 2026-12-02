@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 
+import "./styles/global.css";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Problems from "./components/Problems";
@@ -14,7 +15,6 @@ import Footer from "./components/Footer";
 import Testimonials from "./components/Testimonials";
 import NotFound from "./components/NotFound";
 
-import "./styles/global.css";
 import { SERVICE_MODELS } from "./data/serviceModels";
 
 export default function App() {

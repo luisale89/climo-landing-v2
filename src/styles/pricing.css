@@ -1,173 +1,367 @@
 .pricing-header {
-  text-align: center;
-  max-width: 800px;
-  margin: 0 auto 3.5rem auto;
-}
-
-.pricing-badge {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 800;
-  color: var(--climo-teal);
-  background: rgba(19, 155, 151, 0.1);
-  padding: 0.3rem 0.75rem;
-  border-radius: 50px;
-  margin-bottom: 1rem;
-  letter-spacing: 1px;
-}
-
-.pricing-header .section-title {
-  font-size: 2.25rem;
-  color: var(--climo-navy);
-  font-weight: 800;
-  line-height: 1.2;
-  margin-bottom: 1rem;
-}
-
-.pricing-subtitle {
-  font-size: 1.05rem;
-  color: var(--text-muted);
-  line-height: 1.5;
+  max-width: 720px;
+  margin-bottom: 2.75rem;
 }
 
 .pricing-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: stretch;
   gap: 2rem;
-  max-width: 1050px;
-  margin: 0 auto;
 }
 
 .pricing-card {
   background: var(--bg-card);
   border: 1px solid var(--border-light);
-  border-radius: 1.25rem;
-  padding: 2.5rem;
-  box-shadow: var(--shadow-sm);
+  border-radius: 1rem;
+  padding: 2rem;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  height: 100%;
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease,
-    border-color 0.2s ease;
+  min-width: 0;
 }
 
-.pricing-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(19, 155, 151, 0.35);
+/* Diferenciación visual para tarjeta SaaS recurrente */
+.pricing-card--featured {
+  background: linear-gradient(180deg, #f5fbfa 0%, #ffffff 34%);
+  border: 1.5px solid rgba(15, 139, 135, 0.35);
+  border-top: 4px solid var(--climo-teal);
   box-shadow: var(--shadow-md);
 }
 
-.card-icon {
-  width: 52px;
-  height: 52px;
+.pricing-card-meta {
   display: flex;
   align-items: center;
-  justify-content: center;
-  border-radius: 0.75rem;
-  margin-bottom: 1.5rem;
-}
-
-.icon-blue {
-  background: rgba(14, 66, 118, 0.08);
-}
-
-.icon-teal {
-  background: rgba(19, 155, 151, 0.12);
-}
-
-.icon-navy {
-  color: var(--climo-navy);
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--climo-teal);
+  margin-bottom: 1rem;
 }
 
 .icon-teal-color {
   color: var(--climo-teal);
+  flex-shrink: 0;
 }
 
-.pricing-chip {
-  display: inline-block;
-  font-size: 0.7rem;
-  font-weight: 800;
-  color: var(--climo-navy);
-  background: rgba(14, 66, 118, 0.06);
-  padding: 0.35rem 0.8rem;
-  border-radius: 50px;
+/* Encuadre jerárquico del precio */
+.price-lockup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
   margin-bottom: 1rem;
-  letter-spacing: 0.5px;
 }
 
-.teal-chip {
-  color: var(--climo-teal);
-  background: rgba(19, 155, 151, 0.12);
+.price-prefix {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-light);
+  line-height: 1.2;
 }
 
-.price-amount {
-  font-size: 2.25rem;
-  font-weight: 800;
-  color: var(--climo-navy);
-  margin-bottom: 1.25rem;
-  line-height: 1.1;
+.price-row {
   display: flex;
   align-items: baseline;
-  gap: 0.45rem;
+  gap: 0.6rem;
   flex-wrap: wrap;
 }
 
-.price-amount small {
-  font-size: 0.85rem;
+.price-figure {
+  font-size: 3.25rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--climo-dark-navy);
+}
+
+.price-unit {
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
   font-weight: 600;
   color: var(--text-muted);
 }
 
-.pricing-desc,
-.pricing-volume-note {
-  font-size: 0.95rem;
+.pricing-desc {
+  font-size: 0.94rem;
   color: var(--text-muted);
-  line-height: 1.6;
-  margin-bottom: 0.85rem;
+  line-height: 1.58;
+  margin-bottom: 1.35rem;
 }
 
-.pricing-volume-note:last-child,
-.pricing-desc:last-child {
-  margin-bottom: 0;
-}
-
-.pricing-volume-note strong {
-  color: var(--climo-navy);
-  font-weight: 700;
-}
-
-/* Botón CTA Centrado entre ambas tarjetas */
-.pricing-cta-wrapper {
+/* Bloque destacado de garantía / instalación */
+.pricing-guarantee-highlight {
   display: flex;
-  justify-content: center;
-  margin-top: 2.5rem;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.9rem 1.05rem;
+  border-radius: 0.75rem;
+  background-color: #eef7f6;
+  border: 1px solid rgba(15, 139, 135, 0.22);
+  margin-bottom: 1.35rem;
 }
 
-/* 📱 Media Queries para Móviles y Tablets */
-@media (max-width: 768px) {
+/* Checklist CAPEX de entregables */
+.pricing-checklist-block {
+  margin-top: auto;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 1.25rem;
+}
+
+.checklist-heading {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-light);
+  letter-spacing: 0.02em;
+  margin-bottom: 0.9rem;
+}
+
+.pricing-checklist {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-main);
+  line-height: 1.45;
+}
+
+.checklist-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background-color: #e6f4f1;
+  color: #065f46;
+  flex-shrink: 0;
+  margin-top: 0.05rem;
+}
+
+.guarantee-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--climo-teal);
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.guarantee-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.guarantee-copy strong {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--climo-dark-navy);
+  line-height: 1.35;
+}
+
+.guarantee-copy span {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* Tabla de escala por volumen */
+.tier-table {
+  margin-top: auto;
+  border-top: 1px solid var(--border-light);
+  font-variant-numeric: tabular-nums;
+}
+
+.tier-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) auto auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 0.65rem;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 0.86rem;
+  border-radius: 0.55rem;
+}
+
+.tier-row:last-child {
+  border-bottom: none;
+}
+
+.tier-row--sweet-spot {
+  background-color: rgba(15, 139, 135, 0.07);
+  border: 1px solid rgba(15, 139, 135, 0.26);
+  margin: 0.2rem 0;
+}
+
+.tier-range-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  min-width: 0;
+}
+
+.tier-range {
+  font-weight: 700;
+  color: var(--climo-dark-navy);
+  font-variant-numeric: tabular-nums;
+}
+
+.tier-sweet-label {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #065f46;
+}
+
+.tier-discount-cell {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.tier-note {
+  color: var(--text-light);
+  font-size: 0.78rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.tier-discount-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+  background-color: #e6f4f1;
+  color: #065f46;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.tier-price {
+  color: var(--climo-teal);
+  font-weight: 700;
+  font-size: 0.94rem;
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.tier-price span {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-light);
+}
+
+/* Acción directa dentro de la tarjeta SaaS */
+.pricing-card-action {
+  margin-top: 1.15rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.pricing-roi-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--climo-navy);
+  padding: 0.35rem 0.2rem;
+  border-radius: 0.4rem;
+}
+
+.pricing-roi-link:hover {
+  color: var(--climo-teal);
+}
+
+.pricing-roi-link svg {
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pricing-roi-link:hover svg {
+  transform: translateX(3px);
+}
+
+/* Barra ancha de Garantía / Retorno B2B */
+.pricing-enterprise-bar {
+  margin-top: 2rem;
+  padding: 1.5rem 2rem;
+  border-radius: 1rem;
+  background: linear-gradient(105deg, #eef7f6 0%, #f1f5f9 100%);
+  border: 1px solid rgba(15, 139, 135, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.enterprise-bar-copy {
+  min-width: 0;
+}
+
+.enterprise-bar-copy h3 {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--climo-dark-navy);
+  margin-bottom: 0.25rem;
+}
+
+.enterprise-bar-copy p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  max-width: 64ch;
+}
+
+.enterprise-bar-cta {
+  flex-shrink: 0;
+}
+
+@media (max-width: 900px) {
   .pricing-grid {
     grid-template-columns: 1fr;
-    gap: 1.5rem;
   }
 
+  .pricing-enterprise-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 600px) {
   .pricing-card {
-    padding: 1.75rem;
+    padding: 1.5rem;
   }
 
-  .pricing-header .section-title {
-    font-size: 1.75rem;
+  .price-figure {
+    font-size: 2.85rem;
   }
 
-  .price-amount {
-    font-size: 1.85rem;
+  .tier-row {
+    gap: 0.5rem;
+    padding: 0.65rem 0.5rem;
   }
 
-  .pricing-cta-gradient {
+  .enterprise-bar-cta {
     width: 100%;
-    padding: 0.9rem 1.5rem;
   }
 }

@@ -8,7 +8,6 @@ import {
   Send,
   Loader2,
   CheckCircle2,
-  MessageCircle,
 } from "lucide-react";
 import { trackEvent } from "../utils/analytics";
 import { SERVICE_MODELS } from "../data/serviceModels";
@@ -23,7 +22,7 @@ const INITIAL_FORM_STATE = {
 
 export default function ContactForm({ selectedModel, setModel }) {
   const [formData, setFormData] = useState(INITIAL_FORM_STATE);
-  const [botcheck, setBotcheck] = useState(false); // Honeypot anti-spam nativo de Web3Forms
+  const [botcheck, setBotcheck] = useState(false);
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
@@ -34,22 +33,24 @@ export default function ContactForm({ selectedModel, setModel }) {
     if (errorMessage) setErrorMessage("");
   };
 
-  const handleModeloSelect = (value) => {
-    setFormData((prev) => ({ ...prev, modelo: value }));
-  };
-
-  // Validación robusta para correo y teléfono móvil venezolano
+  // Validación robusta para nombre, correo y teléfono móvil venezolano
   const validateFormFields = () => {
-    // 1. Validación de correo
+    const cleanName = formData.nombre.trim();
+    const cleanEmail = formData.email.trim();
+    const cleanPhone = formData.telefono.replace(/\s+/g, "");
+
+    if (cleanName.length < 2) {
+      return "Por favor, ingrese su nombre y apellido.";
+    }
+
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(formData.email)) {
+    if (!emailRegex.test(cleanEmail)) {
       return "Por favor, ingrese un formato de correo electrónico válido.";
     }
 
-    // 2. Validación estricta de teléfono móvil venezolano (+58 o 0 seguido de 414, 424, 416, 426, 412, 422 + 7 dígitos)
     const phoneRegex = /^(\+58|0)(414|424|416|426|412|422)\d{7}$/;
-    if (!phoneRegex.test(formData.telefono.replace(/\s+/g, ""))) {
-      return "Teléfono inválido. Debe usar el formato +584... o 04... (operadores 414, 424, 416, 426, 412, 422). seguido de 7 dígitos";
+    if (!phoneRegex.test(cleanPhone)) {
+      return "Teléfono inválido. Debe usar el formato +584... o 04... (operadores 414, 424, 416, 426, 412, 422) seguido de 7 dígitos.";
     }
 
     return null;
@@ -66,7 +67,6 @@ export default function ContactForm({ selectedModel, setModel }) {
     e.preventDefault();
     setErrorMessage("");
 
-    // Si el campo oculto anti-spam fue marcado por un bot, abortamos silenciosamente
     if (botcheck) return;
 
     const validationError = validateFormFields();
@@ -75,19 +75,36 @@ export default function ContactForm({ selectedModel, setModel }) {
       return;
     }
 
+    const accessKey = (import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || "").trim();
+    if (!accessKey || accessKey === "TU_ACCESS_KEY_DE_WEB3FORMS") {
+      setErrorMessage(
+        "El servicio de envío de formularios no está configurado en este entorno. Escríbanos directamente a contacto@climo.com.ve.",
+      );
+      trackEvent("lead_form_error", { reason: "missing_access_key" });
+      return;
+    }
+
+    const cleanName = formData.nombre.trim();
+    const cleanEmail = formData.email.trim();
+    const cleanPhone = formData.telefono.trim();
+    const emailDomain = cleanEmail.split("@")[1] || "unknown";
+
     setLoading(true);
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 12000);
 
     try {
-      // Construimos el payload para Web3Forms combinando la clave de acceso y el state
       const payload = {
-        access_key:
-          import.meta.env.VITE_WEB3FORMS_ACCESS_KEY ||
-          "TU_ACCESS_KEY_DE_WEB3FORMS",
-        subject: `Nuevo Lead Piloto CLIMO - ${formData.nombre}`,
+        access_key: accessKey,
+        subject: `Nuevo Lead Piloto CLIMO - ${cleanName}`,
         from_name: "CLIMO LP FORM",
-        replyto: formData.email,
+        replyto: cleanEmail,
+        name: cleanName,
+        nombre: cleanName,
+        email: cleanEmail,
+        telefono: cleanPhone,
+        equipos: formData.equipos,
         modelo: selectedModel,
-        ...formData,
       };
 
       const response = await fetch("https://api.web3forms.com/submit", {
@@ -97,61 +114,76 @@ export default function ContactForm({ selectedModel, setModel }) {
           Accept: "application/json",
         },
         body: JSON.stringify(payload),
+        signal: controller.signal,
       });
 
       const result = await response.json();
 
-      if (result.success) {
-        // Evento de Conversión Principal en GA4 / GTM
+      if (response.ok && result.success) {
         trackEvent("lead_form_submitted", {
-          empresa_email: formData.email,
+          email_domain: emailDomain,
           equipos_piloto: formData.equipos,
           modelo_preferido: selectedModel,
         });
 
+        setFormData((prev) => ({
+          ...prev,
+          nombre: cleanName,
+          email: cleanEmail,
+          telefono: cleanPhone,
+        }));
         setSuccess(true);
       } else {
+        trackEvent("lead_form_error", { reason: "api_rejected" });
         setErrorMessage(
-          result.message ||
-            "No se pudo procesar su solicitud. Por favor, intente nuevamente.",
+          "No se pudo procesar su solicitud en este momento. Intente nuevamente o escríbanos a contacto@climo.com.ve.",
         );
       }
-    } catch (error) {
+    } catch (err) {
+      const isTimeout = err && err.name === "AbortError";
+      trackEvent("lead_form_error", {
+        reason: isTimeout ? "timeout" : "network_error",
+      });
       setErrorMessage(
-        "Error de conexión al enviar la solicitud. Verifique su internet o contáctenos por WhatsApp.",
+        isTimeout
+          ? "La solicitud tardó demasiado en responder. Verifique su conexión o escríbanos a contacto@climo.com.ve."
+          : "Error de conexión al enviar la solicitud. Verifique su internet o contáctenos en contacto@climo.com.ve.",
       );
     } finally {
+      clearTimeout(timeoutId);
       setLoading(false);
     }
   }
 
   return (
-    <section id="contacto" className="section-padding bg-subtle">
+    <section id="contacto" className="section-padding bg-light">
       <div className="container">
         <div className="contact-card">
-          {/* Header */}
           <div className="contact-header">
-            <span className="contact-badge">PRUEBA DE CONCEPTO PILOTO</span>
+            <div className="section-kicker">
+              <span>08</span>
+              <span aria-hidden="true">·</span>
+              <span>Prueba de Concepto Piloto</span>
+            </div>
             <h2 className="section-title">
               Solicite su Demo Piloto sin compromiso
             </h2>
             <p className="contact-subtitle">
               Conecte sus primeros equipos y compruebe las{" "}
-              <strong>ventajas operativas CLIMO</strong> en su propia
-              infraestructura.
+              <strong>ventajas operativas de CLIMO</strong> directamente en su
+              propia infraestructura.
             </p>
             {errorMessage && (
-              <div className="form-error-banner full-width" role="alert">
+              <div className="form-error-banner" role="alert">
                 <span>{errorMessage}</span>
               </div>
             )}
           </div>
 
-          {/* Vista de Éxito */}
           {success ? (
             <div className="contact-success-box">
-              <CheckCircle2 size={48} className="success-icon" />
-              <h3>¡Solicitud Recibida con Éxito!</h3>
+              <CheckCircle2 size={44} className="success-icon" />
+              <h3>¡Solicitud recibida con éxito!</h3>
               <p>
                 Un especialista técnico se pondrá en contacto al correo{" "}
                 <strong>{formData.email}</strong> o al teléfono{" "}
@@ -167,9 +199,7 @@ export default function ContactForm({ selectedModel, setModel }) {
               </button>
             </div>
           ) : (
-            /* Formulario Principal */
             <form onSubmit={handleSubmit} className="contact-form-grid">
-              {/* Campo Honeypot invisible para evitar spam sin usar CAPTCHAs intrusivos */}
               <input
                 type="checkbox"
                 name="botcheck"
@@ -180,11 +210,10 @@ export default function ContactForm({ selectedModel, setModel }) {
                 autoComplete="off"
               />
 
-              {/* Campo 1: Nombre */}
               <div className="form-group">
                 <label htmlFor="nombre">
-                  <User size={16} className="label-icon" />
-                  <span>NOMBRE Y APELLIDO</span>
+                  <User size={15} className="label-icon" />
+                  <span>Nombre y Apellido</span>
                 </label>
                 <input
                   type="text"
@@ -199,11 +228,10 @@ export default function ContactForm({ selectedModel, setModel }) {
                 />
               </div>
 
-              {/* Campo 2: Correo */}
               <div className="form-group">
                 <label htmlFor="email">
-                  <Mail size={16} className="label-icon" />
-                  <span>CORREO CORPORATIVO</span>
+                  <Mail size={15} className="label-icon" />
+                  <span>Correo Corporativo</span>
                 </label>
                 <input
                   type="email"
@@ -218,11 +246,10 @@ export default function ContactForm({ selectedModel, setModel }) {
                 />
               </div>
 
-              {/* Campo 3: Teléfono */}
               <div className="form-group">
                 <label htmlFor="telefono">
-                  <Phone size={16} className="label-icon" />
-                  <span>TELÉFONO DE CONTACTO</span>
+                  <Phone size={15} className="label-icon" />
+                  <span>Teléfono de Contacto</span>
                 </label>
                 <input
                   type="tel"
@@ -237,11 +264,10 @@ export default function ContactForm({ selectedModel, setModel }) {
                 />
               </div>
 
-              {/* Campo 4: Equipos a conectar */}
               <div className="form-group">
                 <label htmlFor="equipos">
-                  <Cpu size={16} className="label-icon" />
-                  <span>EQUIPOS A CONECTAR EN PILOTO</span>
+                  <Cpu size={15} className="label-icon" />
+                  <span>Equipos a conectar en piloto</span>
                 </label>
                 <select
                   id="equipos"
@@ -266,69 +292,68 @@ export default function ContactForm({ selectedModel, setModel }) {
                 </select>
               </div>
 
-              {/* Campo 5: Modelo de Interés */}
               <div className="form-group full-width">
-                <label>
-                  <Layers size={16} className="label-icon" />
-                  <span>MODELO DE INTERÉS</span>
-                </label>
+                <span className="field-label-span">
+                  <Layers size={15} className="label-icon" />
+                  <span>Modelo de interés</span>
+                </span>
                 <div className="model-radio-grid">
-                  <div
+                  <button
+                    type="button"
+                    disabled={loading}
                     className={`radio-card ${
                       selectedModel === SERVICE_MODELS.smart_service
                         ? "selected"
                         : ""
                     }`}
-                    onClick={() =>
-                      !loading && setModel(SERVICE_MODELS.smart_service)
-                    }
+                    onClick={() => setModel(SERVICE_MODELS.smart_service)}
                   >
                     <span className="radio-label">
                       Coordinación de Mis Contratistas
                     </span>
-                    <div className="radio-circle">
+                    <div className="radio-circle" aria-hidden="true">
                       {selectedModel === SERVICE_MODELS.smart_service && (
                         <div className="radio-dot" />
                       )}
                     </div>
-                  </div>
+                  </button>
 
-                  <div
+                  <button
+                    type="button"
+                    disabled={loading}
                     className={`radio-card ${
                       selectedModel === SERVICE_MODELS.integral_service
                         ? "selected"
                         : ""
                     }`}
-                    onClick={() =>
-                      !loading && setModel(SERVICE_MODELS.integral_service)
-                    }
+                    onClick={() => setModel(SERVICE_MODELS.integral_service)}
                   >
                     <span className="radio-label">
                       Gestión Integral Llave en Mano
                     </span>
-                    <div className="radio-circle">
+                    <div className="radio-circle" aria-hidden="true">
                       {selectedModel === SERVICE_MODELS.integral_service && (
                         <div className="radio-dot" />
                       )}
                     </div>
-                  </div>
+                  </button>
                 </div>
               </div>
 
-              {/* Botones de Acción */}
               <div className="form-group full-width">
-                <button type="submit" className="btn-cta" disabled={loading}>
+                <button
+                  type="submit"
+                  className="btn-cta btn-submit-full"
+                  disabled={loading}
+                >
                   {loading ? (
                     <>
-                      <Loader2
-                        size={18}
-                        className="spinner-icon animate-spin"
-                      />
+                      <Loader2 size={18} className="animate-spin" />
                       <span>Enviando solicitud...</span>
                     </>
                   ) : (
                     <>
-                      <Send size={18} />
+                      <Send size={17} />
                       <span>Solicitar Evaluación y Piloto sin Costo</span>
                     </>
                   )}
