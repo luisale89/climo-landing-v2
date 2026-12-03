@@ -15,7 +15,7 @@ import "../styles/solution.css";
 const LOAD_PRESETS = [
   {
     id: "low",
-    label: "Baja Afluencia (18%)",
+    label: "Baja Afluencia",
     loadPct: 48,
     setpoint: "24.5 °C",
     modeLabel: "Modo ECO / Ahorro activo",
@@ -24,16 +24,16 @@ const LOAD_PRESETS = [
   },
   {
     id: "medium",
-    label: "Operación Media (55%)",
+    label: "Operación Media",
     loadPct: 73,
     setpoint: "23.0 °C",
-    modeLabel: "Modo Balance",
+    modeLabel: "Modo Balance / Rotación",
     modeTone: "balance",
     note: "Modulación equilibrada y rotación entre unidades de la sede",
   },
   {
     id: "peak",
-    label: "Hora Pico (88%)",
+    label: "Hora Pico",
     loadPct: 96,
     setpoint: "21.5 °C",
     modeLabel: "Modo Confort / Demanda",
@@ -43,7 +43,7 @@ const LOAD_PRESETS = [
 ];
 
 export default function Solution() {
-  const [presetId, setPresetId] = useState("medium");
+  const [presetId, setPresetId] = useState("peak");
   const activePreset =
     LOAD_PRESETS.find((item) => item.id === presetId) || LOAD_PRESETS[1];
 
@@ -140,8 +140,8 @@ export default function Solution() {
                 </span>
                 <h3>Medición continua no invasiva</h3>
                 <p>
-                  Captura de corriente del compresor, temperaturas de retorno e
-                  inyección y densidad de ocupación sin romper garantías.
+                  Captura de corriente, temperaturas de retorno e inyección y
+                  densidad de ocupación sin romper garantías.
                 </p>
                 <div className="pipeline-metrics-grid">
                   <span>

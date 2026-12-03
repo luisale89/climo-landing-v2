@@ -19,16 +19,26 @@ const IMPLEMENTATION_INCLUDES = [
 ];
 
 const VOLUME_TIERS = [
-  { range: "1 – 10 equipos", price: "$12", discount: null, note: "Tarifa estándar" },
+  {
+    range: "1 – 10 equipos",
+    price: "$12",
+    discount: null,
+    note: "Tarifa estándar",
+  },
   { range: "11 – 30 equipos", price: "$9", discount: "-25%", sweetSpot: false },
   {
     range: "31 – 90 equipos",
     price: "$8",
     discount: "-33%",
     sweetSpot: true,
-    badgeLabel: "Más común en cadenas",
+    badgeLabel: "Más frecuente",
   },
-  { range: "91 – 200 equipos", price: "$7", discount: "-42%", sweetSpot: false },
+  {
+    range: "91 – 200 equipos",
+    price: "$7",
+    discount: "-42%",
+    sweetSpot: false,
+  },
   { range: "200+ equipos", price: "$6", discount: "-50%", sweetSpot: false },
 ];
 
@@ -59,13 +69,13 @@ export default function Pricing() {
           <h2 className="section-title">Precios escalables por unidad</h2>
           <p className="section-subtitle">
             El servicio combina <strong>dos componentes complementarios</strong>
-            : una implementación inicial única para equipar cada equipo y una
-            cuota mensual operativa que baja conforme crece su flota.
+            : una implementación inicial única para cada equipo y una cuota
+            mensual operativa que baja conforme crece su flota.
           </p>
 
           <div className="pricing-formula-bar">
             <span className="formula-step mono-metric">
-              1. Monto único (desde $120)
+              1. Monto Inicial (desde $120)
             </span>
             <Plus size={15} className="formula-plus" aria-hidden="true" />
             <span className="formula-step mono-metric">
@@ -78,18 +88,20 @@ export default function Pricing() {
           {/* Paso 1: Setup Fee obligatorio (CAPEX) */}
           <div className="pricing-card pricing-card--setup">
             <div className="pricing-step-badge mono-metric">
-              Paso 1 · Requisito inicial obligatorio
+              Paso 1 · Setup Fee (CAPEX)
             </div>
 
             <div className="pricing-card-meta">
-              <Wrench size={18} className="icon-teal-color" aria-hidden="true" />
-              <span>Implementación y puesta en marcha · Pago único</span>
+              <Wrench
+                size={18}
+                className="icon-teal-color"
+                aria-hidden="true"
+              />
+              <span>Instalación y puesta en marcha · Pago inicial único</span>
             </div>
 
             <div className="price-lockup">
-              <span className="price-prefix">
-                Inversión de arranque desde
-              </span>
+              <span className="price-prefix">Desde</span>
               <div className="price-row">
                 <span className="price-figure mono-metric">$120</span>
                 <span className="price-unit">USD / unidad (1 sola vez)</span>
@@ -99,7 +111,7 @@ export default function Pricing() {
             <p className="pricing-desc">
               Monto requerido por equipo para cubrir hardware, montaje y
               calibración inicial. Varía según capacidad (TR) y arquitectura
-              (Split, Paquete, Chiller).
+              (Split, Compacto, Chiller, etc).
             </p>
 
             <div className="pricing-guarantee-highlight">
@@ -108,8 +120,12 @@ export default function Pricing() {
                 <ShieldCheck size={16} />
               </div>
               <div className="guarantee-copy">
-                <strong>Instalación en &lt; 45 min · Sin pérdida de garantía</strong>
-                <span>Montaje externo no invasivo sin intervenir refrigerante</span>
+                <strong>
+                  Instalación en &lt; 45 min · Sin pérdida de garantía
+                </strong>
+                <span>
+                  Montaje externo no invasivo sin intervenir refrigerante
+                </span>
               </div>
             </div>
 
@@ -142,7 +158,7 @@ export default function Pricing() {
           {/* Paso 2: Suscripción SaaS (OPEX) + Escala por volumen */}
           <div className="pricing-card pricing-card--featured">
             <div className="pricing-step-badge pricing-step-badge--teal mono-metric">
-              Paso 2 · Operación continua
+              Paso 2 · Operación continua (OPEX)
             </div>
 
             <div className="pricing-card-meta">
@@ -180,7 +196,9 @@ export default function Pricing() {
                   <div className="tier-range-cell" role="cell">
                     <span className="tier-range mono-metric">{tier.range}</span>
                     {tier.badgeLabel && (
-                      <span className="tier-sweet-label">{tier.badgeLabel}</span>
+                      <span className="tier-sweet-label">
+                        {tier.badgeLabel}
+                      </span>
                     )}
                   </div>
 
@@ -218,10 +236,11 @@ export default function Pricing() {
         {/* Barra de Garantía / Retorno B2B integrada */}
         <div className="pricing-enterprise-bar">
           <div className="enterprise-bar-copy">
-            <h3>¿Tienes más de 10 sedes o equipos de gran tonelaje?</h3>
+            <h3>¿Tu operación requiere soluciones a medida?</h3>
             <p>
               Calcula el retorno de inversión exacto considerando implementación
-              inicial, ahorro energético y prevención de fallas de compresor.
+              inicial, ahorro energético y prevención de fallas según tu
+              infraestructura.
             </p>
           </div>
           <a

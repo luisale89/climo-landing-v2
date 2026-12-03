@@ -7,11 +7,13 @@ import "../styles/hero.css";
 
 const CLIENT_TYPES = [
   "Farmacias",
-  "Tiendas de Retail",
+  "Retail & Tiendas",
   "Centros Comerciales",
   "Hoteles",
-  "Edificios Corporativos",
   "Supermercados",
+  "Hospitales & Clínicas",
+  "Gimnasios",
+  "Edificios Corporativos",
 ];
 
 const HERO_METRICS = [
@@ -100,7 +102,9 @@ export default function Hero() {
 
             <h1 className="hero-title">
               Control IoT y mantenimiento predictivo para{" "}
-              <span className="highlight-teal">flotas de climatización.</span>
+              <span className="highlight-teal">
+                flotas de climatización y aire acondicionado
+              </span>
             </h1>
 
             <p className="hero-description">

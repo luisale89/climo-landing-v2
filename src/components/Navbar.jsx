@@ -77,7 +77,7 @@ export default function Navbar() {
               className={`nav-link ${activeSection === "modelos" ? "active" : ""}`}
               onClick={() => handleNavClick("modelos")}
             >
-              Modelos
+              Servicios
             </a>
             <a
               href="#precios"

@@ -79,13 +79,16 @@ export default function Testimonials() {
           </div>
           <h2 className="section-title">Avalado por operadores y gerentes</h2>
           <p className="testimonials-subtitle">
-            Así optimizan sus redes de climatización y refrigeración empresas
-            comerciales en Venezuela con la plataforma CLIMO.
+            Así optimizan sus redes de climatización y aire acondicionado en
+            empresas comerciales en Venezuela con la plataforma CLIMO.
           </p>
         </div>
 
         {/* Franja limpia de sectores atendidos (reemplaza ticker roto) */}
-        <div className="sectors-strip" aria-label="Sectores comerciales atendidos">
+        <div
+          className="sectors-strip"
+          aria-label="Sectores comerciales atendidos"
+        >
           <span className="sectors-label">Sectores atendidos:</span>
           <div className="sectors-list">
             {ACTIVE_SECTORS.map((sector, idx) => (

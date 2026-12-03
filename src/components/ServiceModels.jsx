@@ -19,15 +19,15 @@ export default function ServiceModels({ onSelectModel }) {
           <div className="section-kicker">
             <span>03</span>
             <span aria-hidden="true">·</span>
-            <span>Modelos de Implementación</span>
+            <span>Modelos de Servicio</span>
           </div>
           <h2 className="section-title">
             Dos esquemas operativos adaptados a su estructura
           </h2>
           <p className="section-subtitle">
             Integre nuestra capa de telemetría sobre sus contratistas actuales o
-            delegue la operación técnica completa bajo un solo acuerdo de nivel
-            de servicio.
+            delegue la operación técnica completa bajo un solo Acuerdo de Nivel
+            de Servicio (ANS).
           </p>
         </div>
 
@@ -65,7 +65,9 @@ export default function ServiceModels({ onSelectModel }) {
               <ul className="model-list">
                 <li>
                   <Check size={17} className="check-icon" />
-                  <span>Conserva sus proveedores de mantenimiento actuales</span>
+                  <span>
+                    Conserva sus proveedores de mantenimiento actuales
+                  </span>
                 </li>
                 <li>
                   <Check size={17} className="check-icon" />

@@ -33,8 +33,14 @@ export default function ClimoLogo({ variant = "light", size = 32 }) {
             y2="60"
             gradientUnits="userSpaceOnUse"
           >
-            <stop offset="0%" stopColor={isDarkSurface ? "#102347" : "#0B132B"} />
-            <stop offset="100%" stopColor={isDarkSurface ? "#0F8B87" : "#0E4276"} />
+            <stop
+              offset="0%"
+              stopColor={isDarkSurface ? "#102347" : "#0B132B"}
+            />
+            <stop
+              offset="100%"
+              stopColor={isDarkSurface ? "#0F8B87" : "#0E4276"}
+            />
           </linearGradient>
         </defs>
 
@@ -53,7 +59,11 @@ export default function ClimoLogo({ variant = "light", size = 32 }) {
           width="58.5"
           height="58.5"
           rx="14.25"
-          stroke={isDarkSurface ? "rgba(45, 212, 191, 0.45)" : "rgba(45, 212, 191, 0.3)"}
+          stroke={
+            isDarkSurface
+              ? "rgba(45, 212, 191, 0.45)"
+              : "rgba(45, 212, 191, 0.3)"
+          }
           strokeWidth="1.5"
         />
 

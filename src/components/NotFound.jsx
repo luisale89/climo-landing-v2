@@ -98,7 +98,9 @@ export default function NotFound() {
           <div className="not-found-copy">
             <div className="not-found-eyebrow">
               <Compass size={15} aria-hidden="true" />
-              <span className="mono-metric">Error 404 · Ruta no disponible</span>
+              <span className="mono-metric">
+                Error 404 · Ruta no disponible
+              </span>
             </div>
 
             <h1 className="not-found-title">

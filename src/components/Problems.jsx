@@ -1,11 +1,5 @@
 import React from "react";
-import {
-  Zap,
-  CalendarSync,
-  Users,
-  ShieldAlert,
-  ArrowDown,
-} from "lucide-react";
+import { Zap, CalendarSync, Users, ShieldAlert, ArrowDown } from "lucide-react";
 import "../styles/problems.css";
 
 export default function Problems() {
@@ -179,7 +173,8 @@ export default function Problems() {
                 Solución no invasiva · Flota existente
               </span>
               <h3>
-                Dejar de operar a ciegas no requiere cambiar sus equipos actuales
+                Dejar de operar a ciegas no requiere cambiar sus equipos
+                actuales
               </h3>
               <p>
                 Telemetría externa, control por ocupación real y diagnóstico

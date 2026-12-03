@@ -208,7 +208,9 @@ export default function RoiCalculator() {
                   className="custom-slider teal-slider"
                 />
                 <div className="slider-meta">
-                  <span>Impacto estimado: 25% ahorro por servicio condicional</span>
+                  <span>
+                    Impacto estimado: 25% ahorro por servicio condicional
+                  </span>
                 </div>
               </div>
 
@@ -255,7 +257,8 @@ export default function RoiCalculator() {
                 <div className="mini-card">
                   <small>Ahorro mantenimiento (25%)</small>
                   <div className="mini-amount mono-metric">
-                    ${Math.round(ahorroMantenimientoMes).toLocaleString("en-US")}{" "}
+                    $
+                    {Math.round(ahorroMantenimientoMes).toLocaleString("en-US")}{" "}
                     <span>/mes</span>
                   </div>
                   <span className="mini-subtext">Por servicio condicional</span>
