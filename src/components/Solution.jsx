@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Zap,
   Thermometer,
@@ -8,6 +8,7 @@ import {
   Bell,
   Cpu,
   WifiOff,
+  Info,
 } from "lucide-react";
 import iotHardwareImg from "../assets/images/iot_sensor_hardware_1796156694157.jpg";
 import "../styles/solution.css";
@@ -42,10 +43,150 @@ const LOAD_PRESETS = [
   },
 ];
 
+const SENSING_METRICS = [
+  {
+    id: "sensing-current",
+    label: "Corriente (CT)",
+    icon: Zap,
+    iconClass: "icon-amber",
+    align: "start",
+    tooltip:
+      "Corriente eléctrica del motor soplador del evaporador, medición no invasiva y sin interferencias a la operación.",
+  },
+  {
+    id: "sensing-delta",
+    label: "Delta Térmico",
+    icon: Thermometer,
+    iconClass: "icon-red",
+    align: "center",
+    tooltip:
+      "Salto térmico del evaporador (T.entrada - T.salida), y temperaturas del tubo de cobre del evaporador.",
+  },
+  {
+    id: "sensing-radar",
+    label: "Ocupación Radar",
+    icon: Users,
+    iconClass: "icon-navy",
+    align: "end",
+    tooltip:
+      "Sensor radar mmWave que mide densidad y movimiento en tiempo real sin cámaras ni datos biométricos, 100% privacidad.",
+  },
+];
+
+const DIAGNOSTIC_METRICS = [
+  {
+    id: "diag-efficiency",
+    label: "Tendencia de eficiencia",
+    icon: TrendingUp,
+    iconClass: "icon-teal",
+    align: "start",
+    tooltip:
+      "Seguimiento histórico entre demanda eléctrica y capacidad de enfriamiento para detectar pérdida progresiva de rendimiento.",
+  },
+  {
+    id: "diag-alerts",
+    label: "Alertas tempranas",
+    icon: Bell,
+    iconClass: "icon-purple",
+    align: "center",
+    tooltip:
+      "Notificaciones automáticas ante picos de amperaje, congelamiento en tubería o caída del delta térmico antes de una falla.",
+  },
+  {
+    id: "diag-dispatch",
+    label: "Despacho por condición",
+    icon: Wrench,
+    iconClass: "icon-navy",
+    align: "end",
+    tooltip:
+      "Órdenes técnicas emitidas solo cuando la telemetría evidencia desgaste real, eliminando visitas preventivas por calendario.",
+  },
+];
+
+function PipelineMetricsGrid({
+  metrics,
+  openTooltipId,
+  onToggleTooltip,
+}) {
+  return (
+    <div className="pipeline-metrics-grid">
+      {metrics.map((metric) => {
+        const Icon = metric.icon;
+        const isOpen = openTooltipId === metric.id;
+        const tooltipId = `tooltip-${metric.id}`;
+
+        return (
+          <div
+            key={metric.id}
+            data-pipeline-metric
+            className={`pipeline-metric-item ${isOpen ? "is-open" : ""}`}
+          >
+            <button
+              type="button"
+              className="pipeline-metric-trigger"
+              aria-expanded={isOpen}
+              aria-describedby={tooltipId}
+              onClick={() => onToggleTooltip(metric.id)}
+            >
+              <Icon size={14} className={metric.iconClass} aria-hidden="true" />
+              <span className="pipeline-metric-label">{metric.label}</span>
+              <Info
+                size={12}
+                className="pipeline-metric-info-icon"
+                aria-hidden="true"
+              />
+            </button>
+            <div
+              id={tooltipId}
+              role="tooltip"
+              className={`pipeline-tooltip pipeline-tooltip--${metric.align}`}
+            >
+              {metric.tooltip}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 export default function Solution() {
   const [presetId, setPresetId] = useState("peak");
+  const [openTooltipId, setOpenTooltipId] = useState(null);
+
   const activePreset =
     LOAD_PRESETS.find((item) => item.id === presetId) || LOAD_PRESETS[1];
+
+  useEffect(() => {
+    if (!openTooltipId) return undefined;
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setOpenTooltipId(null);
+      }
+    };
+
+    const handlePointerDown = (event) => {
+      if (!event.target.closest("[data-pipeline-metric]")) {
+        setOpenTooltipId(null);
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    document.addEventListener("pointerdown", handlePointerDown);
+
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("pointerdown", handlePointerDown);
+    };
+  }, [openTooltipId]);
+
+  const handleToggleTooltip = (metricId) => {
+    setOpenTooltipId((prev) => (prev === metricId ? null : metricId));
+  };
+
+  const isStep1Open = SENSING_METRICS.some((m) => m.id === openTooltipId);
+  const isStep3Open = DIAGNOSTIC_METRICS.some((m) => m.id === openTooltipId);
 
   return (
     <section id="tecnologia" className="section-padding bg-light">
@@ -132,7 +273,9 @@ export default function Solution() {
           {/* Columna Derecha: Flujo operativo de 3 etapas */}
           <div className="pipeline-stack">
             {/* Paso 01 */}
-            <div className="pipeline-step">
+            <div
+              className={`pipeline-step ${isStep1Open ? "has-tooltip-open" : ""}`}
+            >
               <div className="pipeline-step-num mono-metric">01</div>
               <div className="pipeline-step-content">
                 <span className="pipeline-step-kicker mono-metric">
@@ -143,24 +286,11 @@ export default function Solution() {
                   Captura de corriente, temperaturas de retorno e inyección y
                   densidad de ocupación sin romper garantías.
                 </p>
-                <div className="pipeline-metrics-grid">
-                  <span>
-                    <Zap size={14} className="icon-amber" aria-hidden="true" />
-                    <span>Corriente (CT)</span>
-                  </span>
-                  <span>
-                    <Thermometer
-                      size={14}
-                      className="icon-red"
-                      aria-hidden="true"
-                    />
-                    <span>Delta Térmico</span>
-                  </span>
-                  <span>
-                    <Users size={14} className="icon-navy" aria-hidden="true" />
-                    <span>Ocupación Radar</span>
-                  </span>
-                </div>
+                <PipelineMetricsGrid
+                  metrics={SENSING_METRICS}
+                  openTooltipId={openTooltipId}
+                  onToggleTooltip={handleToggleTooltip}
+                />
               </div>
             </div>
 
@@ -228,7 +358,9 @@ export default function Solution() {
             </div>
 
             {/* Paso 03 */}
-            <div className="pipeline-step">
+            <div
+              className={`pipeline-step ${isStep3Open ? "has-tooltip-open" : ""}`}
+            >
               <div className="pipeline-step-num mono-metric">03</div>
               <div className="pipeline-step-content">
                 <span className="pipeline-step-kicker mono-metric">
@@ -240,32 +372,11 @@ export default function Solution() {
                   que el compresor falle, reemplazando las visitas por
                   calendario con despachos por condición real.
                 </p>
-                <div className="pipeline-metrics-grid">
-                  <span>
-                    <TrendingUp
-                      size={14}
-                      className="icon-teal"
-                      aria-hidden="true"
-                    />
-                    <span>Tendencia de eficiencia</span>
-                  </span>
-                  <span>
-                    <Bell
-                      size={14}
-                      className="icon-purple"
-                      aria-hidden="true"
-                    />
-                    <span>Alertas tempranas</span>
-                  </span>
-                  <span>
-                    <Wrench
-                      size={14}
-                      className="icon-navy"
-                      aria-hidden="true"
-                    />
-                    <span>Despacho por condición</span>
-                  </span>
-                </div>
+                <PipelineMetricsGrid
+                  metrics={DIAGNOSTIC_METRICS}
+                  openTooltipId={openTooltipId}
+                  onToggleTooltip={handleToggleTooltip}
+                />
               </div>
             </div>
           </div>

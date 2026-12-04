@@ -18,6 +18,18 @@ function injectSchemaOrg() {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), injectSchemaOrg()],
+  resolve: {
+    dedupe: ["react", "react-dom"],
+  },
+  optimizeDeps: {
+    include: [
+      "react",
+      "react-dom",
+      "react-dom/client",
+      "react-router-dom",
+      "lucide-react",
+    ],
+  },
   server: {
     host: "0.0.0.0",
     port: 3000,

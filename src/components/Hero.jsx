@@ -11,8 +11,7 @@ const CLIENT_TYPES = [
   "Centros Comerciales",
   "Hoteles",
   "Supermercados",
-  "Hospitales & Clínicas",
-  "Gimnasios",
+  "Clínicas y Centros Médicos",
   "Edificios Corporativos",
 ];
 
@@ -90,8 +89,10 @@ export default function Hero() {
           {/* Columna Izquierda: Propuesta de Valor */}
           <div className="hero-content">
             <div className="hero-kicker">
-              <span>Telemetría y Control IoT</span>
-              <span aria-hidden="true">·</span>
+              <span className="kicker-prefix">Telemetría y Control IoT</span>
+              <span className="kicker-separator" aria-hidden="true">
+                ·
+              </span>
               <strong className="typewriter-text" translate="no">
                 <span>{displayText}</span>
                 <span className="cursor" aria-hidden="true">

@@ -3,6 +3,10 @@ import React from "react";
 export default function ClimoLogo({ variant = "light", size = 32 }) {
   const isDarkSurface = variant === "dark";
   const wordmarkColor = isDarkSurface ? "#FFFFFF" : "#0B132B";
+  const accentMColor = isDarkSurface ? "#2DD4BF" : "#0F8B87";
+  const accentMShadow = isDarkSurface
+    ? "0 0 14px rgba(45, 212, 191, 0.45), 0 2px 4px rgba(0, 0, 0, 0.35)"
+    : "0 2px 8px rgba(15, 139, 135, 0.28), 0 1px 2px rgba(11, 19, 43, 0.12)";
 
   return (
     <span
@@ -103,7 +107,7 @@ export default function ClimoLogo({ variant = "light", size = 32 }) {
           color: wordmarkColor,
         }}
       >
-        CLIMO
+        CLI<span style={{ color: accentMColor, textShadow: accentMShadow }}>M</span>O
       </span>
     </span>
   );
