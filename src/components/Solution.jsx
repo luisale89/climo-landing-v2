@@ -274,7 +274,7 @@ export default function Solution() {
           <div className="pipeline-stack">
             {/* Paso 01 */}
             <div
-              className={`pipeline-step ${isStep1Open ? "has-tooltip-open" : ""}`}
+              className={`pipeline-step pipeline-step--sensing ${isStep1Open ? "has-tooltip-open" : ""}`}
             >
               <div className="pipeline-step-num mono-metric">01</div>
               <div className="pipeline-step-content">
@@ -359,7 +359,7 @@ export default function Solution() {
 
             {/* Paso 03 */}
             <div
-              className={`pipeline-step ${isStep3Open ? "has-tooltip-open" : ""}`}
+              className={`pipeline-step pipeline-step--diagnostic ${isStep3Open ? "has-tooltip-open" : ""}`}
             >
               <div className="pipeline-step-num mono-metric">03</div>
               <div className="pipeline-step-content">

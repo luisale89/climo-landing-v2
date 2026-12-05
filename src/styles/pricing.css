@@ -383,8 +383,9 @@
   margin-top: 2rem;
   padding: 1.5rem 2rem;
   border-radius: 1rem;
-  background: linear-gradient(105deg, #eef7f6 0%, #f1f5f9 100%);
-  border: 1px solid rgba(15, 139, 135, 0.22);
+  background: linear-gradient(105deg, var(--climo-purple-soft) 0%, #eef7f6 100%);
+  border: 1px solid var(--climo-purple-border);
+  border-left: 4px solid var(--climo-purple);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -393,6 +394,15 @@
 
 .enterprise-bar-copy {
   min-width: 0;
+}
+
+.enterprise-kicker {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--climo-purple);
+  letter-spacing: 0.02em;
+  margin-bottom: 0.3rem;
 }
 
 .enterprise-bar-copy h3 {

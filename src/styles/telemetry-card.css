@@ -133,6 +133,11 @@
   color: #d97706;
 }
 
+.icon-purple {
+  color: var(--climo-purple);
+  flex-shrink: 0;
+}
+
 .metric-sub {
   display: block;
   font-size: 0.74rem;
@@ -144,6 +149,7 @@
 .mechanical-health-box {
   background: var(--bg-body);
   border: 1px solid var(--border-light);
+  border-left: 3px solid var(--climo-purple);
   border-radius: 0.75rem;
   padding: 0.95rem 1rem;
   margin-bottom: 1rem;
@@ -158,6 +164,12 @@
   font-weight: 700;
   color: var(--climo-dark-navy);
   margin-bottom: 0.55rem;
+}
+
+.health-title-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
 }
 
 .health-optimal {
@@ -184,7 +196,7 @@
 }
 
 .fill-optimal {
-  background: linear-gradient(90deg, #059669 0%, var(--climo-teal) 100%);
+  background: linear-gradient(90deg, var(--climo-navy) 0%, var(--climo-teal) 58%, var(--climo-purple) 100%);
 }
 
 .fill-warning {

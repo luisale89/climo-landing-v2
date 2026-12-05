@@ -108,7 +108,7 @@ export default function ServiceModels({ onSelectModel }) {
 
             <div className="model-body">
               <div className="model-meta-line featured-meta">
-                <span>Recomendado</span>
+                <span className="featured-recommended-tag">Recomendado</span>
                 <span aria-hidden="true">·</span>
                 <span>Gestión Integral Llave en Mano</span>
               </div>

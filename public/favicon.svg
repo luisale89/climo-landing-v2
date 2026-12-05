@@ -1,14 +1,14 @@
 <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="climoFavGrad" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0B132B"/>
-      <stop offset="100%" stop-color="#0E4276"/>
+      <stop offset="0%" stop-color="#123A6B"/>
+      <stop offset="100%" stop-color="#1E60A8"/>
     </linearGradient>
   </defs>
   <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#climoFavGrad)"/>
-  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="14.25" stroke="#2DD4BF" stroke-opacity="0.32" stroke-width="1.5"/>
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="14.25" stroke="#2DD4BF" stroke-opacity="0.78" stroke-width="1.75"/>
   <path d="M 41.29 17.84 A 17.5 17.5 0 1 0 41.29 46.16" stroke="#FFFFFF" stroke-width="6.2" stroke-linecap="round"/>
-  <circle cx="31" cy="32" r="4.5" fill="#2DD4BF"/>
-  <path d="M 40.12 25.85 A 11 11 0 0 1 40.12 38.15" stroke="#2DD4BF" stroke-width="4" stroke-linecap="round" stroke-opacity="0.6"/>
-  <path d="M 46.99 24.88 A 17.5 17.5 0 0 1 46.99 39.12" stroke="#2DD4BF" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="31" cy="32" r="4.5" fill="#5EEAD4"/>
+  <path d="M 41.43 28.51 A 11 11 0 0 1 41.43 35.49" stroke="#5EEAD4" stroke-width="4" stroke-linecap="round" stroke-opacity="0.78"/>
+  <path d="M 46.99 24.88 A 17.5 17.5 0 0 1 46.99 39.12" stroke="#5EEAD4" stroke-width="4" stroke-linecap="round"/>
 </svg>

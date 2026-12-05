@@ -236,6 +236,9 @@ export default function Pricing() {
         {/* Barra de Garantía / Retorno B2B integrada */}
         <div className="pricing-enterprise-bar">
           <div className="enterprise-bar-copy">
+            <span className="enterprise-kicker mono-metric">
+              Atención Enterprise · Flotas Multi-Sede
+            </span>
             <h3>¿Tu operación requiere soluciones a medida?</h3>
             <p>
               Calcula el retorno de inversión exacto considerando implementación

@@ -1,8 +1,35 @@
 .footer-section {
-  background: var(--climo-dark-navy);
+  position: relative;
+  background:
+    radial-gradient(
+      ellipse 55% 45% at 15% 0%,
+      rgba(83, 35, 121, 0.18),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 45% 40% at 85% 0%,
+      rgba(15, 139, 135, 0.1),
+      transparent 70%
+    ),
+    var(--climo-dark-navy);
   color: #ffffff;
   padding: 4.5rem 0 2rem 0;
   font-size: 0.9rem;
+}
+
+.footer-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--climo-navy) 0%,
+    var(--climo-teal) 50%,
+    var(--climo-purple) 100%
+  );
 }
 
 .footer-grid {
@@ -119,7 +146,13 @@
 
 .footer-divider {
   height: 1px;
-  background: rgba(255, 255, 255, 0.1);
+  background: linear-gradient(
+    90deg,
+    rgba(14, 66, 118, 0.45) 0%,
+    rgba(45, 212, 191, 0.32) 45%,
+    rgba(192, 132, 252, 0.32) 80%,
+    rgba(255, 255, 255, 0.08) 100%
+  );
   margin-bottom: 1.5rem;
 }
 

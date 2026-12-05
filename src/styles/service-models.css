@@ -29,8 +29,19 @@
 }
 
 .model-card-featured {
-  background: var(--climo-dark-navy);
-  border-color: rgba(45, 212, 191, 0.35);
+  background:
+    radial-gradient(
+      circle at 92% 8%,
+      rgba(168, 85, 247, 0.14),
+      transparent 46%
+    ),
+    radial-gradient(
+      circle at 8% 92%,
+      rgba(45, 212, 191, 0.1),
+      transparent 45%
+    ),
+    var(--climo-dark-navy);
+  border-color: rgba(192, 132, 252, 0.34);
   color: #ffffff;
 }
 
@@ -86,6 +97,16 @@
 
 .featured-meta {
   color: var(--climo-teal-bright);
+}
+
+.featured-recommended-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.52rem;
+  border-radius: 0.35rem;
+  background: rgba(192, 132, 252, 0.14);
+  border: 1px solid rgba(192, 132, 252, 0.34);
+  color: var(--climo-purple-bright);
 }
 
 .model-card h3 {

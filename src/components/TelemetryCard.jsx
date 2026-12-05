@@ -5,6 +5,7 @@ import {
   Zap,
   ShieldCheck,
   AlertTriangle,
+  Activity,
 } from "lucide-react";
 import "../styles/telemetry-card.css";
 
@@ -141,10 +142,13 @@ export default function TelemetryCard() {
         </div>
       </div>
 
-      {/* Barra de Estado de Salud Mecánica */}
+      {/* Barra de Estado de Salud Predictiva */}
       <div className="mechanical-health-box">
         <div className="health-header">
-          <span>Salud mecánica del sistema</span>
+          <span className="health-title-group">
+            <Activity size={14} className="icon-purple" aria-hidden="true" />
+            <span>Salud predictiva del sistema</span>
+          </span>
           <strong className={`mono-metric health-${unit.statusTone}`}>
             {unit.healthLabel}
           </strong>
@@ -162,7 +166,11 @@ export default function TelemetryCard() {
 
       {/* Footer informativo */}
       <div className="telemetry-card-footer">
-        <ShieldCheck size={16} className="icon-teal" />
+        {unit.statusTone === "warning" ? (
+          <Activity size={16} className="icon-purple" aria-hidden="true" />
+        ) : (
+          <ShieldCheck size={16} className="icon-teal" aria-hidden="true" />
+        )}
         <span>{unit.footerNote}</span>
       </div>
     </div>

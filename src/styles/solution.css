@@ -190,8 +190,17 @@
   z-index: 20;
 }
 
+.pipeline-step--sensing {
+  border-color: rgba(14, 66, 118, 0.2);
+}
+
 .pipeline-step-interactive {
   border-color: rgba(15, 139, 135, 0.32);
+}
+
+.pipeline-step--diagnostic {
+  border-color: var(--climo-purple-border);
+  background: linear-gradient(180deg, #fcfaff 0%, var(--bg-card) 45%);
 }
 
 .pipeline-step-num {
@@ -209,6 +218,18 @@
   flex-shrink: 0;
 }
 
+.pipeline-step--sensing .pipeline-step-num {
+  background: rgba(14, 66, 118, 0.08);
+  border-color: rgba(14, 66, 118, 0.22);
+  color: var(--climo-navy);
+}
+
+.pipeline-step--diagnostic .pipeline-step-num {
+  background: var(--climo-purple-soft);
+  border-color: var(--climo-purple-border);
+  color: var(--climo-purple);
+}
+
 .pipeline-step-content {
   flex: 1;
   min-width: 0;
@@ -221,6 +242,40 @@
   color: var(--climo-teal);
   letter-spacing: 0.02em;
   margin-bottom: 0.22rem;
+}
+
+.pipeline-step--sensing .pipeline-step-kicker {
+  color: var(--climo-navy);
+}
+
+.pipeline-step--diagnostic .pipeline-step-kicker {
+  color: var(--climo-purple);
+}
+
+.pipeline-step--diagnostic .pipeline-metric-trigger:hover,
+.pipeline-step--diagnostic .pipeline-metric-item.is-open .pipeline-metric-trigger {
+  background-color: var(--climo-purple-soft);
+  border-color: var(--climo-purple-border);
+}
+
+.pipeline-step--diagnostic .pipeline-metric-trigger:focus-visible {
+  outline-color: var(--climo-purple);
+  background-color: var(--climo-purple-soft);
+}
+
+.pipeline-step--diagnostic .pipeline-metric-trigger:hover .pipeline-metric-info-icon,
+.pipeline-step--diagnostic .pipeline-metric-trigger:focus-visible .pipeline-metric-info-icon,
+.pipeline-step--diagnostic .pipeline-metric-item.is-open .pipeline-metric-info-icon {
+  color: var(--climo-purple);
+}
+
+.pipeline-step--diagnostic .pipeline-tooltip {
+  border-color: rgba(192, 132, 252, 0.42);
+}
+
+.pipeline-step--diagnostic .pipeline-tooltip::after {
+  border-right-color: rgba(192, 132, 252, 0.42);
+  border-bottom-color: rgba(192, 132, 252, 0.42);
 }
 
 .pipeline-step-content h3 {
