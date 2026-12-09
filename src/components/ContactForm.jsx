@@ -37,7 +37,7 @@ export default function ContactForm({ selectedModel, setModel }) {
   const validateFormFields = () => {
     const cleanName = formData.nombre.trim();
     const cleanEmail = formData.email.trim();
-    const cleanPhone = formData.telefono.replace(/\s+/g, "");
+    const cleanPhone = formData.telefono.replace(/[\s()-]+/g, "");
 
     if (cleanName.length < 2) {
       return "Por favor, ingrese su nombre y apellido.";

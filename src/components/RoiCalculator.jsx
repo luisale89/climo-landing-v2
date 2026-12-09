@@ -23,7 +23,7 @@ export default function RoiCalculator() {
     if (equipos <= 10) return { tarifa: 12, rango: "1 - 10 equipos" };
     if (equipos <= 30) return { tarifa: 9, rango: "11 - 30 equipos" };
     if (equipos <= 90) return { tarifa: 8, rango: "31 - 90 equipos" };
-    if (equipos <= 199) return { tarifa: 7, rango: "91 - 200 equipos" };
+    if (equipos <= 200) return { tarifa: 7, rango: "91 - 200 equipos" };
     return { tarifa: 6, rango: "200+ equipos" };
   };
 

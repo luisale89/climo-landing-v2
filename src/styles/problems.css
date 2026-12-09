@@ -87,6 +87,7 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  margin-bottom: 0.85rem;
 }
 
 .problem-card p {
@@ -95,35 +96,300 @@
   line-height: 1.6;
 }
 
-/* Micro-indicador de impacto al pie de cada tarjeta */
-.problem-impact-foot {
-  margin-top: auto;
-  padding-top: 1rem;
-  border-top: 1px solid var(--border-subtle);
+/* Escenario visual nativo para las 3 tarjetas inferiores */
+.problem-visual-stage {
+  flex: 1;
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
+  justify-content: center;
+  min-height: 146px;
+  margin-bottom: 1.15rem;
+  min-width: 0;
+}
+
+/* Gráfico 1: Comparación Calendario VS Horas reales */
+.visual-vs-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: 0.75rem;
+  padding: 0.5rem 0.25rem;
+}
+
+.vs-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.vs-icon-box {
+  color: #334155;
+  margin-bottom: 0.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vs-icon-box--navy {
+  color: var(--climo-navy);
+}
+
+.vs-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--climo-dark-navy);
+  line-height: 1.25;
+}
+
+.vs-subtitle {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  line-height: 1.3;
+}
+
+.vs-divider {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   gap: 0.35rem;
-  font-size: 0.82rem;
-  line-height: 1.4;
+  padding: 0.25rem 0;
 }
 
-.problem-card:not(.problem-card-marquee) p {
-  margin-bottom: 1.25rem;
+.vs-divider-line {
+  width: 1px;
+  flex: 1;
+  border-left: 1px dashed #cbd5e1;
 }
 
-.impact-label {
+.vs-badge {
+  font-size: 0.72rem;
   font-weight: 600;
   color: var(--text-light);
+  text-transform: lowercase;
 }
 
-.impact-value {
+/* Gráfico 2: Topología fragmentada de sucursales sin nube */
+.visual-topology {
+  display: grid;
+  grid-template-columns: auto minmax(34px, 1fr) auto;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0;
+}
+
+.topology-branches {
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+  min-width: 0;
+}
+
+.topology-branch-item {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.topology-store-icon {
+  color: #475569;
+  flex-shrink: 0;
+}
+
+.topology-branch-meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.18;
+  min-width: 0;
+}
+
+.topology-branch-meta span {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-light);
+  white-space: nowrap;
+}
+
+.topology-branch-meta strong {
+  font-size: 0.8rem;
   font-weight: 700;
+  color: var(--climo-dark-navy);
+}
+
+.topology-links-svg {
+  width: 100%;
+  height: 112px;
+  min-width: 34px;
+  display: block;
+}
+
+.topology-hub {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.2rem;
+  max-width: 116px;
+}
+
+.topology-hub-icon {
+  color: #475569;
+  margin-bottom: 0.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.topology-hub strong {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--climo-dark-navy);
+  line-height: 1.2;
+}
+
+.topology-hub span {
+  font-size: 0.68rem;
+  color: var(--text-light);
+  line-height: 1.25;
+}
+
+/* Gráfico 3: Curva de amperaje crítico y parada */
+.visual-telemetry-fault {
+  position: relative;
+  width: 100%;
+  padding: 0.2rem 0;
+}
+
+.fault-chart-svg {
+  width: 100%;
+  height: 132px;
+  display: block;
+  overflow: visible;
+}
+
+.fault-callout-peak {
+  position: absolute;
+  top: 12px;
+  left: 48%;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+  pointer-events: none;
+}
+
+.fault-callout-peak strong {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--climo-dark-navy);
+  white-space: nowrap;
+}
+
+.fault-callout-peak span {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.fault-callout-stop {
+  position: absolute;
+  top: 62px;
+  right: 4%;
+  display: flex;
+  align-items: center;
+  gap: 0.38rem;
+  background: rgba(255, 255, 255, 0.92);
+  padding: 0.2rem 0.42rem;
+  border-radius: 0.4rem;
+  pointer-events: none;
+}
+
+.fault-timer-icon {
+  color: #475569;
+  flex-shrink: 0;
+}
+
+.fault-stop-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.fault-stop-text strong,
+.fault-stop-text span {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--climo-dark-navy);
+  white-space: nowrap;
+}
+
+/* Tarjeta unificada de impacto al pie de cada card */
+.problem-impact-card {
+  margin-top: auto;
+  background: var(--bg-body);
+  border: 1px solid var(--border-light);
+  border-radius: 0.75rem;
+  padding: 0.85rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.impact-stat {
+  font-size: 1.38rem;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.impact-stat--amber {
   color: #b45309;
 }
 
-.impact-value--critical {
+.impact-stat--red {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  color: #dc2626;
+}
+
+.impact-stat-prefix {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #dc2626;
+}
+
+.impact-stat--red strong {
+  font-size: 1.38rem;
+  font-weight: 800;
   color: #b91c1c;
+}
+
+.impact-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.impact-copy strong {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--climo-dark-navy);
+  line-height: 1.25;
+}
+
+.impact-copy span {
+  font-size: 0.73rem;
+  color: var(--text-light);
+  line-height: 1.3;
 }
 
 /* Caja comparativa de consumo kWh */
@@ -220,33 +486,20 @@
 
 /* Preámbulo de transición hacia la solución */
 .problems-bridge {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-top: 1.75rem;
-}
-
-.bridge-connector-line {
-  width: 2px;
-  height: 28px;
-  background: linear-gradient(
-    to bottom,
-    rgba(15, 23, 42, 0.14),
-    rgba(15, 139, 135, 0.65)
-  );
+  margin-top: 1.5rem;
 }
 
 .problems-preamble-card {
   width: 100%;
-  background: linear-gradient(105deg, #e7f6f4 0%, #f7fbfb 52%, #ffffff 100%);
-  border: 1px solid rgba(15, 139, 135, 0.28);
+  background: linear-gradient(105deg, #ecf8f6 0%, #f5fbfb 52%, #ffffff 100%);
+  border: 1px solid rgba(15, 139, 135, 0.26);
   border-radius: 1rem;
-  padding: 1.75rem 2rem;
+  padding: 1.65rem 2rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 2rem;
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-sm);
 }
 
 .preamble-copy {
@@ -254,30 +507,65 @@
   flex-direction: column;
   gap: 0.4rem;
   min-width: 0;
-  max-width: 68ch;
+  max-width: 72ch;
 }
 
 .preamble-kicker {
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 700;
   color: var(--climo-teal);
-  letter-spacing: 0.02em;
+  letter-spacing: 0.04em;
 }
 
 .problems-preamble-card h3 {
-  font-size: clamp(1.22rem, 2.1vw, 1.48rem);
+  font-size: clamp(1.2rem, 2.05vw, 1.44rem);
   font-weight: 800;
   color: var(--climo-dark-navy);
   line-height: 1.24;
   letter-spacing: -0.02em;
-  margin-bottom: 0.1rem;
+  margin-bottom: 0.05rem;
 }
 
 .problems-preamble-card p {
-  font-size: 0.94rem;
+  font-size: 0.92rem;
   color: var(--text-muted);
-  line-height: 1.55;
+  line-height: 1.5;
   margin: 0;
+}
+
+.preamble-proof-strip {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.55rem;
+}
+
+.preamble-proof-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.34rem 0.65rem;
+  border-radius: 0.45rem;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(15, 139, 135, 0.22);
+  font-size: 0.76rem;
+  line-height: 1.2;
+}
+
+.proof-icon {
+  color: var(--climo-teal);
+  flex-shrink: 0;
+}
+
+.preamble-proof-badge strong {
+  font-weight: 700;
+  color: var(--climo-dark-navy);
+}
+
+.preamble-proof-badge span {
+  font-weight: 500;
+  color: var(--text-muted);
 }
 
 .preamble-cta {
@@ -314,6 +602,11 @@
 }
 
 @media (max-width: 600px) {
+  .problem-impact-card {
+    flex-wrap: wrap;
+    gap: 0.45rem 0.75rem;
+  }
+
   .preamble-cta {
     width: 100%;
     white-space: normal;

@@ -7,16 +7,18 @@ export default function ScrollToTop() {
   useEffect(() => {
     if (hash) {
       // Si la URL tiene un ancla (ej. /#contacto), esperamos el render y hacemos scroll
-      setTimeout(() => {
+      const scrollTimer = setTimeout(() => {
         const element = document.getElementById(hash.replace("#", ""));
         if (element) {
           element.scrollIntoView({ behavior: "smooth" });
         }
       }, 100);
-    } else {
-      // Si es una ruta normal (ej. /terminos), subimos al inicio
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      return () => clearTimeout(scrollTimer);
     }
+
+    // Si es una ruta normal (ej. /terminos), subimos al inicio
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    return undefined;
   }, [pathname, hash]);
 
   return null;

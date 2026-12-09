@@ -46,13 +46,14 @@ export default function Hero() {
   useEffect(() => {
     const currentFullText = CLIENT_TYPES[textIndex];
     const typingSpeed = isDeleting ? 35 : 70;
+    let pauseTimer = null;
 
     const timer = setTimeout(() => {
       if (!isDeleting) {
         const nextText = currentFullText.substring(0, displayText.length + 1);
         setDisplayText(nextText);
         if (nextText.length === currentFullText.length) {
-          setTimeout(() => setIsDeleting(true), 1800);
+          pauseTimer = setTimeout(() => setIsDeleting(true), 1800);
         }
       } else {
         const nextText = currentFullText.substring(0, displayText.length - 1);
@@ -64,7 +65,10 @@ export default function Hero() {
       }
     }, typingSpeed);
 
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      if (pauseTimer) clearTimeout(pauseTimer);
+    };
   }, [displayText, isDeleting, textIndex]);
 
   const handleCtaClick = (actionName) => {

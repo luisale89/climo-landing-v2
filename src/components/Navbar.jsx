@@ -10,36 +10,51 @@ export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 12);
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-
     const sectionIds = ["tecnologia", "modelos", "precios", "roi"];
-    const sections = sectionIds
-      .map((id) => document.getElementById(id))
-      .filter(Boolean);
+    let frameId = null;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        });
-      },
-      {
-        root: null,
-        rootMargin: "-20% 0px -60% 0px",
-        threshold: 0,
-      },
-    );
+    const updateNavState = () => {
+      frameId = null;
+      const y = window.scrollY;
+      setIsScrolled(y > 12);
 
-    sections.forEach((section) => observer.observe(section));
+      if (y <= 120) {
+        setActiveSection("");
+        return;
+      }
+
+      const triggerY = Math.min(200, window.innerHeight * 0.3);
+      let currentId = "";
+
+      for (const id of sectionIds) {
+        const sectionEl = document.getElementById(id);
+        if (!sectionEl) continue;
+        const rect = sectionEl.getBoundingClientRect();
+        if (rect.top <= triggerY && rect.bottom > triggerY) {
+          currentId = id;
+          break;
+        }
+      }
+
+      setActiveSection(currentId);
+    };
+
+    const scheduleUpdate = () => {
+      if (frameId === null) {
+        frameId = window.requestAnimationFrame(updateNavState);
+      }
+    };
+
+    updateNavState();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate, { passive: true });
 
     return () => {
-      window.removeEventListener("scroll", handleScroll);
-      sections.forEach((section) => observer.unobserve(section));
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      if (frameId !== null) {
+        window.cancelAnimationFrame(frameId);
+      }
     };
   }, []);
 

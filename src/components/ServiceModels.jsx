@@ -1,10 +1,20 @@
 import React from "react";
-import { Check, ArrowRight, Building2, Wrench } from "lucide-react";
+import {
+  Check,
+  ArrowRight,
+  Wrench,
+  Fan,
+  Cpu,
+  Thermometer,
+  Bell,
+  ClipboardCheck,
+  Monitor,
+  Truck,
+  Award,
+} from "lucide-react";
 import "../styles/service-models.css";
 import { trackEvent } from "../utils/analytics";
 import { SERVICE_MODELS } from "../data/serviceModels";
-import retailClimateImg from "../assets/images/retail_climate_space_1796156695195.jpg";
-import operationsEngineerImg from "../assets/images/operations_engineer_hvac_1796156695307.jpg";
 
 export default function ServiceModels({ onSelectModel }) {
   const handleSelectModel = (modelName) => {
@@ -34,16 +44,68 @@ export default function ServiceModels({ onSelectModel }) {
         <div className="models-grid">
           {/* Tarjeta 1: Coordinación Inteligente */}
           <article className="model-card">
-            <div className="model-media-frame">
-              <img
-                src={retailClimateImg}
-                alt="Interior de farmacia y tienda retail con difusores lineales de aire acondicionado comercial"
-                className="model-media-img"
-                referrerPolicy="no-referrer"
-              />
-              <div className="model-media-fallback" aria-hidden="true">
-                <Building2 size={28} />
-                <span>Red Comercial Multi-Sede</span>
+            <div
+              className="model-diagram-stage model-diagram-light"
+              role="img"
+              aria-label="Diagrama de flujo operativo de Coordinación Inteligente: Telemetría CLIMO detecta desvíos, emite alerta predictiva y coordina el despacho condicional de sus contratistas actuales."
+            >
+              <div className="diagram-top-bridge diagram-top-bridge-light">
+                <span className="diagram-bracket-line" aria-hidden="true" />
+                <span className="diagram-header-chip diagram-header-chip-light">
+                  Flujo Operativo · Supervisión &amp; Despacho
+                </span>
+              </div>
+
+              <div className="diagram-flow diagram-flow-coord">
+                <div className="diagram-node diagram-node-light">
+                  <div className="diagram-sensor-cluster" aria-hidden="true">
+                    <span className="sensor-unit-box">
+                      <Fan size={20} strokeWidth={1.9} />
+                    </span>
+                    <span className="sensor-edge-pill">
+                      <Cpu size={14} strokeWidth={2} />
+                    </span>
+                    <span className="sensor-therm-pill">
+                      <Thermometer size={14} strokeWidth={2.1} />
+                    </span>
+                  </div>
+                  <strong className="diagram-node-title">
+                    Telemetría CLIMO
+                  </strong>
+                  <span className="diagram-node-sub">
+                    Consumo, Delta T, Amperaje
+                  </span>
+                </div>
+
+                <div className="diagram-alert-bridge" aria-hidden="true">
+                  <div className="diagram-alert-chip">
+                    <strong>Alerta Predictiva</strong>
+                    <span>Desvío detectado</span>
+                  </div>
+                  <div className="diagram-dashed-track">
+                    <span className="dashed-segment" />
+                    <span className="diagram-bell-badge">
+                      <Bell size={14} strokeWidth={2.1} />
+                    </span>
+                    <span className="dashed-segment dashed-arrow-end" />
+                  </div>
+                </div>
+
+                <div className="diagram-node diagram-node-light">
+                  <div className="diagram-icon-tile diagram-icon-tile-light" aria-hidden="true">
+                    <ClipboardCheck size={22} strokeWidth={1.9} />
+                  </div>
+                  <strong className="diagram-node-title">
+                    Sus contratistas actuales
+                  </strong>
+                  <span className="diagram-node-sub">
+                    Despacho condicional · Solo cuando se requiere
+                  </span>
+                </div>
+              </div>
+
+              <div className="diagram-footer-chip diagram-footer-chip-light">
+                Capa IoT independiente · No interviene contratos vigentes
               </div>
             </div>
 
@@ -93,16 +155,84 @@ export default function ServiceModels({ onSelectModel }) {
 
           {/* Tarjeta 2: Gestión Integral de Flota (Destacada Oscura) */}
           <article className="model-card model-card-featured">
-            <div className="model-media-frame">
-              <img
-                src={operationsEngineerImg}
-                alt="Ingeniero de operaciones inspeccionando cuarto mecánico de climatización comercial"
-                className="model-media-img"
-                referrerPolicy="no-referrer"
-              />
-              <div className="model-media-fallback" aria-hidden="true">
-                <Wrench size={28} />
-                <span>Operación Llave en Mano</span>
+            <div
+              className="model-diagram-stage model-diagram-dark"
+              role="img"
+              aria-label="Diagrama de Centro de Control Unificado CLIMO 24/7: equipos HVAC conectados a CLIMO Platform, ejecución de cuadrillas técnicas certificadas CLIMO y ANS Garantizado."
+            >
+              <div className="diagram-top-bridge diagram-top-bridge-dark">
+                <span className="diagram-bracket-line" aria-hidden="true" />
+                <span className="diagram-header-chip diagram-header-chip-dark">
+                  Centro de Control Unificado CLIMO 24/7
+                </span>
+              </div>
+
+              <div className="diagram-flow diagram-flow-integral">
+                <div className="diagram-mini-unit" aria-hidden="true">
+                  <Fan size={17} strokeWidth={1.9} />
+                  <Thermometer size={12} strokeWidth={2.2} className="mini-unit-therm" />
+                </div>
+
+                <ArrowRight
+                  size={13}
+                  className="diagram-flow-arrow"
+                  aria-hidden="true"
+                />
+
+                <div className="diagram-node diagram-node-dark">
+                  <div className="diagram-icon-tile diagram-icon-tile-dark" aria-hidden="true">
+                    <Monitor size={20} strokeWidth={1.9} />
+                  </div>
+                  <strong className="diagram-node-title">CLIMO Platform</strong>
+                  <span className="diagram-node-sub">
+                    Modulación por ocupación · Operación 24/7
+                  </span>
+                </div>
+
+                <ArrowRight
+                  size={13}
+                  className="diagram-flow-arrow"
+                  aria-hidden="true"
+                />
+
+                <div className="diagram-node diagram-node-dark diagram-node-crew">
+                  <div className="diagram-crew-cluster" aria-hidden="true">
+                    <span className="diagram-icon-tile diagram-icon-tile-dark">
+                      <Truck size={20} strokeWidth={1.9} />
+                    </span>
+                    <span className="crew-wrench-badge">
+                      <Wrench size={11} strokeWidth={2.3} />
+                    </span>
+                  </div>
+                  <strong className="diagram-node-title">
+                    Cuadrillas Técnicas Certificadas CLIMO
+                  </strong>
+                  <span className="diagram-node-sub">
+                    Preventivo + Correctivo
+                  </span>
+                </div>
+
+                <ArrowRight
+                  size={13}
+                  className="diagram-flow-arrow"
+                  aria-hidden="true"
+                />
+
+                <div className="diagram-node diagram-node-dark">
+                  <div className="diagram-icon-tile diagram-icon-tile-teal" aria-hidden="true">
+                    <Award size={20} strokeWidth={1.9} />
+                  </div>
+                  <strong className="diagram-node-title">
+                    ANS Garantizado (SLA)
+                  </strong>
+                  <span className="diagram-node-sub">
+                    Disponibilidad &amp; Temperatura
+                  </span>
+                </div>
+              </div>
+
+              <div className="diagram-footer-chip diagram-footer-chip-dark">
+                Gestión 100% delegada · Responsabilidad única
               </div>
             </div>
 

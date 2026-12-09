@@ -18,7 +18,7 @@ Las redes comerciales multisede (farmacias, retail, centros comerciales, superme
 
 ## Modelos de Servicio
 1. **Coordinación Inteligente**: Monitoreo IoT, control autónomo y alertas técnicas enviadas a los contratistas o técnicos propios del cliente.
-2. **Servicio Integral CLIMO**: Todo lo anterior más mantenimiento preventivo por condición y ejecución de reparaciones con cobertura nacional.
+2. **Gestión Integral de Flota**: Todo lo anterior más modulación automática por ocupación, mantenimiento preventivo por condición y cuadrillas técnicas certificadas CLIMO con ANS garantizado.
 
 ## Estructura de Precios (USD)
 - **Implementación inicial (CAPEX, pago único)**: Desde $120 USD por unidad (varía según capacidad en TR y arquitectura Split, Paquete o Chiller; incluye sensores, radar mmWave, nodo Edge y comisionamiento en sitio).
