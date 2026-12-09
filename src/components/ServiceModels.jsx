@@ -69,12 +69,14 @@ export default function ServiceModels({ onSelectModel }) {
                       <Thermometer size={14} strokeWidth={2.1} />
                     </span>
                   </div>
-                  <strong className="diagram-node-title">
-                    Telemetría CLIMO
-                  </strong>
-                  <span className="diagram-node-sub">
-                    Consumo, Delta T, Amperaje
-                  </span>
+                  <div className="diagram-node-copy">
+                    <strong className="diagram-node-title">
+                      Telemetría CLIMO
+                    </strong>
+                    <span className="diagram-node-sub">
+                      Consumo, Delta T, Amperaje
+                    </span>
+                  </div>
                 </div>
 
                 <div className="diagram-alert-bridge" aria-hidden="true">
@@ -92,15 +94,20 @@ export default function ServiceModels({ onSelectModel }) {
                 </div>
 
                 <div className="diagram-node diagram-node-light">
-                  <div className="diagram-icon-tile diagram-icon-tile-light" aria-hidden="true">
+                  <div
+                    className="diagram-icon-tile diagram-icon-tile-light"
+                    aria-hidden="true"
+                  >
                     <ClipboardCheck size={22} strokeWidth={1.9} />
                   </div>
-                  <strong className="diagram-node-title">
-                    Sus contratistas actuales
-                  </strong>
-                  <span className="diagram-node-sub">
-                    Despacho condicional · Solo cuando se requiere
-                  </span>
+                  <div className="diagram-node-copy">
+                    <strong className="diagram-node-title">
+                      Sus contratistas actuales
+                    </strong>
+                    <span className="diagram-node-sub">
+                      Despacho condicional · Solo cuando se requiere
+                    </span>
+                  </div>
                 </div>
               </div>
 
@@ -170,7 +177,12 @@ export default function ServiceModels({ onSelectModel }) {
               <div className="diagram-flow diagram-flow-integral">
                 <div className="diagram-mini-unit" aria-hidden="true">
                   <Fan size={17} strokeWidth={1.9} />
-                  <Thermometer size={12} strokeWidth={2.2} className="mini-unit-therm" />
+                  <Thermometer
+                    size={12}
+                    strokeWidth={2.2}
+                    className="mini-unit-therm"
+                  />
+                  <span className="mini-unit-label">Sensores en equipos</span>
                 </div>
 
                 <ArrowRight
@@ -180,13 +192,20 @@ export default function ServiceModels({ onSelectModel }) {
                 />
 
                 <div className="diagram-node diagram-node-dark">
-                  <div className="diagram-icon-tile diagram-icon-tile-dark" aria-hidden="true">
+                  <div
+                    className="diagram-icon-tile diagram-icon-tile-dark"
+                    aria-hidden="true"
+                  >
                     <Monitor size={20} strokeWidth={1.9} />
                   </div>
-                  <strong className="diagram-node-title">CLIMO Platform</strong>
-                  <span className="diagram-node-sub">
-                    Modulación por ocupación · Operación 24/7
-                  </span>
+                  <div className="diagram-node-copy">
+                    <strong className="diagram-node-title">
+                      CLIMO Platform
+                    </strong>
+                    <span className="diagram-node-sub">
+                      Modulación por ocupación · Operación 24/7
+                    </span>
+                  </div>
                 </div>
 
                 <ArrowRight
@@ -204,12 +223,14 @@ export default function ServiceModels({ onSelectModel }) {
                       <Wrench size={11} strokeWidth={2.3} />
                     </span>
                   </div>
-                  <strong className="diagram-node-title">
-                    Cuadrillas Técnicas Certificadas CLIMO
-                  </strong>
-                  <span className="diagram-node-sub">
-                    Preventivo + Correctivo
-                  </span>
+                  <div className="diagram-node-copy">
+                    <strong className="diagram-node-title">
+                      Cuadrillas Técnicas Certificadas CLIMO
+                    </strong>
+                    <span className="diagram-node-sub">
+                      Preventivo + Correctivo
+                    </span>
+                  </div>
                 </div>
 
                 <ArrowRight
@@ -219,15 +240,20 @@ export default function ServiceModels({ onSelectModel }) {
                 />
 
                 <div className="diagram-node diagram-node-dark">
-                  <div className="diagram-icon-tile diagram-icon-tile-teal" aria-hidden="true">
+                  <div
+                    className="diagram-icon-tile diagram-icon-tile-teal"
+                    aria-hidden="true"
+                  >
                     <Award size={20} strokeWidth={1.9} />
                   </div>
-                  <strong className="diagram-node-title">
-                    ANS Garantizado (SLA)
-                  </strong>
-                  <span className="diagram-node-sub">
-                    Disponibilidad &amp; Temperatura
-                  </span>
+                  <div className="diagram-node-copy">
+                    <strong className="diagram-node-title">
+                      ANS Garantizado (SLA)
+                    </strong>
+                    <span className="diagram-node-sub">
+                      Disponibilidad &amp; Temperatura
+                    </span>
+                  </div>
                 </div>
               </div>
 
