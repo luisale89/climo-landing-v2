@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "CLIMO | Control IoT de Aire Acondicionado Comercial",
+  "name": "CLIMO | Ingeniería HVAC, Mantenimiento e IoT Industrial",
   "short_name": "CLIMO",
-  "description": "Plataforma IoT para monitoreo 24/7, control térmico por ocupación y mantenimiento predictivo de aire acondicionado comercial.",
+  "description": "Instalamos, mantenemos y monitoreamos sistemas de climatización y aire acondicionado de cualquier capacidad. Gestión de Flotas HVAC y CaaS.",
   "lang": "es",
   "start_url": "/",
   "scope": "/",

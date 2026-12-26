@@ -4,11 +4,11 @@ import {
   ArrowLeft,
   ArrowRight,
   Compass,
-  Cpu,
+  Wind,
+  Building2,
   ExternalLink,
   Sliders,
-  Layers,
-  Tag,
+  Mail,
 } from "lucide-react";
 import { trackEvent } from "../utils/analytics";
 import ClimoLogo from "./ClimoLogo";
@@ -16,28 +16,28 @@ import "../styles/not-found.css";
 
 const QUICK_ROUTES = [
   {
-    to: "/#tecnologia",
-    label: "Tecnología CLIMO IoT",
-    detail: "Sensado no invasivo, radar mmWave y Edge offline",
-    icon: Cpu,
+    to: "/flotas",
+    label: "Gestión de Flotas HVAC",
+    detail: "Control IoT, ahorro energético y mantenimiento predictivo",
+    icon: Wind,
   },
   {
-    to: "/#modelos",
-    label: "Modelos de Servicio",
-    detail: "Coordinación Inteligente o Servicio Integral",
-    icon: Layers,
+    to: "/caas",
+    label: "Climatización por Uso (CaaS)",
+    detail: "Climatización administrada por uso para locales en alquiler",
+    icon: Building2,
   },
   {
-    to: "/#precios",
-    label: "Estructura de Precios",
-    detail: "Implementación única y escala SaaS por volumen",
-    icon: Tag,
-  },
-  {
-    to: "/#roi",
+    to: "/flotas#roi",
     label: "Calculadora ROI",
     detail: "Estime el ahorro y retorno de su flota HVAC",
     icon: Sliders,
+  },
+  {
+    to: "/#contacto",
+    label: "Contacto Corporativo",
+    detail: "Alianzas, inversión o asesoría para su proyecto",
+    icon: Mail,
   },
 ];
 
@@ -109,8 +109,8 @@ export default function NotFound() {
 
             <p className="not-found-desc">
               El enlace que intenta consultar fue movido o contiene un error de
-              escritura. Puede regresar al inicio o ir directamente a las
-              secciones técnicas y comerciales de la plataforma.
+              escritura. Puede regresar al hub corporativo o ir directamente a
+              nuestras soluciones de climatización.
             </p>
 
             <div className="not-found-actions">
@@ -119,8 +119,8 @@ export default function NotFound() {
                 <span>Volver al inicio</span>
               </Link>
 
-              <Link to="/#contacto" className="not-found-secondary-btn">
-                <span>Solicitar Demo Piloto</span>
+              <Link to="/flotas" className="not-found-secondary-btn">
+                <span>Ir a Flotas</span>
                 <ArrowRight size={16} aria-hidden="true" />
               </Link>
             </div>

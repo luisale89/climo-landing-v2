@@ -42,7 +42,15 @@ const VOLUME_TIERS = [
   { range: "200+ equipos", price: "$6", discount: "-50%", sweetSpot: false },
 ];
 
-export default function Pricing() {
+export default function Pricing({
+  sectionId = "precios",
+  kickerNumber = "04",
+  kickerLabel = "Estructura Transparente",
+  title = "Precios escalables por unidad",
+  subtitle = null,
+  showRoiLink = true,
+  showEnterpriseBar = true,
+} = {}) {
   const handlePricingCtaClick = () => {
     trackEvent("pricing_cta_click", {
       event_category: "Lead Generation",
@@ -58,19 +66,24 @@ export default function Pricing() {
   };
 
   return (
-    <section id="precios" className="section-padding bg-light">
+    <section id={sectionId} className="section-padding bg-light">
       <div className="container">
         <div className="pricing-header">
           <div className="section-kicker">
-            <span>04</span>
+            <span>{kickerNumber}</span>
             <span aria-hidden="true">·</span>
-            <span>Estructura Transparente</span>
+            <span>{kickerLabel}</span>
           </div>
-          <h2 className="section-title">Precios escalables por unidad</h2>
+          <h2 className="section-title">{title}</h2>
           <p className="section-subtitle">
-            El servicio combina <strong>dos componentes complementarios</strong>
-            : una implementación inicial única para cada equipo y una cuota
-            mensual operativa que baja conforme crece su flota.
+            {subtitle || (
+              <>
+                El servicio combina{" "}
+                <strong>dos componentes complementarios</strong>: una
+                implementación inicial única para cada equipo y una cuota
+                mensual operativa que baja conforme crece su flota.
+              </>
+            )}
           </p>
 
           <div className="pricing-formula-bar">
@@ -220,41 +233,45 @@ export default function Pricing() {
               ))}
             </div>
 
-            <div className="pricing-card-action">
-              <a
-                href="#roi"
-                className="pricing-roi-link"
-                onClick={handleRoiAnchorClick}
-              >
-                <span>Simular inversión inicial + ahorro mensual</span>
-                <ArrowRight size={16} aria-hidden="true" />
-              </a>
-            </div>
+            {showRoiLink && (
+              <div className="pricing-card-action">
+                <a
+                  href="#roi"
+                  className="pricing-roi-link"
+                  onClick={handleRoiAnchorClick}
+                >
+                  <span>Simular inversión inicial + ahorro mensual</span>
+                  <ArrowRight size={16} aria-hidden="true" />
+                </a>
+              </div>
+            )}
           </div>
         </div>
 
         {/* Barra de Garantía / Retorno B2B integrada */}
-        <div className="pricing-enterprise-bar">
-          <div className="enterprise-bar-copy">
-            <span className="enterprise-kicker mono-metric">
-              Atención Enterprise · Flotas Multi-Sede
-            </span>
-            <h3>¿Tu operación requiere soluciones a medida?</h3>
-            <p>
-              Calcula el retorno de inversión exacto considerando implementación
-              inicial, ahorro energético y prevención de fallas según tu
-              infraestructura.
-            </p>
+        {showEnterpriseBar && (
+          <div className="pricing-enterprise-bar">
+            <div className="enterprise-bar-copy">
+              <span className="enterprise-kicker mono-metric">
+                Atención Enterprise · Flotas Multi-Sede
+              </span>
+              <h3>¿Tu operación requiere soluciones a medida?</h3>
+              <p>
+                Calcula el retorno de inversión exacto considerando
+                implementación inicial, ahorro energético y prevención de fallas
+                según tu infraestructura.
+              </p>
+            </div>
+            <a
+              href="#contacto"
+              className="btn-cta enterprise-bar-cta"
+              onClick={handlePricingCtaClick}
+            >
+              <span>Cotizar flota personalizada</span>
+              <ArrowRight size={17} aria-hidden="true" />
+            </a>
           </div>
-          <a
-            href="#contacto"
-            className="btn-cta enterprise-bar-cta"
-            onClick={handlePricingCtaClick}
-          >
-            <span>Cotizar flota personalizada</span>
-            <ArrowRight size={17} aria-hidden="true" />
-          </a>
-        </div>
+        )}
       </div>
     </section>
   );

@@ -39,11 +39,11 @@
   flex-shrink: 0;
 }
 
-/* Zone 2: Clean Single-Line Nav Links */
+/* Zone 2: Clean Single-Line Nav Links + Solutions Dropdown */
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: 1.45rem;
 }
 
 .nav-link {
@@ -54,6 +54,7 @@
   padding: 0.25rem 0;
   white-space: nowrap;
   flex-shrink: 0;
+  background: transparent;
 }
 
 .nav-link::after {
@@ -77,6 +78,102 @@
 .nav-link:hover::after,
 .nav-link.active::after {
   transform: scaleX(1);
+}
+
+.nav-dropdown {
+  position: relative;
+}
+
+.nav-dropdown-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.nav-chevron {
+  transition: transform 0.18s ease;
+  color: var(--text-light);
+}
+
+.nav-chevron.open {
+  transform: rotate(180deg);
+  color: var(--climo-teal);
+}
+
+.nav-dropdown-panel {
+  position: absolute;
+  top: calc(100% + 0.85rem);
+  left: -0.75rem;
+  width: 340px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 0.85rem;
+  padding: 0.5rem;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  z-index: 1200;
+}
+
+.nav-dropdown-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.72rem 0.75rem;
+  border-radius: 0.6rem;
+  border: 1px solid transparent;
+}
+
+.nav-dropdown-item:hover {
+  background: var(--bg-body);
+  border-color: var(--border-light);
+}
+
+.nav-dropdown-item.current {
+  background: #f5fbfa;
+  border-color: rgba(15, 139, 135, 0.28);
+}
+
+.dropdown-icon-box {
+  width: 34px;
+  height: 34px;
+  border-radius: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.dropdown-icon--teal {
+  background: #e6f4f1;
+  color: var(--climo-teal);
+}
+
+.dropdown-icon--purple {
+  background: var(--climo-purple-soft);
+  color: var(--climo-purple);
+}
+
+.dropdown-item-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.14rem;
+  min-width: 0;
+}
+
+.dropdown-item-copy strong {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--climo-dark-navy);
+  line-height: 1.25;
+}
+
+.dropdown-item-copy span {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.35;
 }
 
 /* Zone 3: Secondary App Access Button + Primary CTA */
@@ -134,7 +231,7 @@
 
 @media (max-width: 1180px) {
   .nav-links {
-    gap: 1.1rem;
+    gap: 1.05rem;
   }
 
   .nav-app-btn {
@@ -164,6 +261,8 @@
     border-top: 1px solid var(--border-light);
     border-bottom: 1px solid var(--border-light);
     padding: 1rem 0 1.25rem 0;
+    max-height: calc(100vh - 70px);
+    overflow-y: auto;
   }
 
   .mobile-nav-list {
@@ -172,9 +271,40 @@
     gap: 0.35rem;
   }
 
+  .mobile-nav-section-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.25rem 0 0.2rem;
+  }
+
+  .mobile-solution-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    padding: 0.65rem 0.7rem;
+    border-radius: 0.6rem;
+    background: var(--bg-body);
+    border: 1px solid var(--border-light);
+    margin-bottom: 0.2rem;
+  }
+
+  .mobile-solution-item.current {
+    background: #f5fbfa;
+    border-color: rgba(15, 139, 135, 0.34);
+  }
+
+  .mobile-nav-divider {
+    height: 1px;
+    background: var(--border-light);
+    margin: 0.5rem 0 0.2rem;
+  }
+
   .mobile-nav-link {
-    padding: 0.7rem 0.25rem;
-    font-size: 0.98rem;
+    padding: 0.65rem 0.25rem;
+    font-size: 0.96rem;
     font-weight: 600;
     color: var(--climo-dark-navy);
     border-bottom: 1px solid var(--border-subtle);

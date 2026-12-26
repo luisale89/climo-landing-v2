@@ -1,63 +1,22 @@
 import React, { useState } from "react";
 import { Quote, ChevronLeft, ChevronRight } from "lucide-react";
+import { ACTIVE_SECTORS, TESTIMONIALS_DATA } from "../data/testimonials";
 import "../styles/testimonials.css";
 
-const ACTIVE_SECTORS = [
-  "Farmacias",
-  "Retail & Tiendas",
-  "Centros Comerciales",
-  "Supermercados",
-  "Edificios Corporativos",
-  "Hotelería",
-];
-
-const testimonialsData = [
-  {
-    impact: "-24% consumo eléctrico en sucursales",
-    quote:
-      "Implementar la capa de coordinación inteligente con CLIMO nos permitió reducir un 24% el consumo eléctrico en nuestras sucursales de Caracas sin afectar el confort térmico de los visitantes.",
-    name: "Carlos Mendoza",
-    role: "Director de Operaciones · Cadena Retail",
-    initials: "CM",
-    tone: "navy",
-  },
-  {
-    impact: "0 fallas críticas en temporada alta",
-    quote:
-      "Pasar de mantenimientos fijos a un esquema por condición nos salvó de fallas críticas en los compresores durante la temporada de mayor afluencia comercial.",
-    name: "Mariana Figuera",
-    role: "Gerente de Mantenimiento de Flota",
-    initials: "MF",
-    tone: "teal",
-  },
-  {
-    impact: "Reducción drástica de emergencias nocturnas",
-    quote:
-      "La visibilidad en tiempo real sobre la salud mecánica de los equipos de climatización nos dio control operativo total y eliminó las llamadas de emergencia fuera de horario.",
-    name: "Roberto Silva",
-    role: "Jefe de Infraestructura & Frío Comercial",
-    initials: "RS",
-    tone: "slate",
-  },
-  {
-    impact: "Ahorro sostenido sin renovar equipos",
-    quote:
-      "El soporte técnico 24/7 combinado con la modulación automática por ocupación nos ha generado un ahorro sostenido sin tener que reemplazar la flota HVAC existente.",
-    name: "Elena Rostro",
-    role: "Administradora General · Centro Comercial",
-    initials: "ER",
-    tone: "purple",
-  },
-];
-
-export default function Testimonials() {
+export default function Testimonials({
+  id = "testimonios",
+  kickerNumber = "06",
+  kickerLabel = "Resultados Comprobados",
+  title = "Avalado por operadores y gerentes",
+  subtitle = "Así optimizan sus redes de climatización y aire acondicionado en empresas comerciales en Venezuela con la plataforma CLIMO.",
+}) {
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 2;
 
-  const totalPages = Math.ceil(testimonialsData.length / itemsPerPage);
+  const totalPages = Math.ceil(TESTIMONIALS_DATA.length / itemsPerPage);
   const indexOfLastItem = currentPage * itemsPerPage;
   const indexOfFirstItem = indexOfLastItem - itemsPerPage;
-  const currentTestimonials = testimonialsData.slice(
+  const currentTestimonials = TESTIMONIALS_DATA.slice(
     indexOfFirstItem,
     indexOfLastItem,
   );
@@ -69,19 +28,16 @@ export default function Testimonials() {
   };
 
   return (
-    <section id="testimonios" className="section-padding bg-light">
+    <section id={id} className="section-padding bg-light">
       <div className="container">
         <div className="testimonials-header">
           <div className="section-kicker">
-            <span>06</span>
+            <span>{kickerNumber}</span>
             <span aria-hidden="true">·</span>
-            <span>Resultados Comprobados</span>
+            <span>{kickerLabel}</span>
           </div>
-          <h2 className="section-title">Avalado por operadores y gerentes</h2>
-          <p className="testimonials-subtitle">
-            Así optimizan sus redes de climatización y aire acondicionado en
-            empresas comerciales en Venezuela con la plataforma CLIMO.
-          </p>
+          <h2 className="section-title">{title}</h2>
+          <p className="testimonials-subtitle">{subtitle}</p>
         </div>
 
         {/* Franja limpia de sectores atendidos (reemplaza ticker roto) */}

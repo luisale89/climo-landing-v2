@@ -1,35 +1,34 @@
-# CLIMO — Control IoT y Mantenimiento Predictivo HVAC
+# CLIMO — Ingeniería HVAC, Mantenimiento e IoT Industrial
 
-> Plataforma IoT B2B de monitoreo térmico, control por ocupación real y mantenimiento predictivo para flotas comerciales de aire acondicionado y refrigeración en Venezuela y Latinoamérica.
+> Empresa de ingeniería térmica, mantenimiento e IoT industrial que cubre el ciclo completo de sistemas de climatización y refrigeración de cualquier capacidad: instalaciones, mantenimiento y soluciones IoT empaquetadas (`/flotas` y `/caas`).
 
-- Sitio oficial: https://www.climo.com.ve/
+- Sitio corporativo: https://www.climo.com.ve/
+- Solución 1 — Gestión de Flotas HVAC: https://www.climo.com.ve/flotas
+- Solución 2 — Climatización por Uso (CaaS): https://www.climo.com.ve/caas
 - Acceso Plataforma Clientes: https://63b99a7746f437000917e353.tago.run/
 - Contacto comercial: contacto@climo.com.ve
 - Sede: Barquisimeto, Venezuela
 
-## Qué resuelve CLIMO
-Las redes comerciales multisede (farmacias, retail, centros comerciales, supermercados, hoteles y edificios corporativos) suelen perder hasta 24% en consumo eléctrico por setpoints fijos en horas de baja afluencia, además de asumir visitas técnicas por calendario (+30% en gasto innecesario) y paradas críticas de compresores de hasta 72 horas.
-
-## Arquitectura e Implementación No Invasiva
-- **Instalación rápida**: Menos de 45 minutos por equipo sin intervenir circuitos internos ni perder garantías de fábrica.
-- **Sensado industrial**: Pinza amperimétrica (CT) para corriente de compresor, sensores de temperatura de retorno e inyección, y radar de presencia mmWave (sin cámaras, 100% privacidad).
+## Tecnología propia CLIMO IoT
+- **Instalación no invasiva**: Menos de 45 minutos por equipo sin intervenir circuitos internos ni perder garantías de fábrica.
+- **Sensado industrial**: Pinza amperimétrica (CT), sensores térmicos de retorno/inyección y radar de presencia mmWave (sin cámaras, 100% privacidad).
 - **Resiliencia Edge + Nube**: Nodos con conectividad 4G/Wi-Fi, buffer local y operación autónoma offline ante cortes de internet.
-- **Impacto comprobado**: Hasta 24% de reducción de consumo eléctrico (kWh), 25% de ahorro en mantenimiento mediante despacho por condición real y supervisión multi-sede 24/7.
+- **Sin límite de capacidad**: Compatible con cualquier tonelaje o configuración comercial (splits, paquetes, chillers y sistemas de refrigeración).
 
-## Modelos de Servicio
-1. **Coordinación Inteligente**: Monitoreo IoT, control autónomo y alertas técnicas enviadas a los contratistas o técnicos propios del cliente.
-2. **Gestión Integral de Flota**: Todo lo anterior más modulación automática por ocupación, mantenimiento preventivo por condición y cuadrillas técnicas certificadas CLIMO con ANS garantizado.
+## Solución 1: Gestión de Flotas HVAC (/flotas)
+Orientada a operadores y gerentes de cadenas multisede (farmacias, retail, centros comerciales, supermercados, hoteles y edificios corporativos).
+- **Modelos de servicio**:
+  1. **Coordinación Inteligente**: Telemetría, control autónomo y alertas técnicas hacia contratistas actuales del cliente.
+  2. **Gestión Integral de Flota**: Modulación por ocupación, preventivo por condición y cuadrillas técnicas certificadas CLIMO con ANS garantizado.
+- **Precios (USD)**:
+  - Implementación inicial (CAPEX, pago único): desde $120 USD por unidad.
+  - Suscripción SaaS operativa (OPEX mensual): $12/mes (1–10 eq), $9/mes (11–30 eq), $8/mes (31–90 eq), $7/mes (91–200 eq), $6/mes (200+ eq).
 
-## Estructura de Precios (USD)
-- **Implementación inicial (CAPEX, pago único)**: Desde $120 USD por unidad (varía según capacidad en TR y arquitectura Split, Paquete o Chiller; incluye sensores, radar mmWave, nodo Edge y comisionamiento en sitio).
-- **Suscripción SaaS operativa (OPEX, mensual por unidad)**:
-  - 1 – 10 equipos: $12/mes (tarifa estándar)
-  - 11 – 30 equipos: $9/mes (-25%)
-  - 31 – 90 equipos: $8/mes (-33%, tramo más común en cadenas)
-  - 91 – 200 equipos: $7/mes (-42%)
-  - 200+ equipos: $6/mes (-50%)
-
-## Preguntas Frecuentes Clave
-- **¿Invade la privacidad el sensor de ocupación?**: No. Usa radar mmWave sin capturar imágenes, video ni rostros.
-- **¿Qué pasa si se cae internet en la sucursal?**: El nodo Edge opera localmente con autonomía y sincroniza los datos al reconectarse.
-- **¿Funciona con equipos existentes y contratos vigentes?**: Sí. No requiere reemplazar equipos de climatización y complementa contratos existentes bajo el modelo de Coordinación Inteligente.
+## Solución 2: Climatización por Uso — CaaS (/caas)
+Orientada a propietarios de locales comerciales, administradoras inmobiliarias y centros comerciales.
+- **Climatización Administrada por Uso**: El propietario conserva el activo y CLIMO mide horas efectivas de compresor (TR-h) y calidad eléctrica en cualquier capacidad.
+- **Estructura de costos**: El arrendador cubre el Setup Fee inicial (desde $120 USD/unidad) y la suscripción SaaS mensual ($6–$12 USD/mes según volumen). El inquilino cubre los costos variables de mantenimiento y operación del sistema según equipo, capacidad (TR) y condiciones.
+- **Cobranza flexible**: CLIMO puede cobrar directamente la cuota de mantenimiento al inquilino o puede recaudarla el propietario.
+- **Protocolo ante mora**: Configurable entre apagado remoto o límite de temperatura seguro para evitar desgaste mayor y no representar riesgo para las personas en el local.
+- **Mantenimiento y respaldo legal**: Preventivo automático, fondo de reserva para correctivos menores, Anexo Técnico y Acta de Entrega Inicial.
+- **Piloto de entrada**: Piloto inicial de 6 meses en un primer grupo de locales.

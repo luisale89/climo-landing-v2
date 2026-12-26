@@ -25,9 +25,12 @@ export const climoSchema = {
         { "@type": "Place", name: "Latinoamérica" },
       ],
       knowsAbout: [
+        "Instalación de sistemas HVAC y refrigeración comercial e industrial",
+        "Mantenimiento preventivo y correctivo HVAC",
         "Monitoreo IoT HVAC",
         "Control térmico por ocupación con radar mmWave",
-        "Mantenimiento predictivo de aire acondicionado comercial",
+        "Mantenimiento predictivo de aire acondicionado y refrigeración comercial",
+        "Climatización administrada por uso (Cooling-as-a-Service)",
         "Eficiencia energética en climatización comercial",
         "Edge computing industrial",
       ],
@@ -38,17 +41,17 @@ export const climoSchema = {
       url: "https://www.climo.com.ve/",
       name: "CLIMO",
       description:
-        "Plataforma IoT para monitoreo, control térmico y mantenimiento predictivo de aire acondicionado comercial.",
+        "Empresa de ingeniería térmica, mantenimiento e IoT industrial con tecnología propia para el ciclo completo de climatización, gestión de flotas HVAC y climatización por uso (CaaS).",
       publisher: { "@id": "https://www.climo.com.ve/#organization" },
       inLanguage: "es",
     },
     {
       "@type": "SoftwareApplication",
-      "@id": "https://www.climo.com.ve/#platform",
-      name: "CLIMO Plataforma IoT HVAC",
+      "@id": "https://www.climo.com.ve/flotas#platform",
+      name: "CLIMO Gestión de Flotas HVAC",
       applicationCategory: "BusinessApplication",
       operatingSystem: "Web, Edge IoT",
-      url: "https://www.climo.com.ve/",
+      url: "https://www.climo.com.ve/flotas",
       inLanguage: "es",
       provider: { "@id": "https://www.climo.com.ve/#organization" },
       description:
@@ -87,8 +90,19 @@ export const climoSchema = {
       ],
     },
     {
+      "@type": "Service",
+      "@id": "https://www.climo.com.ve/caas#service",
+      name: "CLIMO Climatización Administrada por Uso (CaaS)",
+      serviceType: "Cooling-as-a-Service (Frío como Servicio)",
+      url: "https://www.climo.com.ve/caas",
+      provider: { "@id": "https://www.climo.com.ve/#organization" },
+      areaServed: { "@type": "Country", name: "Venezuela" },
+      description:
+        "Modelo de climatización y refrigeración administrada por uso para propietarios de locales comerciales y centros comerciales. Telemetría en cualquier capacidad (TR-h), cobro directo al inquilino, mantenimiento garantizado y respaldo legal.",
+    },
+    {
       "@type": "FAQPage",
-      "@id": "https://www.climo.com.ve/#faq",
+      "@id": "https://www.climo.com.ve/flotas#faq",
       mainEntity: [
         {
           "@type": "Question",

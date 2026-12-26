@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import { Mail, MapPin, ArrowUp, ExternalLink } from "lucide-react";
 import { trackEvent } from "../utils/analytics";
 import LegalModal from "./LegalModal";
@@ -25,13 +26,13 @@ export default function Footer() {
         <div className="footer-grid">
           {/* Columna 1: Marca */}
           <div className="footer-col brand-col">
-            <a href="#" className="footer-logo" aria-label="CLIMO Inicio">
+            <Link to="/" className="footer-logo" aria-label="CLIMO Inicio">
               <ClimoLogo variant="dark" size={36} />
-            </a>
+            </Link>
             <p className="footer-brand-desc">
-              Plataforma IoT de inteligencia operativa para optimizar el consumo
-              energético y el mantenimiento predictivo de flotas de
-              climatización comercial en Venezuela.
+              Ingeniería HVAC, mantenimiento e IoT industrial con tecnología
+              propia para cubrir el ciclo completo de sistemas de climatización
+              y refrigeración de cualquier capacidad.
             </p>
             <div className="social-links">
               <a
@@ -82,49 +83,49 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Columna 2: Navegación */}
+          {/* Columna 2: Soluciones */}
           <div className="footer-col">
-            <h4>Plataforma</h4>
+            <h4>Soluciones</h4>
             <ul className="footer-links">
               <li>
-                <a href="#tecnologia">Tecnología IoT</a>
+                <Link to="/flotas">Gestión de Flotas HVAC</Link>
               </li>
               <li>
-                <a href="#modelos">Modelos de Servicio</a>
+                <Link to="/caas">Climatización por Uso (CaaS)</Link>
               </li>
               <li>
-                <a href="#precios">Estructura de Precios</a>
+                <Link to="/#servicios">Líneas de negocio</Link>
               </li>
               <li>
-                <a href="#roi">Calculadora ROI</a>
+                <Link to="/flotas#precios">Precios Flotas</Link>
               </li>
               <li>
-                <a href="#faq">Preguntas Frecuentes</a>
+                <Link to="/flotas#roi">Calculadora ROI</Link>
               </li>
             </ul>
           </div>
 
-          {/* Columna 3: Sectores */}
+          {/* Columna 3: Recursos y Sectores */}
           <div className="footer-col">
-            <h4>Sectores</h4>
+            <h4>Recursos</h4>
             <ul className="footer-links">
               <li>
-                <a href="#contacto">Farmacias</a>
+                <Link to="/">Inicio · CLIMO</Link>
               </li>
               <li>
-                <a href="#contacto">Retail &amp; Cadenas de Tiendas</a>
+                <Link to="/#nosotros">Nosotros &amp; Tecnología</Link>
               </li>
               <li>
-                <a href="#contacto">Centros Comerciales</a>
+                <Link to="/#sectores">Sectores atendidos</Link>
               </li>
               <li>
-                <a href="#contacto">Supermercados</a>
+                <Link to="/flotas#modelos">Modelos de Servicio</Link>
               </li>
               <li>
-                <a href="#contacto">Edificios Corporativos</a>
+                <Link to="/caas#comparativa">Comparativa CaaS</Link>
               </li>
               <li>
-                <a href="#contacto">Hotelería &amp; Complejos</a>
+                <Link to="/flotas#faq">Preguntas Frecuentes</Link>
               </li>
             </ul>
           </div>
