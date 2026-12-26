@@ -26,7 +26,7 @@ const SAMPLE_LOCALES = [
     billing: "Día 1",
     billingSub: "Piso mínimo + consumo real al inquilino",
     electrical: "Estable · Sin eventos",
-    electricalSub: "Registro continuo de voltaje y corriente",
+    electricalSub: "Sin eventos en la red eléctrica · Rendimiento nominal",
     healthPct: 96,
     healthText: "96% · Preventivo ejecutado según horas de uso",
     footer: "Fondo de reserva activo · Sin disputas pendientes",
@@ -42,8 +42,8 @@ const SAMPLE_LOCALES = [
     usageSub: "Facturación separada del canon de alquiler",
     billing: "Día 1",
     billingSub: "Reporte transparente enviado al inquilino",
-    electrical: "Estable · 0 picos",
-    electricalSub: "Historial técnico disponible en línea",
+    electrical: "Estable · Sin eventos",
+    electricalSub: "Diagnóstico y rendimiento operativo al día",
     healthPct: 94,
     healthText: "94% · Próxima limpieza programada por uso",
     footer: "Activo protegido · Trazabilidad completa al propietario",
@@ -59,8 +59,8 @@ const SAMPLE_LOCALES = [
     usageSub: "Mayor demanda horaria detectada",
     billing: "Día 1",
     billingSub: "Aviso preventivo de pico de consumo",
-    electrical: "2 eventos de voltaje",
-    electricalSub: "Evidencia objetiva registrada en logs",
+    electrical: "2 eventos de red eléctrica",
+    electricalSub: "Alertas registradas para respaldo técnico",
     healthPct: 82,
     healthText: "82% · Orden preventiva emitida automáticamente",
     footer: "Respaldo documental listo para propietario e inquilino",
@@ -93,7 +93,70 @@ export default function CaasHero() {
       <div className="caas-hero-mesh" aria-hidden="true" />
 
       <div className="container caas-hero-split-inner">
-        {/* Columna izquierda: Panel plum interactivo de liquidación por local */}
+        {/* Columna izquierda: Propuesta editorial CaaS sobre fondo lavanda claro */}
+        <div className="caas-hero-copy-light">
+          <div className="caas-kicker-light mono-metric">
+            <span className="caas-kicker-dot" aria-hidden="true" />
+            <span>CLIMO CaaS</span>
+            <span aria-hidden="true">·</span>
+            <span>Climatización Administrada por Uso</span>
+          </div>
+
+          <h1 className="caas-hero-title-light">
+            Convierte los equipos de tus locales en{" "}
+            <span className="caas-accent-purple">
+              activos protegidos, rentables y libres de disputas
+            </span>
+          </h1>
+
+          <p className="caas-hero-subtitle-light">
+            Conserva la propiedad de tus equipos de climatización y
+            refrigeración. Nosotros instalamos telemetría IoT de precisión,
+            cobramos directamente al inquilino por su uso real y ejecutamos el
+            mantenimiento de forma automática.
+          </p>
+
+          <div className="caas-highlights-strip">
+            {CAAS_HIGHLIGHTS.map((item) => (
+              <div key={item.label} className="caas-highlight-item">
+                <strong>{item.label}</strong>
+                <span>{item.detail}</span>
+              </div>
+            ))}
+          </div>
+
+          <div className="caas-hero-actions">
+            <a
+              href="#contacto"
+              className="btn-cta caas-btn-plum"
+              onClick={() =>
+                trackEvent("caas_hero_cta_clicked", { action: "piloto" })
+              }
+            >
+              <span>Iniciar piloto de 6 meses</span>
+              <ArrowRight size={18} />
+            </a>
+
+            <a
+              href="#como-funciona"
+              className="caas-btn-outline-light"
+              onClick={() =>
+                trackEvent("caas_hero_cta_clicked", { action: "como_funciona" })
+              }
+            >
+              <span>Ver cómo funciona</span>
+            </a>
+          </div>
+
+          <div className="caas-pilot-note-light">
+            <CalendarCheck size={16} aria-hidden="true" />
+            <span>
+              Sin alterar tu cobranza actual · Modalidad de cobro configurable
+            </span>
+          </div>
+        </div>
+
+        {/* Columna derecha: Panel plum interactivo de liquidación por local */}
         <div className="caas-showcase-frame">
           <div className="caas-showcase-label mono-metric">
             <Building2 size={14} aria-hidden="true" />
@@ -165,7 +228,7 @@ export default function CaasHero() {
               <div className="billing-metric billing-metric--wide">
                 <div className="billing-metric-label">
                   <Zap size={14} className="icon-purple" aria-hidden="true" />
-                  <span>Calidad eléctrica y respaldo</span>
+                  <span>Estado de red eléctrica y respaldo</span>
                 </div>
                 <div className="billing-metric-val billing-metric-val--purple mono-metric">
                   {locale.electrical}
@@ -198,69 +261,6 @@ export default function CaasHero() {
               )}
               <span>{locale.footer}</span>
             </div>
-          </div>
-        </div>
-
-        {/* Columna derecha: Propuesta editorial CaaS sobre fondo lavanda claro */}
-        <div className="caas-hero-copy-light">
-          <div className="caas-kicker-light mono-metric">
-            <span className="caas-kicker-dot" aria-hidden="true" />
-            <span>CLIMO CaaS</span>
-            <span aria-hidden="true">·</span>
-            <span>Climatización Administrada por Uso</span>
-          </div>
-
-          <h1 className="caas-hero-title-light">
-            Convierte los equipos de tus locales en{" "}
-            <span className="caas-accent-purple">
-              activos protegidos, rentables y libres de disputas
-            </span>
-          </h1>
-
-          <p className="caas-hero-subtitle-light">
-            Conserva la propiedad de tus equipos de climatización y
-            refrigeración. Nosotros instalamos telemetría IoT de precisión,
-            cobramos directamente al inquilino por su uso real y ejecutamos el
-            mantenimiento de forma automática.
-          </p>
-
-          <div className="caas-highlights-strip">
-            {CAAS_HIGHLIGHTS.map((item) => (
-              <div key={item.label} className="caas-highlight-item">
-                <strong>{item.label}</strong>
-                <span>{item.detail}</span>
-              </div>
-            ))}
-          </div>
-
-          <div className="caas-hero-actions">
-            <a
-              href="#contacto"
-              className="btn-cta caas-btn-plum"
-              onClick={() =>
-                trackEvent("caas_hero_cta_clicked", { action: "piloto" })
-              }
-            >
-              <span>Iniciar piloto de 6 meses</span>
-              <ArrowRight size={18} />
-            </a>
-
-            <a
-              href="#como-funciona"
-              className="caas-btn-outline-light"
-              onClick={() =>
-                trackEvent("caas_hero_cta_clicked", { action: "como_funciona" })
-              }
-            >
-              <span>Ver cómo funciona</span>
-            </a>
-          </div>
-
-          <div className="caas-pilot-note-light">
-            <CalendarCheck size={16} aria-hidden="true" />
-            <span>
-              Sin alterar tu cobranza actual · Modalidad de cobro configurable
-            </span>
           </div>
         </div>
       </div>

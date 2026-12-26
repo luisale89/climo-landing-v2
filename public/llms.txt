@@ -26,7 +26,7 @@ Orientada a operadores y gerentes de cadenas multisede (farmacias, retail, centr
 
 ## Solución 2: Climatización por Uso — CaaS (/caas)
 Orientada a propietarios de locales comerciales, administradoras inmobiliarias y centros comerciales.
-- **Climatización Administrada por Uso**: El propietario conserva el activo y CLIMO mide horas efectivas de compresor (TR-h) y calidad eléctrica en cualquier capacidad.
+- **Climatización Administrada por Uso**: El propietario conserva el activo y CLIMO mide horas de uso del sistema y del compresor (TR-h), diagnóstico de rendimiento y eventos de problemas en la red eléctrica en cualquier capacidad.
 - **Estructura de costos**: El arrendador cubre el Setup Fee inicial (desde $120 USD/unidad) y la suscripción SaaS mensual ($6–$12 USD/mes según volumen). El inquilino cubre los costos variables de mantenimiento y operación del sistema según equipo, capacidad (TR) y condiciones.
 - **Cobranza flexible**: CLIMO puede cobrar directamente la cuota de mantenimiento al inquilino o puede recaudarla el propietario.
 - **Protocolo ante mora**: Configurable entre apagado remoto o límite de temperatura seguro para evitar desgaste mayor y no representar riesgo para las personas en el local.

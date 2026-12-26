@@ -22,7 +22,7 @@ const COMPARISON_ROWS = [
     traditional: "Discusiones sin pruebas entre dueño e inquilino.",
     climoLead: "Trazabilidad total:",
     climoDetail:
-      "Logs de voltaje y corriente que deslindan responsabilidades.",
+      "Detección de eventos en la red eléctrica y diagnóstico del equipo para deslindar responsabilidades.",
   },
   {
     factor: "Cobranza del mantenimiento",

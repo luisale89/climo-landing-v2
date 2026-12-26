@@ -9,6 +9,7 @@ export default function Testimonials({
   kickerLabel = "Resultados Comprobados",
   title = "Avalado por operadores y gerentes",
   subtitle = "Así optimizan sus redes de climatización y aire acondicionado en empresas comerciales en Venezuela con la plataforma CLIMO.",
+  bgClass = "bg-light",
 }) {
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 2;
@@ -28,7 +29,7 @@ export default function Testimonials({
   };
 
   return (
-    <section id={id} className="section-padding bg-light">
+    <section id={id} className={`section-padding ${bgClass}`}>
       <div className="container">
         <div className="testimonials-header">
           <div className="section-kicker">

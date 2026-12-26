@@ -8,7 +8,6 @@ import {
   Cpu,
   ChevronLeft,
   ChevronRight,
-  Camera,
   Hammer,
   Wrench,
   Layers,
@@ -48,36 +47,40 @@ const FIELD_SLIDES = [
     num: "01",
     category: "Proyectos de Instalación HVAC",
     title: "Montaje, ductería y comisionamiento bajo norma",
-    desc: "Espacio reservado para fotografías reales de proyectos comerciales e industriales ejecutados por CLIMO.",
+    desc: "Ejecutamos levantamiento térmico, instalación mecánica y eléctrica, y entrega documentada para locales, oficinas y plantas comerciales.",
     icon: Hammer,
     tone: "navy",
+    badge: "Obra documentada",
   },
   {
     id: "iot",
     num: "02",
     category: "Implementaciones IoT y Telemetría",
     title: "Sensado industrial no invasivo e integración Edge",
-    desc: "Espacio reservado para registros visuales de tableros intervenidos, nodos instalados y monitoreo en sitio.",
+    desc: "Instalamos pinzas amperimétricas CT, sensores térmicos y radar de presencia en menos de 45 minutos sin intervenir circuitos internos.",
     icon: Cpu,
     tone: "teal",
+    badge: "Hardware propio",
   },
   {
     id: "mantenimiento",
     num: "03",
     category: "Mantenimiento y Operación en Campo",
     title: "Cuadrillas técnicas en atención preventiva y correctiva",
-    desc: "Espacio reservado para fotografías reales del equipo técnico realizando diagnósticos y mantenimiento programado.",
+    desc: "Programamos intervenciones según horas efectivas de compresor y atendemos desviaciones con trazabilidad técnica en cada visita.",
     icon: Wrench,
     tone: "purple",
+    badge: "Por condición real",
   },
   {
     id: "capacidad",
     num: "04",
-    category: "Sistemas de Cualquier Capacidad",
-    title: "Desde equipos comerciales ligeros hasta gran tonelaje",
-    desc: "Espacio reservado para galería de unidades paquete, chillers y sistemas de climatización de gran escala.",
+    category: "Sistemas Comerciales e Industriales",
+    title: "Desde equipos split hasta unidades paquete y chillers",
+    desc: "Una misma plataforma técnica y de telemetría para proteger activos térmicos ligeros, medianos y de gran tonelaje en múltiples sedes.",
     icon: Layers,
     tone: "navy",
+    badge: "Multi-sede",
   },
 ];
 
@@ -254,8 +257,7 @@ export default function AboutTechnology() {
                           <IconComp size={24} />
                         </span>
                         <span className="corp-slide-camera-chip mono-metric">
-                          <Camera size={13} aria-hidden="true" />
-                          <span>Foto de proyecto</span>
+                          <span>{slide.badge}</span>
                         </span>
                       </div>
 

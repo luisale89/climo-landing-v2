@@ -23,7 +23,7 @@ export default function ServiceModels({ onSelectModel }) {
   };
 
   return (
-    <section id="modelos" className="section-padding bg-subtle">
+    <section id="modelos" className="section-padding models-section-dark">
       <div className="container">
         <div className="models-header">
           <div className="section-kicker">

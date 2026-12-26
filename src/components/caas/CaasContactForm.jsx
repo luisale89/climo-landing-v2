@@ -8,7 +8,6 @@ import {
   Send,
   Loader2,
   CheckCircle2,
-  CalendarCheck,
 } from "lucide-react";
 import { trackEvent } from "../../utils/analytics";
 import "../../styles/contact-form.css";
@@ -50,9 +49,10 @@ export default function CaasContactForm() {
       return "Por favor, ingrese un formato de correo electrónico válido.";
     }
     const cleanPhone = formData.telefono.replace(/[\s()-]+/g, "");
-    const phoneRegex = /^(\+58|0)(414|424|416|426|412|422)\d{7}$/;
-    if (!phoneRegex.test(cleanPhone)) {
-      return "Teléfono inválido. Use el formato +584... o 04... seguido de 7 dígitos.";
+    const vzlaPhoneRegex = /^(\+58|0)(2\d{2}|414|424|416|426|412|422)\d{7}$/;
+    const intlPhoneRegex = /^\+[1-9]\d{7,14}$/;
+    if (!vzlaPhoneRegex.test(cleanPhone) && !intlPhoneRegex.test(cleanPhone)) {
+      return "Teléfono inválido. Use un número venezolano (+58 o 0...) o internacional con código de país (+...).";
     }
     return null;
   };
@@ -151,14 +151,15 @@ export default function CaasContactForm() {
   }
 
   return (
-    <section id="contacto" className="section-padding bg-subtle">
+    <section id="contacto" className="section-padding bg-light">
       <div className="container">
         <div className="contact-card">
           <div className="contact-header">
-            <span className="caas-pilot-badge">
-              <CalendarCheck size={14} aria-hidden="true" />
-              <span>Piloto de 6 meses sin fricción</span>
-            </span>
+            <div className="section-kicker">
+              <span>07</span>
+              <span aria-hidden="true">·</span>
+              <span>Piloto de 6 meses</span>
+            </div>
             <h2 className="section-title">
               Validemos la operación en un primer grupo de locales
             </h2>
@@ -215,7 +216,7 @@ export default function CaasContactForm() {
                   name="nombre"
                   required
                   disabled={loading}
-                  placeholder="Ej. Elena Rostro"
+                  placeholder="Ej. Andrea Morales"
                   value={formData.nombre}
                   onChange={handleChange}
                   className="form-input"

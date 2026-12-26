@@ -41,9 +41,9 @@ export default function FlotasPage() {
         <Problems />
         <Solution />
         <ServiceModels onSelectModel={handleSelectModel} />
-        <Pricing />
+        <Pricing bgClass="bg-subtle" />
         <RoiCalculator />
-        <Testimonials />
+        <Testimonials bgClass="bg-subtle" />
         <Faq />
         <ContactForm
           selectedModel={serviceModel}

@@ -50,6 +50,7 @@ export default function Pricing({
   subtitle = null,
   showRoiLink = true,
   showEnterpriseBar = true,
+  bgClass = "bg-light",
 } = {}) {
   const handlePricingCtaClick = () => {
     trackEvent("pricing_cta_click", {
@@ -66,7 +67,7 @@ export default function Pricing({
   };
 
   return (
-    <section id={sectionId} className="section-padding bg-light">
+    <section id={sectionId} className={`section-padding ${bgClass}`}>
       <div className="container">
         <div className="pricing-header">
           <div className="section-kicker">

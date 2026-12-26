@@ -6,7 +6,7 @@ import "../../styles/home.css";
 
 export default function SolutionsShowcase() {
   return (
-    <section id="soluciones" className="section-padding bg-subtle">
+    <section id="soluciones" className="section-padding hub-solutions-dark">
       <div className="container">
         <div className="hub-solutions-header">
           <div className="section-kicker">
@@ -122,8 +122,8 @@ export default function SolutionsShowcase() {
                   aria-hidden="true"
                 />
                 <span>
-                  Logs eléctricos objetivos y Anexo Técnico listo para blindar
-                  tu contrato.
+                  Registro de eventos de red eléctrica, rendimiento y Anexo
+                  Técnico listo para blindar tu contrato.
                 </span>
               </li>
             </ul>

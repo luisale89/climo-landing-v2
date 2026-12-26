@@ -7,6 +7,7 @@ import CaasHowItWorks from "../components/caas/CaasHowItWorks";
 import CaasComparison from "../components/caas/CaasComparison";
 import CaasLegalBenefits from "../components/caas/CaasLegalBenefits";
 import CaasPricingSection from "../components/caas/CaasPricingSection";
+import CaasFaq from "../components/caas/CaasFaq";
 import CaasContactForm from "../components/caas/CaasContactForm";
 import { usePageMeta } from "../utils/usePageMeta";
 
@@ -28,6 +29,7 @@ export default function CaasPage() {
         <CaasComparison />
         <CaasLegalBenefits />
         <CaasPricingSection />
+        <CaasFaq />
         <CaasContactForm />
       </main>
       <Footer />

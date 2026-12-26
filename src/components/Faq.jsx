@@ -58,7 +58,7 @@ export default function Faq() {
   };
 
   return (
-    <section id="faq" className="section-padding bg-subtle">
+    <section id="faq" className="section-padding bg-light">
       <div className="container">
         <div className="faq-layout">
           <div className="faq-header">

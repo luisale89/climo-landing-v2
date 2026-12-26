@@ -37,10 +37,11 @@ export default function CaasHowItWorks() {
                 Instalamos nuestro hardware de monitoreo en cada unidad —sin
                 importar su tonelaje ni configuración (desde equipos comerciales
                 ligeros hasta unidades paquete de gran capacidad o sistemas de
-                refrigeración)— registrando horas efectivas de compresor (TR-h)
-                y eventos de calidad eléctrica.
+                refrigeración)— registrando horas de uso del sistema y del
+                compresor (TR-h), rendimiento operativo y eventos de problemas
+                en la red eléctrica.
               </p>
-              <div className="caas-step-chip">TR-h + Eventos eléctricos</div>
+              <div className="caas-step-chip">TR-h + Eventos de red</div>
             </article>
 
             <div className="caas-step-arrow" aria-hidden="true">

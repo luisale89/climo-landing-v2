@@ -48,9 +48,10 @@ export default function ContactForm({ selectedModel, setModel }) {
       return "Por favor, ingrese un formato de correo electrónico válido.";
     }
 
-    const phoneRegex = /^(\+58|0)(414|424|416|426|412|422)\d{7}$/;
-    if (!phoneRegex.test(cleanPhone)) {
-      return "Teléfono inválido. Debe usar el formato +584... o 04... (operadores 414, 424, 416, 426, 412, 422) seguido de 7 dígitos.";
+    const vzlaPhoneRegex = /^(\+58|0)(2\d{2}|414|424|416|426|412|422)\d{7}$/;
+    const intlPhoneRegex = /^\+[1-9]\d{7,14}$/;
+    if (!vzlaPhoneRegex.test(cleanPhone) && !intlPhoneRegex.test(cleanPhone)) {
+      return "Teléfono inválido. Use un número venezolano (+58 o 0...) o internacional con código de país (+...).";
     }
 
     return null;
@@ -156,7 +157,7 @@ export default function ContactForm({ selectedModel, setModel }) {
   }
 
   return (
-    <section id="contacto" className="section-padding bg-light">
+    <section id="contacto" className="section-padding bg-subtle">
       <div className="container">
         <div className="contact-card">
           <div className="contact-header">
@@ -166,12 +167,12 @@ export default function ContactForm({ selectedModel, setModel }) {
               <span>Prueba de Concepto Piloto</span>
             </div>
             <h2 className="section-title">
-              Solicite su Demo Piloto sin compromiso
+              Solicite su evaluación técnica y propuesta piloto
             </h2>
             <p className="contact-subtitle">
-              Conecte sus primeros equipos y compruebe las{" "}
-              <strong>ventajas operativas de CLIMO</strong> directamente en su
-              propia infraestructura.
+              Conecte un primer grupo de equipos y compruebe las{" "}
+              <strong>ventajas operativas de CLIMO</strong> en su propia
+              infraestructura. La evaluación inicial no tiene costo.
             </p>
             {errorMessage && (
               <div className="form-error-banner" role="alert">
@@ -221,7 +222,7 @@ export default function ContactForm({ selectedModel, setModel }) {
                   name="nombre"
                   required
                   disabled={loading}
-                  placeholder="Ej. Carlos Mendoza"
+                  placeholder="Ej. María González"
                   value={formData.nombre}
                   onChange={handleChange}
                   className="form-input"
@@ -239,7 +240,7 @@ export default function ContactForm({ selectedModel, setModel }) {
                   name="email"
                   required
                   disabled={loading}
-                  placeholder="cmendoza@empresa.com"
+                  placeholder="mgonzalez@empresa.com"
                   value={formData.email}
                   onChange={handleChange}
                   className="form-input"
@@ -354,7 +355,7 @@ export default function ContactForm({ selectedModel, setModel }) {
                   ) : (
                     <>
                       <Send size={17} />
-                      <span>Solicitar Evaluación y Piloto sin Costo</span>
+                      <span>Solicitar Evaluación Técnica y Piloto</span>
                     </>
                   )}
                 </button>

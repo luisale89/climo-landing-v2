@@ -63,7 +63,7 @@ export default function RoiCalculator() {
   };
 
   return (
-    <section id="roi" className="section-padding bg-subtle">
+    <section id="roi" className="section-padding bg-light">
       <div className="container">
         <div className="roi-header">
           <div className="section-kicker">
@@ -241,7 +241,10 @@ export default function RoiCalculator() {
                   className="custom-slider purple-slider"
                 />
                 <div className="slider-meta">
-                  <span>Impacto estimado: 10% ahorro por modulación</span>
+                  <span>
+                    Base conservadora: 10% de ahorro por modulación (hasta 24%
+                    en sedes de alta variación)
+                  </span>
                 </div>
               </div>
             </div>
@@ -325,9 +328,10 @@ export default function RoiCalculator() {
         <div className="info-box">
           <Info size={18} className="info-icon" />
           <p>
-            El cálculo contempla implementación inicial ($120 USD/unidad) y
-            tarifa SaaS escalonada desde $12/mes (1–10 eq) hasta $6/mes (200+
-            eq).{" "}
+            El cálculo usa una estimación conservadora de 10% en ahorro
+            energético (en operaciones de alta variación alcanza hasta 24%),
+            implementación inicial ($120 USD/unidad) y tarifa SaaS escalonada
+            desde $12/mes (1–10 eq) hasta $6/mes (200+ eq).{" "}
             <strong>
               Con su flota actual aplica un {descuentoVolumenPct}% de descuento
               mensual.

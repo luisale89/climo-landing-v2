@@ -431,18 +431,30 @@
 .corp-values-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.15rem;
+  gap: 0;
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
 }
 
 .corp-value-card {
-  background: var(--bg-subtle);
-  border: 1px solid var(--border-light);
-  border-radius: 0.9rem;
-  padding: 1.3rem;
+  background: transparent;
+  border: none;
+  border-right: 1px solid var(--border-light);
+  border-radius: 0;
+  padding: 1.5rem 1.4rem;
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
   min-width: 0;
+}
+
+.corp-value-card:first-child {
+  padding-left: 0;
+}
+
+.corp-value-card:last-child {
+  border-right: none;
+  padding-right: 0;
 }
 
 .corp-value-card h4 {
@@ -463,26 +475,26 @@
 .corp-mv-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem;
+  gap: 2.5rem;
   margin-bottom: 3.5rem;
 }
 
 .corp-mv-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-light);
-  border-radius: 1rem;
-  padding: 1.75rem;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 1.5rem 0 0 0;
   display: flex;
   flex-direction: column;
   gap: 0.7rem;
 }
 
 .corp-mv-card--mission {
-  border-top: 3px solid var(--climo-navy);
+  border-top: 2px solid var(--climo-navy);
 }
 
 .corp-mv-card--vision {
-  border-top: 3px solid var(--climo-teal);
+  border-top: 2px solid var(--climo-teal);
 }
 
 .corp-mv-head {
@@ -748,6 +760,35 @@
   background: var(--climo-teal);
 }
 
+/* Banda de alto contraste para Soluciones (/flotas y /caas) */
+.hub-solutions-dark {
+  background:
+    radial-gradient(
+      circle at 12% 15%,
+      rgba(15, 139, 135, 0.16),
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 88% 85%,
+      rgba(83, 35, 121, 0.22),
+      transparent 44%
+    ),
+    var(--climo-dark-navy);
+  color: #ffffff;
+}
+
+.hub-solutions-dark .section-kicker {
+  color: var(--climo-teal-bright);
+}
+
+.hub-solutions-dark .section-title {
+  color: #ffffff;
+}
+
+.hub-solutions-dark .section-subtitle {
+  color: #cbd5e1;
+}
+
 /* Tarjetas de Soluciones (/flotas y /caas) */
 .hub-solutions-header {
   max-width: 720px;
@@ -785,22 +826,23 @@
   border-top: 4px solid var(--climo-teal);
 }
 
-.hub-solution-card--caas {
+.hub-solutions-dark .hub-solution-card--caas {
   background:
     radial-gradient(
       circle at 92% 10%,
-      rgba(168, 85, 247, 0.15),
-      transparent 48%
+      rgba(168, 85, 247, 0.2),
+      transparent 50%
     ),
     radial-gradient(
       circle at 8% 92%,
-      rgba(45, 212, 191, 0.12),
-      transparent 48%
+      rgba(45, 212, 191, 0.14),
+      transparent 50%
     ),
-    var(--climo-dark-navy);
-  border-color: rgba(192, 132, 252, 0.34);
+    #131e3d;
+  border-color: rgba(192, 132, 252, 0.42);
   border-top: 4px solid var(--climo-purple-bright);
   color: #ffffff;
+  box-shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.45);
 }
 
 .hub-sol-top {
@@ -971,6 +1013,25 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .corp-value-card {
+    padding: 1.35rem 1.25rem;
+    border-right: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .corp-value-card:nth-child(2n) {
+    border-right: none;
+    padding-right: 0;
+  }
+
+  .corp-value-card:nth-child(odd) {
+    padding-left: 0;
+  }
+
+  .corp-value-card:nth-last-child(-n + 2) {
+    border-bottom: none;
+  }
+
   .business-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.25rem;
@@ -1008,6 +1069,18 @@
 
   .corp-values-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .corp-value-card,
+  .corp-value-card:nth-child(odd),
+  .corp-value-card:nth-child(2n) {
+    padding: 1.25rem 0;
+    border-right: none;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .corp-value-card:last-child {
+    border-bottom: none;
   }
 
   .corp-slide-placeholder-box {

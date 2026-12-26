@@ -1,33 +1,34 @@
 import React from "react";
-import { ArrowRight, Hammer, Wrench, Cpu, ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ArrowRight, Wind, Building2, Wrench, ArrowUpRight } from "lucide-react";
 import heroArchitectureImg from "../../assets/images/hero_hvac_architecture_1796156693624.jpg";
 import { trackEvent } from "../../utils/analytics";
 import "../../styles/home.css";
 
-const OVERVIEW_LINES = [
+const OVERVIEW_PROFILES = [
   {
     num: "01",
-    icon: Hammer,
-    title: "Instalaciones HVAC",
-    desc: "Diseño, montaje y puesta en marcha de cualquier capacidad.",
-    href: "#servicios",
-    action: "Ver alcance",
+    icon: Wind,
+    title: "Gestiono una cadena multi-sede",
+    desc: "Control IoT, ahorro energético y mantenimiento predictivo.",
+    to: "/flotas",
+    action: "Ir a Gestión de Flotas",
   },
   {
     num: "02",
-    icon: Wrench,
-    title: "Mantenimiento Integral",
-    desc: "Preventivo y correctivo según calendario u horas reales.",
-    href: "#servicios",
-    action: "Ver planes",
+    icon: Building2,
+    title: "Alquilo locales comerciales",
+    desc: "Cobro por uso (TR-h), mantenimiento y respaldo contractual.",
+    to: "/caas",
+    action: "Ir a modelo CaaS",
   },
   {
     num: "03",
-    icon: Cpu,
-    title: "IoT y Telemetría",
-    desc: "Hardware propio para Flotas HVAC y Climatización por Uso.",
-    href: "#soluciones",
-    action: "Ver soluciones",
+    icon: Wrench,
+    title: "Proyecto o mantenimiento",
+    desc: "Instalaciones HVAC, puesta en marcha y servicio técnico.",
+    href: "#contacto",
+    action: "Hablar con un ingeniero",
   },
 ];
 
@@ -54,9 +55,9 @@ export default function CorporateHero() {
 
           <p className="corp-hero-lead">
             Instalamos, mantenemos y monitoreamos sistemas de climatización y
-            equipos de Aire Acondicionado comercial e industrial de cualquier
-            capacidad. Un solo socio técnico desde la puesta en marcha hasta la
-            operación continua.
+            refrigeración comercial e industrial. Un solo socio técnico desde el
+            levantamiento y la puesta en marcha hasta la operación continua
+            multi-sede.
           </p>
 
           <div className="corp-hero-cta-row">
@@ -101,20 +102,12 @@ export default function CorporateHero() {
           <div
             className="corp-overview-dock"
             role="list"
-            aria-label="Las tres líneas de negocio de CLIMO"
+            aria-label="Selector rápido según tu necesidad"
           >
-            {OVERVIEW_LINES.map((line) => {
+            {OVERVIEW_PROFILES.map((line) => {
               const IconComp = line.icon;
-              return (
-                <a
-                  key={line.num}
-                  href={line.href}
-                  className="corp-overview-item"
-                  role="listitem"
-                  onClick={() =>
-                    trackEvent("home_hero_line_clicked", { line: line.num })
-                  }
-                >
+              const content = (
+                <>
                   <div className="corp-overview-item-head">
                     <span className="corp-overview-icon" aria-hidden="true">
                       <IconComp size={16} />
@@ -129,6 +122,42 @@ export default function CorporateHero() {
                     <span>{line.action}</span>
                     <ArrowUpRight size={14} aria-hidden="true" />
                   </span>
+                </>
+              );
+
+              if (line.to) {
+                return (
+                  <Link
+                    key={line.num}
+                    to={line.to}
+                    className="corp-overview-item"
+                    role="listitem"
+                    onClick={() =>
+                      trackEvent("home_hero_profile_clicked", {
+                        profile: line.num,
+                        target: line.to,
+                      })
+                    }
+                  >
+                    {content}
+                  </Link>
+                );
+              }
+
+              return (
+                <a
+                  key={line.num}
+                  href={line.href}
+                  className="corp-overview-item"
+                  role="listitem"
+                  onClick={() =>
+                    trackEvent("home_hero_profile_clicked", {
+                      profile: line.num,
+                      target: line.href,
+                    })
+                  }
+                >
+                  {content}
                 </a>
               );
             })}

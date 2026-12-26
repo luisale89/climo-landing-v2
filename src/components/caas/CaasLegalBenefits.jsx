@@ -38,7 +38,7 @@ const OWNER_BENEFITS = [
 
 export default function CaasLegalBenefits() {
   return (
-    <section id="beneficios" className="section-padding bg-light">
+    <section id="beneficios" className="section-padding caas-benefits-dark">
       <div className="container">
         <div className="caas-section-header">
           <div className="section-kicker">

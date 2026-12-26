@@ -43,7 +43,7 @@ const BUSINESS_LINES = [
     title: "Servicios IoT y Telemetría",
     desc: "Convertimos cualquier equipo HVAC en un activo conectado, auditable y medible en tiempo real desde la nube.",
     bullets: [
-      "Medición de horas efectivas de compresor (TR-h) y calidad eléctrica.",
+      "Medición de horas de uso del sistema y compresor (TR-h), diagnóstico y rendimiento.",
       "Alertas tempranas de fallas, anomalías y mal uso operativo.",
       "Reportes automáticos, trazabilidad técnica y control de flotas.",
     ],

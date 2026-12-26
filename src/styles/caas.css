@@ -44,7 +44,7 @@
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
   gap: 3.5rem;
   align-items: center;
 }
@@ -829,6 +829,69 @@
 }
 
 /* Sección 04: Beneficios y respaldo legal */
+.caas-benefits-dark {
+  background:
+    radial-gradient(
+      circle at 12% 18%,
+      rgba(168, 85, 247, 0.2),
+      transparent 44%
+    ),
+    radial-gradient(
+      circle at 88% 82%,
+      rgba(45, 212, 191, 0.14),
+      transparent 44%
+    ),
+    linear-gradient(155deg, #1b1030 0%, #0b132b 100%);
+  color: #ffffff;
+}
+
+.caas-benefits-dark .section-kicker {
+  color: var(--climo-purple-bright);
+}
+
+.caas-benefits-dark .section-title {
+  color: #ffffff;
+}
+
+.caas-benefits-dark .section-subtitle {
+  color: #cbd5e1;
+}
+
+.caas-benefits-dark .caas-benefit-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(192, 132, 252, 0.24);
+}
+
+.caas-benefits-dark .caas-benefit-card h3 {
+  color: #ffffff;
+}
+
+.caas-benefits-dark .caas-benefit-card p {
+  color: #cbd5e1;
+}
+
+.caas-benefits-dark .caas-benefit-icon--navy {
+  background: #e8f0f9;
+  color: var(--climo-navy);
+}
+
+.caas-benefits-dark .caas-shared-tech-bar {
+  background: rgba(15, 23, 42, 0.65);
+  border-color: rgba(45, 212, 191, 0.28);
+}
+
+.caas-benefits-dark .caas-shared-tech-bar strong {
+  color: #ffffff;
+}
+
+.caas-benefits-dark .caas-shared-tech-bar > div > span {
+  color: #cbd5e1;
+}
+
+.caas-benefits-dark .pricing-roi-link {
+  color: var(--climo-teal-bright);
+}
+
 .caas-benefits-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -937,10 +1000,6 @@
     gap: 2.25rem;
   }
 
-  .caas-hero-copy-light {
-    order: -1;
-  }
-
   .caas-problems-grid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1001,8 +1060,92 @@
 }
 
 .caas-resp-section {
-  background: var(--bg-light);
+  background: var(--bg-body);
   padding: 0 0 4.75rem 0;
+}
+
+.caas-resp-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 1rem;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+}
+
+.caas-resp-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-bottom: 1px solid var(--border-light);
+  background: var(--bg-subtle);
+}
+
+.caas-resp-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: transparent;
+  border-bottom: 3px solid transparent;
+  border-right: 1px solid var(--border-light);
+}
+
+.caas-resp-tab-btn:last-child {
+  border-right: none;
+}
+
+.caas-resp-tab-btn:hover {
+  color: var(--climo-dark-navy);
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.caas-resp-tab-btn.active {
+  background: var(--bg-card);
+  color: var(--climo-navy);
+  border-bottom-color: var(--climo-navy);
+}
+
+.caas-resp-tab-btn--tenant.active {
+  color: var(--climo-purple);
+  border-bottom-color: var(--climo-purple);
+}
+
+.caas-resp-tab-btn--policies.active {
+  color: var(--climo-teal);
+  border-bottom-color: var(--climo-teal);
+}
+
+.caas-resp-panel-body {
+  padding: 1.85rem 2rem;
+}
+
+.caas-resp-tab-content {
+  display: grid;
+  grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr);
+  gap: 2rem;
+  align-items: center;
+}
+
+.caas-resp-tab-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.caas-resp-tab-intro h3 {
+  font-size: 1.28rem;
+  font-weight: 800;
+  color: var(--climo-dark-navy);
+  margin: 0;
+  line-height: 1.25;
+}
+
+.caas-policies-grid--inline {
+  margin-bottom: 0;
 }
 
 .caas-resp-grid {
@@ -1172,6 +1315,38 @@
 }
 
 @media (max-width: 900px) {
+  .caas-resp-tabs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .caas-resp-tab-btn {
+    justify-content: flex-start;
+    border-right: none;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .caas-resp-tab-btn.active {
+    border-left: 3px solid var(--climo-navy);
+    border-bottom-color: var(--border-light);
+  }
+
+  .caas-resp-tab-btn--tenant.active {
+    border-left-color: var(--climo-purple);
+  }
+
+  .caas-resp-tab-btn--policies.active {
+    border-left-color: var(--climo-teal);
+  }
+
+  .caas-resp-panel-body {
+    padding: 1.4rem;
+  }
+
+  .caas-resp-tab-content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
   .caas-resp-grid,
   .caas-policies-grid {
     grid-template-columns: minmax(0, 1fr);
